@@ -54,10 +54,10 @@ function render(){
  if(!c.length){box.innerHTML='<div class="empty"><p>السلة فاضية.</p><p><a href="/products">تصفح المنتجات</a></p></div>';document.getElementById('checkout').style.display='none';return}
  for(var i=0;i<c.length;i++){var p=P(c[i].id);if(!p)continue;
  if(avIsOut(cartAv,p.id)){nOut++;
-  h+='<div class="cart-row is-out"><img src="'+p.img+'" alt="'+p.name+'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p out">غير متوفر حاليًا — مش محسوب فى الإجمالي</div><a class="out-wa" href="'+waAsk(p.name,p.url)+'" target="_blank" rel="noopener">اسأل على واتساب عن البديل</a></div><div class="qty"><button class="rm" data-a="x" data-id="'+p.id+'">شيله</button></div></div>';
+  h+='<div class="cart-row is-out"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.onerror=null;this.src=\'/logo.webp\'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p out">غير متوفر حاليًا — مش محسوب فى الإجمالي</div><a class="out-wa" href="'+waAsk(p.name,p.url)+'" target="_blank" rel="noopener">اسأل على واتساب عن البديل</a></div><div class="qty"><button class="rm" data-a="x" data-id="'+p.id+'">شيله</button></div></div>';
   continue;}
  tot+=p.price*c[i].q;
- h+='<div class="cart-row"><img src="'+p.img+'" alt="'+p.name+'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p">'+p.price+' جنيه</div></div><div class="qty"><button data-a="-" data-id="'+p.id+'">−</button><span>'+c[i].q+'</span><button data-a="+" data-id="'+p.id+'">+</button></div></div>';}
+ h+='<div class="cart-row"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.onerror=null;this.src=\'/logo.webp\'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p">'+p.price+' جنيه</div></div><div class="qty"><button data-a="-" data-id="'+p.id+'">−</button><span>'+c[i].q+'</span><button data-a="+" data-id="'+p.id+'">+</button></div></div>';}
  if(nOut)h='<div class="cart-out-note">'+(nOut>1?'فيه '+nOut+' أصناف':'فيه صنف')+' فى السلة بقى غير متوفر. شيله عشان تقدر تأكد الطلب.</div>'+h;
  box.innerHTML=h;document.getElementById('checkout').style.display='';document.getElementById('total').textContent=tot+' جنيه';freeship();
 }

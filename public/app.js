@@ -43,11 +43,16 @@ function P(id) {
   for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
   var c = getCart();
   // 🩹 28/11/2026 صورة العبوة من السلة (i)؛ سلة قديمة من غير صورة أو رابط مش من استضافة الصور ← اللوجو
-  for (var j = 0; j < c.length; j++) { if (c[j].id === id && c[j].n) return { id: id, name: c[j].n, price: c[j].p, img: cartImg(c[j].i), url: c[j].u }; }
+  for (var j = 0; j < c.length; j++) { if (c[j].id === id && c[j].n) return { id: id, name: c[j].n, price: c[j].p, img: cartImg(c[j].i, id), url: c[j].u }; }
   return null;
 }
 
-function cartImg(u) { return typeof u === 'string' && /^https:\/\/quaniny-images\.pages\.dev\/p\/[\w.-]+\.webp(\?v=[\w.-]+)?$/.test(u) ? u : '/logo.webp'; }
+// 🩹 28/11 لو السلة قديمة (من غير i) الصورة بتتبني من رقم الصنف؛ ولو الصنف ملوش صورة، onerror فى cart.html بيرجّع اللوجو
+function cartImg(u, id) {
+  if (typeof u === 'string' && /^https:\/\/quaniny-images\.pages\.dev\/p\/[\w.-]+\.webp(\?v=[\w.-]+)?$/.test(u)) return u;
+  var m = /^m(\d{1,9})$/.exec(String(id || ''));
+  return m ? 'https://quaniny-images.pages.dev/p/' + m[1] + '-400.webp' : '/logo.webp';
+}
 
 /* ---- السلة (متخزنة في متصفح العميل) ---- */
 // 🩹 [10/11/2026] صنف قديم من PRODUCTS (زي rily-gro) اتشال من الموقع: يتشال من السلة كمان بدل ما يتحسب فى العدّاد من غير سعر
