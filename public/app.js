@@ -27,8 +27,58 @@ function gtag() { dataLayer.push(arguments); }
    لو شغّلت window.__trackDebug = true — عشان نتأكد إن الأحداث
    بتتنده في مكانها الصح. */
 function track(name, params) {
+  metaTrack(name, params || {});
   if (!GA_ID) { if (window.__trackDebug) console.log('[track]', name, params || {}); return; }
   gtag('event', name, params || {});
+}
+
+/* ================= بيكسل ميتا (🆕 28/11/2026) =================
+   ساكت تمامًا لحد ما META_PIXEL_ID يتحط (رقم من Events Manager) — من غيره مفيش أي سكربت بيتحمّل.
+   ⚠️ بيشتغل فى صفحات المنتجات والسلة وصفحات الهبوط بس. **ممنوع** فى الروشتة/التأمين/العلاج الشهري/اسأل الصيدلي:
+   دي بيانات صحية وميتا نفسها بتمنعها. ومفيش advanced matching: لا اسم ولا تليفون ولا عنوان — قيمة الطلب بس.
+   الأحداث: PageView، AddToCart، InitiateCheckout، Purchase (من نفس track() اللي فوق). */
+var META_PIXEL_ID = '';
+var META_PAGES = /^\/(products(\/|$)|cart$|rily-grow$)/;
+var META_EVENTS = { add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout', purchase: 'Purchase' };
+function metaOn() { return !!META_PIXEL_ID && META_PAGES.test(location.pathname.replace(/\.html$/, '')); }
+(function () {
+  if (!metaOn()) return;
+  /* كود ميتا الرسمي (fbevents.js) */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+})();
+function metaTrack(name, params) {
+  var ev = META_EVENTS[name];
+  if (!ev || !metaOn() || typeof fbq !== 'function') return;
+  var d = { currency: 'EGP', value: Number(params.value) || 0 };
+  if (params.item_id) { d.content_ids = [String(params.item_id)]; d.content_type = 'product'; }
+  fbq('track', ev, d, params.transaction_id ? { eventID: String(params.transaction_id) } : undefined);
+}
+
+/* ================= مصدر الطلب (🆕 28/11/2026) =================
+   الطلب جه من أنهي إعلان؟ لما حد يدخل من لينك فيه utm_* أو fbclid/gclid/ttclid بنحفظ المصدر فى المتصفح
+   (آخر إعلان دخل منه، صالح 30 يوم) ويتبعت مع الطلب. **مفيش بيانات شخصية** — المصدر والحملة وأول صفحة بس.
+   لينك الإعلان المقترح: https://quaniny.com/rily-grow?utm_source=facebook&utm_medium=paid&utm_campaign=rily-grow-nov */
+var SRC_KEY = 'qsrc', SRC_DAYS = 30;
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), clean = function (v) { return String(v || '').replace(/[^\w.\-]/g, '').slice(0, 40); };
+    var click = q.get('fbclid') ? 'fbclid' : q.get('gclid') ? 'gclid' : q.get('ttclid') ? 'ttclid' : '';
+    var s = clean(q.get('utm_source')) || (click === 'fbclid' ? 'facebook' : click === 'gclid' ? 'google' : click === 'ttclid' ? 'tiktok' : '');
+    if (!s) return;
+    localStorage.setItem(SRC_KEY, JSON.stringify({ s: s, m: clean(q.get('utm_medium')), c: clean(q.get('utm_campaign')), k: click,
+      l: location.pathname.slice(0, 60), t: Date.now() }));
+  } catch (e) {}
+})();
+function orderSource() {
+  try {
+    var x = JSON.parse(localStorage.getItem(SRC_KEY) || 'null');
+    if (!x || !x.s || Date.now() - x.t > SRC_DAYS * 864e5) return null;
+    return { s: x.s, m: x.m || '', c: x.c || '', k: x.k || '', l: x.l || '' };
+  } catch (e) { return null; }
 }
 
 /* 🩹 28/11/2026 (قرار الصيدلي 17/11، اتنفذ 28/11): التوصيل المحلي ببلاش دايمًا — حد الـ 200 جنيه (FREE_DELIVERY_MIN) اتشال

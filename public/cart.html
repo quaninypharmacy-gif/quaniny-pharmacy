@@ -80,7 +80,7 @@ document.getElementById('send').addEventListener('click',async function(){
  if(!items.length){showErr('السلة فاضية.');return}
  btn.disabled=true;btn.textContent='جاري الإرسال...';
  try{
-  var r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:t,address:a,note:nt,items:items})});
+  var r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:t,address:a,note:nt,items:items,src:(typeof orderSource==='function'?orderSource():null)})});
   var d=await r.json().catch(function(){return{}});
   // 26/11: السيرفر لقى صنف خلص بعد ما الصفحة اتفتحت ← نعلّمه فى السلة بدل رسالة خطأ عامة
   if(r.status===409&&d&&d.error==='out_of_stock'&&Array.isArray(d.out)){

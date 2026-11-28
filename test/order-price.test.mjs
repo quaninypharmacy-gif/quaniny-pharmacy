@@ -38,3 +38,14 @@ test('الحفظ فشل ← تليجرام فيه تحذير والزبون يا
   assert.equal(r.code, 200);
   assert.match(sent[0], /مااتسجلش فى الداتابيز/);
 });
+
+// 🆕 28/11/2026 مصدر الطلب بيوصل تليجرام والملاحظة، ومن غير HTML ولا بيانات زيادة
+test('مصدر الإعلان بيظهر فى تليجرام ومتنضّف', async () => {
+  sent = [];
+  const r = await call({ ...base, items: [{ id: 'm' + it.id, qty: 1 }], src: { s: 'facebook<b>', m: 'paid', c: 'rily-grow-nov', k: 'fbclid', l: '/rily-grow' } });
+  assert.equal(r.code, 200);
+  assert.match(sent[0], /المصدر:<\/b> facebookb \/ paid \/ rily-grow-nov \/ fbclid \/ \/rily-grow/);
+  sent = [];
+  await call({ ...base, items: [{ id: 'm' + it.id, qty: 1 }] });
+  assert.match(sent[0], /مباشر \/ مش معروف/);
+});
