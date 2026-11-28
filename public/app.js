@@ -42,9 +42,12 @@ var PRODUCTS = []; /* 🩹 [10/11/2026] RILY GRO اتشال بطلب الصيد�
 function P(id) {
   for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
   var c = getCart();
-  for (var j = 0; j < c.length; j++) { if (c[j].id === id && c[j].n) return { id: id, name: c[j].n, price: c[j].p, img: '/logo.webp', url: c[j].u }; }
+  // 🩹 28/11/2026 صورة العبوة من السلة (i)؛ سلة قديمة من غير صورة أو رابط مش من استضافة الصور ← اللوجو
+  for (var j = 0; j < c.length; j++) { if (c[j].id === id && c[j].n) return { id: id, name: c[j].n, price: c[j].p, img: cartImg(c[j].i), url: c[j].u }; }
   return null;
 }
+
+function cartImg(u) { return typeof u === 'string' && /^https:\/\/quaniny-images\.pages\.dev\/p\/[\w.-]+\.webp(\?v=[\w.-]+)?$/.test(u) ? u : '/logo.webp'; }
 
 /* ---- السلة (متخزنة في متصفح العميل) ---- */
 // 🩹 [10/11/2026] صنف قديم من PRODUCTS (زي rily-gro) اتشال من الموقع: يتشال من السلة كمان بدل ما يتحسب فى العدّاد من غير سعر
@@ -57,7 +60,7 @@ function cartCount() { var c = getCart(), n = 0; for (var i = 0; i < c.length; i
 function addToCart(id, med) {
   var c = getCart(), f = false;
   for (var i = 0; i < c.length; i++) { if (c[i].id === id) { c[i].q++; f = true; } }
-  if (!f) c.push(med ? { id: id, q: 1, n: med.n, p: med.p, u: med.u } : { id: id, q: 1 });
+  if (!f) c.push(med ? { id: id, q: 1, n: med.n, p: med.p, u: med.u, i: med.i } : { id: id, q: 1 });
   saveCart(c);
   var p = P(id);
   track('add_to_cart', { currency: 'EGP', value: p ? p.price : 0, item_id: id });
