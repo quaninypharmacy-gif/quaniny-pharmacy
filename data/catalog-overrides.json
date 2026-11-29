@@ -237,6 +237,12 @@
    "strength": "25MG/5MG/1000MG",
    "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
   },
+  "534": {
+   "active_ingredient": "Ivy Leaf Extract + Thyme + Licorice"
+  },
+  "3462": {
+   "active_ingredient": "جلوكوزامين + كوندرويتين + ميثيل سلفونيل ميثان + كولاجين متحلل + جنكة بيلوبا + نحاس + منجنيز + كولي كالسيفيرول + حمض الأسكوربيك"
+  },
   "3553": {
    "active_ingredient": "Ibuprofen + Levomenthol",
    "form": "Gel",
