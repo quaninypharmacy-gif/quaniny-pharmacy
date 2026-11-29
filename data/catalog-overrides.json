@@ -237,6 +237,13 @@
    "strength": "25MG/5MG/1000MG",
    "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
   },
+  "3553": {
+   "active_ingredient": "Ibuprofen + Levomenthol",
+   "form": "Gel",
+   "strength": "50 mg/g + 30 mg/g",
+   "category": "Topical analgesic (NSAID + counterirritant)",
+   "usage": "جل موضعي لتخفيف آلام العضلات والمفاصل."
+  },
   "3961": {
    "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
    "form": "أقراص مغلّفة ممتدة المفعول",
