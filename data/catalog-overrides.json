@@ -237,6 +237,17 @@
    "strength": "25MG/5MG/1000MG",
    "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
   },
+  "717": {
+   "active_ingredient": "Azithromycin + Dexamethasone phosphate",
+   "form": "قطرة للعين",
+   "strength": "1% + 0.1%",
+   "category": "Ophthalmic antibiotic + corticosteroid",
+   "usage": ""
+  },
+  "893": {
+   "active_ingredient": "Moxifloxacin",
+   "usage": ""
+  },
   "534": {
    "active_ingredient": "Ivy Leaf Extract + Thyme + Licorice"
   },
