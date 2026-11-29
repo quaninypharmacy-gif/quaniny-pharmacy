@@ -237,6 +237,22 @@
    "strength": "25MG/5MG/1000MG",
    "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
   },
+  "1732": {
+   "name_ar": "مانوفيبركايين بلس 15% + 5% بخاخ 15 مل",
+   "name_en": "Manovipercaine Plus 15% + 5% Topical Spray 15 mL",
+   "strength": "15% + 5%"
+  },
+  "2413": {
+   "name_ar": "ساليكورتيدرم 0.02% + 3% مرهم 30 جرام",
+   "name_en": "Salicortiderm 0.02% + 3% Topical Ointment 30 g",
+   "active_ingredient": "Flumethasone pivalate + Salicylic acid",
+   "strength": "0.02% + 3%",
+   "usage": ""
+  },
+  "2652": {
+   "active_ingredient": "Alpha-lipoic acid + Vitamin B1 + Vitamin B6 + Vitamin B12 + Vitamin D3",
+   "usage": ""
+  },
   "717": {
    "active_ingredient": "Azithromycin + Dexamethasone phosphate",
    "form": "قطرة للعين",
