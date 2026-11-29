@@ -231,6 +231,18 @@
    "category": "Gastroprotective agent",
    "usage": ""
   },
+  "922": {
+   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "strength": "25MG/5MG/1000MG",
+   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
+  },
+  "3961": {
+   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "strength": "25MG/5MG/1000MG",
+   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
+  },
   "1938": {
    "active_ingredient": "Azithromycin",
    "category": "Antibiotic",
