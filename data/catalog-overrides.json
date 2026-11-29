@@ -203,6 +203,38 @@
   },
   "500": {
    "strength": "215.2mg/ml"
+  },
+  "978": {
+   "active_ingredient": "Apixaban",
+   "category": "Anticoagulant (Factor Xa inhibitor)",
+   "usage": ""
+  },
+  "1020": {
+   "active_ingredient": "Ampicillin",
+   "category": "Antibiotic",
+   "usage": ""
+  },
+  "1044": {
+   "name_ar": "إبيريزين 5 مجم/5 مل شراب 60 مل",
+   "name_en": "Epirizine 5 mg/5 mL syrup 60 mL",
+   "active_ingredient": "Cetirizine",
+   "strength": "5MG/5ML",
+   "usage": ""
+  },
+  "1332": {
+   "active_ingredient": "Betamethasone",
+   "category": "Corticosteroid",
+   "usage": ""
+  },
+  "1383": {
+   "active_ingredient": "Rebamipide",
+   "category": "Gastroprotective agent",
+   "usage": ""
+  },
+  "1938": {
+   "active_ingredient": "Azithromycin",
+   "category": "Antibiotic",
+   "usage": ""
   }
  }
 }
