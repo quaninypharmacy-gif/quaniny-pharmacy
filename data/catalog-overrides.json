@@ -624,7 +624,11 @@
    "strength": "0.5 mg/2 mL"
   },
   "1219": {
-   "strength": "5/1000 mg"
+   "strength": "5/1000 mg",
+   "name_ar": "فورفلوزين بلس XR 5/1000 مجم، 30 قرص ممتد المفعول",
+   "name_en": "Forflozin Plus XR 5/1000 mg, 30 extended-release film-coated tablets",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "usage": "دواء مركب يُستخدم للمساعدة في ضبط سكر الدم في السكري من النوع التاني، حسب وصف الطبيب."
   },
   "1709": {
    "form": "معلّق للاستنشاق بجهاز النيبولايزر",
@@ -666,6 +670,24 @@
    "name_en": "Choletrix D3 for Infants 400 IU per drop, 30 mL oral drops",
    "form": "نقط بالفم",
    "strength": "400 IU/drop"
+  },
+  "1272": {
+   "name_ar": "جاماستين بنكهة البرتقال، 10 أكياس",
+   "name_en": "Gamasteine Orange Flavor, 10 sachets",
+   "active_ingredient": "N-Acetyl-L-cysteine + Thyme Leaf Extract + Vitamin C",
+   "form": "أكياس بالفم",
+   "strength": "NAC 300 mg + Thyme Leaf Extract 100 mg + Vitamin C 80 mg per sachet",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي أكياس بنكهة البرتقال."
+  },
+  "1367": {
+   "name_ar": "جايبيناش 600 مجم، 30 كبسولة جيلاتينية صلبة",
+   "name_en": "Gybenash 600 mg, 30 hard gelatin capsules",
+   "active_ingredient": "Palmitoylethanolamide (PEA)",
+   "form": "كبسولات جيلاتينية صلبة",
+   "strength": "600 mg",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على بالميتويل إيثانولاميد (PEA)."
   }
  }
 }
