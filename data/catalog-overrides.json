@@ -1105,6 +1105,54 @@
    "form": "Topical massage cream",
    "category": "Topical Massage",
    "usage": "كريم مساج موضعي 100 جم يحتوي على المنثول والكافور وميثيل ساليسيلات ومكونات أخرى. للاستعمال الخارجي فقط."
+  },
+  "2024": {
+   "name_ar": "نوفورابيد بنفيل 100 وحدة/مل، 5 خراطيش × 3 مل",
+   "name_en": "NovoRapid Penfill 100 units/mL, 5 × 3 mL cartridges",
+   "form": "Solution for injection in cartridges (Penfill)",
+   "strength": "100 units/mL",
+   "usage": "إنسولين أسبارت في خراطيش للاستخدام في قلم متوافق قابل لإعادة الاستخدام، حسب وصف الطبيب. الخراطيش ليست أقلامًا جاهزة أو فيالات.",
+   "alternative_exclude_ids": [
+    2025
+   ]
+  },
+  "2026": {
+   "active_ingredient": "Nystatin + Hydrocortisone acetate + Clioquinol",
+   "form": "Topical ointment",
+   "category": "Antifungal + Antibacterial + Corticosteroid",
+   "usage": "مرهم موضعي 20 جم يحتوي على نيستاتين وكلِيوكينول وهيدروكورتيزون أسيتات. يُستخدم حسب وصف الطبيب."
+  },
+  "2050": {
+   "name_ar": "أوميجا آر إكس جيلي كاندي، 30 قطعة",
+   "name_en": "Omega Rx Jelly Candy, 30 pieces",
+   "form": "Chewable jelly pieces",
+   "category": "Dietary Supplement"
+  },
+  "2083": {
+   "active_ingredient": "Oxomemazine + Guaifenesin + Sodium benzoate",
+   "form": "Oral syrup",
+   "strength": "1.65 mg + 33.3 mg + 33.3 mg per 5 mL",
+   "category": "Antitussive and Expectorant",
+   "usage": "شراب 125 مل لتخفيف السعال، يحتوي على أوكسوميمازين وجوايفينيسين وبنزوات الصوديوم."
+  },
+  "2183": {
+   "name_ar": "بنتوليجيك 1% قطرة عين، 30 وحدة × 0.5 مل",
+   "name_en": "Pentolegic 1% eye drops, 30 × 0.5 mL single-dose units",
+   "active_ingredient": "Cyclopentolate hydrochloride",
+   "form": "Preservative-free single-dose eye drops",
+   "category": "Ophthalmic Mydriatic and Cycloplegic",
+   "usage": "قطرة تُستخدم لتوسيع حدقة العين وإرخاء التركيز مؤقتًا أثناء فحص العين، تحت إشراف طبي. ليست قطرة لعلاج الحساسية."
+  },
+  "2237": {
+   "active_ingredient": "Vardenafil",
+   "form": "Orodispersible tablets",
+   "strength": "10 mg per orodispersible tablet"
+  },
+  "2281": {
+   "active_ingredient": "Lactoferrin + Iron + Vitamins",
+   "form": "Oral powder sachets",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على لاكتوفيرين وحديد وفيتامينات، في عبوة 10 أكياس، وزن كل كيس 10 جم."
   }
  }
 }
