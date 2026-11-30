@@ -23,6 +23,11 @@
    "category": "Analgesic + Sedating Antihistamine",
    "usage": "يُستخدم للتخفيف المؤقت من الألم المصحوب بصعوبة النوم. كل قرص يحتوي على باراسيتامول 500 مجم وديفينهيدرامين هيدروكلوريد 25 مجم. قد يسبب النعاس؛ تجنب القيادة بعد تناوله ولا تجمعه مع أدوية أخرى تحتوي على باراسيتامول."
   },
+  "252": {
+   "name_ar": "أزي وانس 250 مجم، 6 كبسولات",
+   "name_en": "Azi-Once 250 mg, 6 capsules",
+   "form": "Cap"
+  },
   "502": {
    "active_ingredient": "Citicoline + L-Theanine + Ginkgo Biloba + L-Glutamine",
    "category": "Dietary Supplement",
