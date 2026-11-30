@@ -744,6 +744,321 @@
    "active_ingredient": "Carboxymethylcellulose Sodium",
    "form": "قطرة للعين",
    "strength": "0.5%"
+  },
+  "150": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "661": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ]
+  },
+  "1263": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ],
+   "form": "Powder for IV injection (vial)"
+  },
+  "2145": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ]
+  },
+  "2156": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ],
+   "form": "Powder for IV injection or infusion (vial)"
+  },
+  "3001": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ],
+   "form": "Powder for IV injection (vial)"
+  },
+  "660": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "778": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "1262": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ],
+   "form": "Enteric-coated tablets"
+  },
+  "1939": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "1941": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2144": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2152": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2154": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2155": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2188": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2284": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2285": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2287": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "2562": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "3000": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
+  },
+  "142": {
+   "alternative_exclude_ids": [
+    1768,
+    1842
+   ]
+  },
+  "1768": {
+   "alternative_exclude_ids": [
+    142,
+    1843
+   ]
+  },
+  "1842": {
+   "alternative_exclude_ids": [
+    142,
+    1843
+   ]
+  },
+  "1843": {
+   "alternative_exclude_ids": [
+    1768,
+    1842
+   ]
+  },
+  "741": {
+   "alternative_exclude_ids": [
+    2072,
+    2462,
+    2989
+   ]
+  },
+  "2072": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "2462": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "2989": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "1767": {
+   "strength": "15 mg/1.5 mL",
+   "form": "IM injection (ampoule)"
+  },
+  "1841": {
+   "strength": "15 mg/1.5 mL",
+   "form": "IM injection (ampoule)"
+  },
+  "913": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Rectal suppositories"
+  },
+  "2823": {
+   "active_ingredient": "Diclofenac potassium",
+   "form": "Sugar-coated tablets"
+  },
+  "3579": {
+   "active_ingredient": "Ondansetron",
+   "strength": "4 mg/2 mL",
+   "form": "IM or IV injection (ampoule)"
   }
  }
 }
