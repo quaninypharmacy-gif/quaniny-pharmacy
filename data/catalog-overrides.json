@@ -666,6 +666,15 @@
    "name_en": "Choletrix D3 for Infants 400 IU per drop, 30 mL oral drops",
    "form": "نقط بالفم",
    "strength": "400 IU/drop"
+  },
+  "1272": {
+   "name_ar": "جاماستين بنكهة البرتقال، 10 أكياس",
+   "name_en": "Gamasteine Orange Flavor, 10 sachets",
+   "active_ingredient": "N-Acetyl-L-cysteine + Thyme Leaf Extract + Vitamin C",
+   "form": "أكياس بالفم",
+   "strength": "NAC 300 mg + Thyme Leaf Extract 100 mg + Vitamin C 80 mg per sachet",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي أكياس بنكهة البرتقال."
   }
  }
 }
