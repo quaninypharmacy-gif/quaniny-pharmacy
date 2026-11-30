@@ -717,6 +717,28 @@
    "form": "أقراص مغلّفة",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يحتوي على فيتامينات أ، ج، د، هـ والزنك."
+  },
+  "1499": {
+   "name_ar": "جاكميستون 500/25 مجم، 20 قرص مغلّف",
+   "name_en": "Jakmeston 500/25 mg, 20 film-coated tablets",
+   "active_ingredient": "Paracetamol + Pamabrom",
+   "strength": "Paracetamol 500 mg + Pamabrom 25 mg",
+   "form": "أقراص مغلّفة",
+   "category": "Analgesic + Diuretic",
+   "usage": "يحتوي على باراسيتامول وبامابروم ويُستخدم وفق النشرة أو توجيه الصيدلي."
+  },
+  "1507": {
+   "name_en": "Jocado 300 mg, 20 capsules",
+   "active_ingredient": "Avocado + Soybean",
+   "strength": "Avocado 100 mg + Soybean 200 mg",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على الأفوكادو والصويا لدعم صحة المفاصل والغضاريف."
+  },
+  "1508": {
+   "name_ar": "جوينت بكس، 30 قرص مغلّف",
+   "name_en": "Joint Pex, 30 film-coated tablets",
+   "form": "أقراص مغلّفة",
+   "category": "Dietary Supplement"
   }
  }
 }
