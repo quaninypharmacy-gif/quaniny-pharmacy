@@ -693,6 +693,30 @@
    "name_en": "Glucose 5%, 500 mL IV infusion solution",
    "form": "محلول للتسريب الوريدي",
    "name_ar": "جلوكوز 5%، 500 مل، محلول للتسريب الوريدي"
+  },
+  "1414": {
+   "name_ar": "هاي دو جل للرجال، 30 جم",
+   "name_en": "High-Do Gel for Men, 30 g",
+   "active_ingredient": "",
+   "form": "جل موضعي",
+   "strength": "",
+   "category": "Topical Gel",
+   "usage": "جل موضعي للرجال للاستعمال الخارجي."
+  },
+  "1440": {
+   "name_ar": "إيكوساليب 1 جم، 20 كبسولة جيلاتينية رخوة",
+   "name_en": "Icosalip 1 g, 20 soft gelatin capsules",
+   "active_ingredient": "Icosapent Ethyl",
+   "form": "كبسولات جيلاتينية رخوة",
+   "usage": "يحتوي على إيكوسابنت إيثيل ويُستخدم حسب وصف الطبيب."
+  },
+  "1446": {
+   "name_ar": "إيمونيفار، 30 قرص مغلّف",
+   "name_en": "Immuniphar, 30 film-coated tablets",
+   "active_ingredient": "Vitamin A + Vitamin C + Vitamin D + Vitamin E + Zinc",
+   "form": "أقراص مغلّفة",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على فيتامينات أ، ج، د، هـ والزنك."
   }
  }
 }
