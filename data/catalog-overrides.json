@@ -612,6 +612,60 @@
    "active_ingredient": "Azithromycin",
    "category": "Antibiotic",
    "usage": ""
+  },
+  "117": {
+   "name_ar": "أمريزول 500 مجم/100 مل، محلول للتسريب الوريدي",
+   "name_en": "Amrizole 500 mg/100 mL IV infusion solution",
+   "form": "محلول للتسريب الوريدي",
+   "strength": "5 mg/mL"
+  },
+  "391": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/2 mL"
+  },
+  "1219": {
+   "strength": "5/1000 mg"
+  },
+  "1709": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.25 mg/2 mL",
+   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
+  },
+  "1710": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/2 mL",
+   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
+  },
+  "2160": {
+   "form": "لبوس شرجي",
+   "alternative_exclude_ids": [
+    33,
+    515,
+    2138,
+    2157,
+    2164,
+    2557
+   ]
+  },
+  "2297": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.25 mg/mL"
+  },
+  "2298": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/mL"
+  },
+  "544": {
+   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 10 مل",
+   "name_en": "Choletrix D3 for Infants 400 IU per drop, 10 mL oral drops",
+   "form": "نقط بالفم",
+   "strength": "400 IU/drop"
+  },
+  "545": {
+   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 30 مل",
+   "name_en": "Choletrix D3 for Infants 400 IU per drop, 30 mL oral drops",
+   "form": "نقط بالفم",
+   "strength": "400 IU/drop"
   }
  }
 }

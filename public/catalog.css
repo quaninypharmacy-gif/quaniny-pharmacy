@@ -10,7 +10,7 @@
 .med-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s3);margin:var(--s4) 0}
 .med-facts div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3)}
 .med-facts dt{font-size:var(--fs-xs);color:var(--ink-soft)}
-.med-facts dd{margin:4px 0 0;font-family:'Cairo',sans-serif;font-weight:700;color:var(--purple-deep)}
+.med-facts dd{margin:4px 0 0;font-family:'Cairo',sans-serif;font-weight:700;color:var(--purple-deep);overflow-wrap:anywhere}
 .med-buy{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:var(--s3)}
 .med-price{font-family:'Cairo',sans-serif;font-weight:800;font-size:var(--fs-xl);color:var(--orange-ink)}
 .med-date,.med-note{font-size:var(--fs-sm);color:var(--ink-soft);margin:0}
