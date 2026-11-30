@@ -690,8 +690,9 @@
    "usage": "مكمل غذائي يحتوي على بالميتويل إيثانولاميد (PEA)."
   },
   "1336": {
-   "name_en": "El Nasr Glucose 5%, 500 mL IV infusion solution",
-   "form": "محلول للتسريب الوريدي"
+   "name_en": "Glucose 5%, 500 mL IV infusion solution",
+   "form": "محلول للتسريب الوريدي",
+   "name_ar": "جلوكوز 5%، 500 مل، محلول للتسريب الوريدي"
   }
  }
 }
