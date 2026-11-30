@@ -67,6 +67,13 @@
    "strength": "200MCG",
    "usage": "مكمل غذائي ضمن برامج التحكم في الوزن. كل كبسولة تحتوي على كروميوم بيكولينات 200 ميكروجرام (يعادل 24.85 ميكروجرام كروميوم عنصري)."
   },
+  "2018": {
+   "name_ar": "نوفستوريك بلس 10/10 مجم 30 قرص مغلف",
+   "name_en": "Novistoric Plus 10/10 mg, 30 film-coated tablets",
+   "active_ingredient": "Rosuvastatin + Ezetimibe",
+   "strength": "10MG/10MG",
+   "form": "Film-coated tablets"
+  },
   "3234": {
    "name_ar": "أكيوبان 30 مجم 30 قرص",
    "name_en": "Acupan 30mg 30 tab"
