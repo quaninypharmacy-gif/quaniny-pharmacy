@@ -1059,6 +1059,46 @@
    "active_ingredient": "Ondansetron",
    "strength": "4 mg/2 mL",
    "form": "IM or IV injection (ampoule)"
+  },
+  "1778": {
+   "name_ar": "ميجاموكس 228.5 مجم/5 مل، معلق فموي 70 مل",
+   "name_en": "Megamox 228.5 mg/5 mL oral suspension, 70 mL",
+   "form": "Powder for oral suspension",
+   "strength": "228.5 mg/5 mL",
+   "usage": "مضاد حيوي يحتوي كل 5 مل بعد التحضير على أموكسيسيلين 200 مجم وحمض كلافولانيك 28.5 مجم. يُستخدم حسب وصف الطبيب."
+  },
+  "1781": {
+   "name_ar": "ميجابرازول 40 مجم، فيال للتسريب الوريدي",
+   "name_en": "Megaprazole 40 mg, vial for IV infusion",
+   "active_ingredient": "Esomeprazole",
+   "form": "Lyophilized powder for IV infusion (vial)",
+   "strength": "40 mg/vial",
+   "usage": "إيزوميبرازول للتسريب الوريدي، ويُستخدم تحت إشراف طبي."
+  },
+  "1790": {
+   "active_ingredient": "Beta-sitosterol",
+   "form": "Topical ointment",
+   "strength": "0.25% w/w",
+   "usage": "مرهم موضعي يحتوي على بيتا-سيتوستيرول 0.25%، في أنبوبة 30 جم، للعناية بالجلد وتهدئة التهيّج."
+  },
+  "1802": {
+   "active_ingredient": "Undenatured Type II Collagen + Turmeric Rhizome Powder + Boswellia Extract + Hyaluronic Acid + MSM",
+   "form": "Capsules",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي لدعم صحة المفاصل، في عبوة 20 كبسولة."
+  },
+  "1837": {
+   "active_ingredient": "Methylfolate + Methylcobalamin (Vitamin B12) + Vitamin B6",
+   "form": "Hard gelatin capsules",
+   "strength": "800 mcg + 1,000 mcg + 25 mg",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يدعم التكوّن الطبيعي لخلايا الدم الحمراء، في عبوة 20 كبسولة."
+  },
+  "1868": {
+   "active_ingredient": "Undenatured Type II Collagen + Hyaluronic Acid + Boron",
+   "form": "Tablets",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي لدعم صحة المفاصل والعظام، في عبوة 20 قرصًا."
   }
  }
 }
