@@ -2,7 +2,7 @@
 // اللي فيها المادة (قرار الصيدلي 27/11). المحتوى فى data/guides.json، ومبيتبنيش غير لما reviewed = true.
 // صفحة المادة الفعالة /products/ingredient/<slug> للأدوية بس (≥3 أصناف بنفس المادة بالظبط)، فالدليل نوع منفصل
 // للكوزمو والمواد اللي داخلة فى تركيبات — ولو ليها صفحة مادة، الدليل بيربطلها (related_ingredient).
-import { getGuide, guides, guideVideos, isDraft } from '../../../lib/catalog/content.mjs';
+import { getGuide, guides, guideVideos, isDraft, relatedOf } from '../../../lib/catalog/content.mjs';
 import { getIngredient } from '../../../lib/catalog/data.mjs';
 import { page, htmlResponse, esc, card, breadcrumb, ORG, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
 import { videoBlock, videoLd, DRAFT_BANNER } from '../../../lib/catalog/video.mjs';
@@ -21,10 +21,14 @@ export async function GET(_req, { params }) {
   const paras = (a) => (a || []).map((p) => `<p>${esc(p)}</p>`).join('');
   // 🆕 27/11 دليل لأدوية بروشتة (حقن التخسيس): مكانه «اسأل الصيدلي» مش «المنتجات»، ومن غير أصناف ولا سلة — بيخلص بسؤال على الواتساب
   const sec = g.section || { name: 'المنتجات', href: '/products' };
+  // 🆕 30/11 «حلقات مرتبطة» (الروماتويد ↔ الخشونة ↔ الفرق بينهم…) + الأدلة تحت «اسأل الصيدلي» بتتبع المكتبة /guides
+  const rel = relatedOf(g);
+  const relHtml = rel.length ? `<div class="guide-related"><h2>حلقات مرتبطة</h2><ul>${rel.map((r) => `<li><a href="/guides/${r.slug}">${esc(r.name)}</a></li>`).join('')}</ul></div>` : '';
+  const inLib = sec.href === '/ask';
   const cta = g.cta ? `<p class="learn-more">${esc(g.cta)}: <a href="https://wa.me/201036181518" target="_blank" rel="noopener" dir="ltr">واتساب 01036181518</a> · <a href="/ask">اسأل الصيدلي</a></p>` : '';
 
   const body = `${draft ? DRAFT_BANNER : ''}<div class="pagehead"><div class="wrap"><div class="page-emblem"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#bottle"></use></svg></div>
-<div class="eyebrow"><a href="${sec.href}">${esc(sec.name)}</a> · دليل</div>
+<div class="eyebrow"><a href="${sec.href}">${esc(sec.name)}</a> · ${inLib ? '<a href="/guides">المكتبة</a>' : 'دليل'}</div>
 <h1>${esc(g.name)}</h1>${g.lead ? `<p>${esc(g.lead)}</p>` : ''}</div></div>
 <section><div class="wrap prose guide-body">
 ${vids.map((v) => videoBlock(v)).join('')}
@@ -34,6 +38,7 @@ ${g.itemsList.length ? `<section><div class="wrap"><h2 class="med-h2">${esc(g.pr
 <section><div class="wrap prose guide-body">
 ${(g.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>${paras(s.p)}${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
 ${ing ? `<p class="learn-more">أدوية فيها نفس المادة: <a href="/products/ingredient/${ing.slug}" dir="ltr">${esc(ing.name)}</a></p>` : ''}
+${relHtml}
 ${cta}
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>`;
@@ -46,5 +51,5 @@ ${cta}
     ...(g.about ? { about: { '@type': 'Thing', name: g.about } } : {}),
   };
   return htmlResponse(page({ path, active: sec.href, title: g.title, description: g.description, robots: draft ? 'noindex,nofollow' : 'index,follow', body,
-    jsonld: [article, breadcrumb([['الرئيسية', '/'], [sec.name, sec.href], [g.name, path]]), ...vids.map((v) => videoLd(v, path))] }));
+    jsonld: [article, breadcrumb([['الرئيسية', '/'], [sec.name, sec.href], ...(inLib ? [['المكتبة', '/guides']] : []), [g.name, path]]), ...vids.map((v) => videoLd(v, path))] }));
 }

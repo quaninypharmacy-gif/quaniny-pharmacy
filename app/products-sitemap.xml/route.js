@@ -13,6 +13,7 @@ export function GET() {
     ...ingredients.map((g) => `/products/ingredient/${g.slug}`),
     ...items.map((it) => `/products/${it.slug}`),
     // 🆕 27/11/2026 الأدلة والمقارنات المراجَعة بس (المسودة noindex ومش فى الخريطة حتى فى المعاينة المحلية)
+    ...(guides.some((g) => !isDraft(g)) ? ['/guides'] : []), // 🆕 30/11 المكتبة
     ...guides.filter((g) => !isDraft(g)).map((g) => `/guides/${g.slug}`),
     ...comparisons.filter((c) => !isDraft(c)).map((c) => `/compare/${c.slug}`),
   ];
