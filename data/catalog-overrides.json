@@ -1153,6 +1153,22 @@
    "form": "Oral powder sachets",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يحتوي على لاكتوفيرين وحديد وفيتامينات، في عبوة 10 أكياس، وزن كل كيس 10 جم."
+  },
+  "3424": {
+   "name_ar": "دراكون مزيل عرق رول أون، عرض عبوتين Pink Bubble وPassion Peak",
+   "name_en": "Drakon Pink Bubble + Passion Peak Roll-on Deodorant, 2-pack",
+   "form": "Roll-on deodorant",
+   "category": "Deodorant",
+   "usage": "عرض عبوتين مزيل عرق رول أون برائحتي Pink Bubble وPassion Peak، للاستعمال الخارجي."
+  },
+  "3586": {
+   "name_ar": "نيفيا مزيل عرق بخاخ",
+   "name_en": "NIVEA Deodorant Spray",
+   "active_ingredient": "",
+   "form": "Deodorant spray",
+   "strength": "",
+   "category": "Deodorant",
+   "usage": "بخاخ مزيل للعرق يُستخدم للعناية الشخصية وتقليل رائحة العرق."
   }
  }
 }
