@@ -1,6 +1,16 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+  "1425": {
+   "name_ar": "هيالجان 20 مجم/2 مل سرنجة جاهزة للحقن داخل المفصل",
+   "name_en": "Hyalgan 20 mg/2 mL prefilled syringe for intra-articular injection",
+   "form": "Prefilled syringe for intra-articular injection"
+  },
+  "3066": {
+   "name_ar": "كيدز أبيتيت 125 مل شراب",
+   "name_en": "Kids Appetite Syrup 125 mL",
+   "strength": "125 mL"
+  },
    "4001": {
     "name_ar": "أكسال غسول للجسم 250 مل",
     "name_en": "Axal Body Wash 250 mL",
