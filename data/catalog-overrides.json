@@ -1,6 +1,22 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+  "2099": {
+   "name_ar": "أوركاميثازون 0.1% قطرة للعين، 20 وحدة أحادية الجرعة × 0.5 مل",
+   "name_en": "Orchamethasone 0.1% Eye Drops, 20 × 0.5 mL single-dose units",
+   "strength": "0.1%",
+   "form": "Sterile ophthalmic solution, 20 × 0.5 mL single-dose units"
+  },
+  "1782": {
+   "name_ar": "ميلاكريست 3 مجم، 20 فيلم سريع الذوبان بالفم",
+   "name_en": "Melacryst 3 mg, 20 orodispersible films",
+   "form": "Orodispersible film"
+  },
+  "3488": {
+   "name_ar": "زولمسولان 5 مجم، 6 أفلام سريعة الذوبان بالفم",
+   "name_en": "Zolmsolan 5 mg, 6 orodispersible films",
+   "form": "Orodispersible film"
+  },
   "1425": {
    "name_ar": "هيالجان 20 مجم/2 مل سرنجة جاهزة للحقن داخل المفصل",
    "name_en": "Hyalgan 20 mg/2 mL prefilled syringe for intra-articular injection",
