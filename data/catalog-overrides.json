@@ -1,6 +1,11 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+  "2067": {
+   "alternative_exclude_ids": [
+    2188
+   ]
+  },
   "1366": {
    "active_ingredient": "Palmitoylethanolamide (PEA)",
    "category": "Dietary Supplement",
@@ -999,6 +1004,7 @@
    "active_ingredient": "Omeprazole",
    "form": "Capsule containing enteric-coated pellets",
    "alternative_exclude_ids": [
+    2067,
     661,
     1263,
     2145,
