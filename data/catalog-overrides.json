@@ -930,6 +930,12 @@
    "form": "Enteric-coated tablets"
   },
   "1939": {
+   "name_ar": "نيركافيكس 40 مجم، 30 شريحة سريعة الذوبان بالفم",
+   "name_en": "Nercafix 40 mg, 30 orodispersible films",
+   "active_ingredient": "Caffeine anhydrous",
+   "form": "Orodispersible film",
+   "category": "CNS Stimulant",
+   "usage": "تحتوي كل شريحة سريعة الذوبان بالفم على 40 مجم من الكافيين اللامائي.",
    "alternative_exclude_ids": [
     661,
     1263,
@@ -939,6 +945,12 @@
    ]
   },
   "1941": {
+   "name_ar": "نيرهافلوكس 40 مجم، 20 شريحة سريعة الذوبان بالفم",
+   "name_en": "Nerhafluks 40 mg, 20 orodispersible films",
+   "active_ingredient": "Famotidine",
+   "form": "Orodispersible film",
+   "category": "H2 Receptor Antagonist",
+   "usage": "يحتوي على فاموتيدين 40 مجم في كل شريحة سريعة الذوبان بالفم. الفاموتيدين يقلل إفراز حمض المعدة.",
    "alternative_exclude_ids": [
     661,
     1263,
