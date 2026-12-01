@@ -2,6 +2,9 @@
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
   "1366": {
+   "active_ingredient": "Palmitoylethanolamide (PEA)",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على بالميتويل إيثانولاميد (PEA) بتركيز 400 مجم لكل كبسولة.",
    "name_ar": "جايبيناش 400 مجم، 20 كبسولة جيلاتينية صلبة",
    "name_en": "Gybenash 400 mg, 20 hard gelatin capsules",
    "form": "Hard gelatin capsule"
