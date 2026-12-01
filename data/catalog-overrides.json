@@ -1,6 +1,10 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+    "1251": {
+    "active_ingredient": "Esomeprazole",
+    "form": "Delayed-release hard gelatin capsules"
+  },
     "1026": {
       "alternative_exclude_ids": [1027, 1028]
     },
@@ -28,9 +32,14 @@
    "form": "Extended-release tablet"
   },
   "2067": {
-   "alternative_exclude_ids": [
-    2188
-   ]
+    "form": "Powder for solution for intravenous infusion (vial)",
+    "alternative_exclude_ids": [
+      1296,
+      1385,
+      1918,
+      2066,
+      2188
+    ]
   },
   "1366": {
    "active_ingredient": "Palmitoylethanolamide (PEA)",
