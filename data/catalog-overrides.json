@@ -1,6 +1,24 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+    "2464": {
+    "form": "Orally disintegrating tablet"
+  },
+    "2463": {
+    "form": "Orally disintegrating tablet"
+  },
+    "2073": {
+    "name_ar": "أوندالينز 8 مجم، 5 شرائط فموية سريعة الذوبان",
+    "name_en": "Ondalenz 8 mg, 5 oral soluble films",
+    "form": "Oral soluble film"
+  },
+    "742": {
+    "strength": "8 mg/4 mL",
+    "form": "Solution for IM or IV injection (ampoule)",
+    "alternative_exclude_ids": [
+      4000
+    ]
+  },
     "1251": {
     "active_ingredient": "Esomeprazole",
     "form": "Delayed-release hard gelatin capsules"
@@ -1124,14 +1142,16 @@
    ]
   },
   "2072": {
-   "alternative_exclude_ids": [
-    741
-   ]
+    "alternative_exclude_ids": [
+      741
+    ],
+    "form": "Oral soluble film"
   },
   "2462": {
-   "alternative_exclude_ids": [
-    741
-   ]
+    "alternative_exclude_ids": [
+      741
+    ],
+    "form": "Orally disintegrating tablet"
   },
   "2989": {
    "alternative_exclude_ids": [
