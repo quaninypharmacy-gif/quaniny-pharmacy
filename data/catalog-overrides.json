@@ -1,6 +1,12 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+    "1026": {
+      "alternative_exclude_ids": [1027, 1028]
+    },
+    "1027": {
+      "alternative_exclude_ids": [1028]
+    },
   "550": {
    "form": "Immediate-release film-coated tablet",
    "alternative_exclude_ids": [1333,1759,1801,1808]
