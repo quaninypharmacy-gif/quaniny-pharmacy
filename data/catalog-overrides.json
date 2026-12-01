@@ -1,6 +1,11 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+   "4001": {
+    "name_ar": "أكسال غسول للجسم 250 مل",
+    "name_en": "Axal Body Wash 250 mL",
+    "strength": "250 mL"
+   },
   "16": {
    "category": "Acid Suppressant (P-CAB)",
    "usage": "دواء يقلل إفراز حمض المعدة، ويُستخدم حسب وصف الطبيب."
@@ -14,34 +19,17 @@
    "active_ingredient": "Diclofenac diethylamine + Methyl salicylate + Menthol",
    "form": "Emulgel"
   },
-  "52": {
-   "active_ingredient": "Olive Oil + Almond Oil + Coconut Oil + Tea Tree Oil + Garlic Oil",
-   "name_ar": "أليفيا نقط للأذن، 15 مل",
-   "name_en": "Aleavia ear drops, 15 mL",
-   "strength": "15ML",
-   "category": "Ear Care",
-   "usage": "نقط للعناية وترطيب الأذن."
+  "205": {
+   "strength": "Atorvastatin 40MG + Ezetimibe 10MG"
   },
-  "117": {
-   "name_ar": "أمريزول 500 مجم/100 مل، محلول للتسريب الوريدي",
-   "name_en": "Amrizole 500 mg/100 mL IV infusion solution",
-   "form": "محلول للتسريب الوريدي",
-   "strength": "5 mg/mL"
+  "204": {
+   "strength": "Atorvastatin 20MG + Ezetimibe 10MG"
   },
-  "142": {
-   "alternative_exclude_ids": [
-    1768,
-    1842
-   ]
-  },
-  "150": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
+  "197": {
+   "active_ingredient": "Esomeprazole",
+   "name_ar": "أتميبرازول 40 مجم، 20 كبسولة متأخرة التحرر",
+   "name_en": "Atmiprazole 40 mg, 20 delayed-release capsules",
+   "form": "Delayed-release capsules"
   },
   "182": {
    "active_ingredient": "Climbazole",
@@ -51,17 +39,13 @@
    "category": "Topical Skin Care",
    "usage": "بخاخ للاستخدام الخارجي على الجلد."
   },
-  "197": {
-   "active_ingredient": "Esomeprazole",
-   "name_ar": "أتميبرازول 40 مجم، 20 كبسولة متأخرة التحرر",
-   "name_en": "Atmiprazole 40 mg, 20 delayed-release capsules",
-   "form": "Delayed-release capsules"
-  },
-  "204": {
-   "strength": "Atorvastatin 20MG + Ezetimibe 10MG"
-  },
-  "205": {
-   "strength": "Atorvastatin 40MG + Ezetimibe 10MG"
+  "52": {
+   "active_ingredient": "Olive Oil + Almond Oil + Coconut Oil + Tea Tree Oil + Garlic Oil",
+   "name_ar": "أليفيا نقط للأذن، 15 مل",
+   "name_en": "Aleavia ear drops, 15 mL",
+   "strength": "15ML",
+   "category": "Ear Care",
+   "usage": "نقط للعناية وترطيب الأذن."
   },
   "244": {
    "name_ar": "أواديست بلس 500/25 مجم 20 قرص مغلف",
@@ -82,20 +66,36 @@
    "name_en": "Azi-Once 250 mg, 6 capsules",
    "form": "Cap"
   },
-  "319": {
-   "active_ingredient": "Hydroxocobalamin + Pyridoxine HCl + Folic Acid",
-   "name_ar": "بيوفيت 12 ديبو، أمبولان للحقن العضلي، 2 مل لكل أمبول",
-   "name_en": "Biovit 12 Depot IM, 2 ampoules × 2 mL",
-   "form": "IM injection solution",
-   "strength": "1MG + 20MG + 1MG / 2ML",
-   "category": "Vitamin Combination",
-   "usage": "محلول فيتامينات للحقن العضلي؛ يُستخدم تحت إشراف طبي."
+  "501": {
+   "active_ingredient": "Naftidrofuryl Oxalate",
+   "category": "Vasoactive Agent",
+   "usage": "مستحضر يحتوي على نافتيـدروفوريل أوكسالات؛ يُستخدم حسب وصف الطبيب."
   },
-  "322": {
-   "active_ingredient": "Bismuth Subcitrate Potassium",
-   "strength": "120MG bismuth oxide equivalent",
-   "category": "Gastrointestinal",
-   "usage": "أقراص تحتوي على سترات البزموت، ويُستخدم المستحضر حسب وصف الطبيب."
+  "488": {
+   "name_ar": "سنترافيتا برو مان، 20 قرص مغلف",
+   "name_en": "Centravita Pro Man, 20 film-coated tablets",
+   "form": "Film-coated tablets"
+  },
+  "465": {
+   "name_ar": "سيفاكسون 500 مجم للحقن العضلي، فيال",
+   "name_en": "Cefaxone 500 mg IM vial",
+   "form": "IM powder for injection"
+  },
+  "460": {
+   "active_ingredient": "Calcium Citrate + Cholecalciferol + Zinc",
+   "usage": "مكمل غذائي يحتوي على كالسيوم وفيتامين د وزنك."
+  },
+  "458": {
+   "active_ingredient": "Vitamin C + Caviar + Alpha Arbutin",
+   "name_ar": "كافيارو كريم تفتيح 60 جم",
+   "name_en": "Caviaro Whitening Cream, 60 g",
+   "usage": "كريم للعناية بالبشرة."
+  },
+  "363": {
+   "active_ingredient": "Vincamine",
+   "name_ar": "برين أوكس 30 مجم ممتد التحرر، 20 كبسولة",
+   "name_en": "Brain-Ox SR 30 mg, 20 capsules",
+   "form": "Sustained-release capsules"
   },
   "360": {
    "active_ingredient": "Probiotic + Prebiotic + Zinc",
@@ -104,49 +104,20 @@
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يحتوي على بروبيوتيك وبريبايوتيك وزنك."
   },
-  "363": {
-   "active_ingredient": "Vincamine",
-   "name_ar": "برين أوكس 30 مجم ممتد التحرر، 20 كبسولة",
-   "name_en": "Brain-Ox SR 30 mg, 20 capsules",
-   "form": "Sustained-release capsules"
+  "322": {
+   "active_ingredient": "Bismuth Subcitrate Potassium",
+   "strength": "120MG bismuth oxide equivalent",
+   "category": "Gastrointestinal",
+   "usage": "أقراص تحتوي على سترات البزموت، ويُستخدم المستحضر حسب وصف الطبيب."
   },
-  "391": {
-   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
-   "strength": "0.5 mg/2 mL"
-  },
-  "458": {
-   "active_ingredient": "Vitamin C + Caviar + Alpha Arbutin",
-   "name_ar": "كافيارو كريم تفتيح 60 جم",
-   "name_en": "Caviaro Whitening Cream, 60 g",
-   "usage": "كريم للعناية بالبشرة."
-  },
-  "460": {
-   "active_ingredient": "Calcium Citrate + Cholecalciferol + Zinc",
-   "usage": "مكمل غذائي يحتوي على كالسيوم وفيتامين د وزنك."
-  },
-  "465": {
-   "name_ar": "سيفاكسون 500 مجم للحقن العضلي، فيال",
-   "name_en": "Cefaxone 500 mg IM vial",
-   "form": "IM powder for injection"
-  },
-  "478": {
-   "active_ingredient": "Cefoperazone"
-  },
-  "488": {
-   "name_ar": "سنترافيتا برو مان، 20 قرص مغلف",
-   "name_en": "Centravita Pro Man, 20 film-coated tablets",
-   "form": "Film-coated tablets"
-  },
-  "499": {
-   "strength": "215.2mg/ml"
-  },
-  "500": {
-   "strength": "215.2mg/ml"
-  },
-  "501": {
-   "active_ingredient": "Naftidrofuryl Oxalate",
-   "category": "Vasoactive Agent",
-   "usage": "مستحضر يحتوي على نافتيـدروفوريل أوكسالات؛ يُستخدم حسب وصف الطبيب."
+  "319": {
+   "active_ingredient": "Hydroxocobalamin + Pyridoxine HCl + Folic Acid",
+   "name_ar": "بيوفيت 12 ديبو، أمبولان للحقن العضلي، 2 مل لكل أمبول",
+   "name_en": "Biovit 12 Depot IM, 2 ampoules × 2 mL",
+   "form": "IM injection solution",
+   "strength": "1MG + 20MG + 1MG / 2ML",
+   "category": "Vitamin Combination",
+   "usage": "محلول فيتامينات للحقن العضلي؛ يُستخدم تحت إشراف طبي."
   },
   "502": {
    "active_ingredient": "Citicoline + L-Theanine + Ginkgo Biloba + L-Glutamine",
@@ -180,16 +151,12 @@
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يدعم وظائف المخ الطبيعية."
   },
-  "510": {
-   "name_ar": "سيتال كولد آند فلو، 20 قرص",
-   "name_en": "Cetal Cold & Flu, 20 caplets"
-  },
-  "524": {
+  "526": {
    "active_ingredient": "Amlodipine + Telmisartan",
-   "name_ar": "شارتوريج كو 10/40 مجم، 28 قرص",
-   "name_en": "Chartoreg Co 10/40 mg, 28 bilayer tablets",
+   "name_ar": "شارتوريج كو 5/40 مجم، 28 قرص",
+   "name_en": "Chartoreg Co 5/40 mg, 28 bilayer tablets",
    "form": "Bilayer tablets",
-   "strength": "10MG/40MG"
+   "strength": "5MG/40MG"
   },
   "525": {
    "active_ingredient": "Amlodipine + Telmisartan",
@@ -198,32 +165,21 @@
    "form": "Bilayer tablets",
    "strength": "10MG/80MG"
   },
-  "526": {
+  "524": {
    "active_ingredient": "Amlodipine + Telmisartan",
-   "name_ar": "شارتوريج كو 5/40 مجم، 28 قرص",
-   "name_en": "Chartoreg Co 5/40 mg, 28 bilayer tablets",
+   "name_ar": "شارتوريج كو 10/40 مجم، 28 قرص",
+   "name_en": "Chartoreg Co 10/40 mg, 28 bilayer tablets",
    "form": "Bilayer tablets",
-   "strength": "5MG/40MG"
+   "strength": "10MG/40MG"
   },
-  "534": {
-   "active_ingredient": "Ivy Leaf Extract + Thyme + Licorice"
+  "510": {
+   "name_ar": "سيتال كولد آند فلو، 20 قرص",
+   "name_en": "Cetal Cold & Flu, 20 caplets"
   },
   "543": {
    "name_ar": "كوليتريكس D3 للكبار 1000 وحدة دولية لكل نقطة، نقط بالفم 30 مل",
    "name_en": "Choletrix D3 for Adults 1000 IU per drop, 30 mL oral drops",
    "strength": "1000 IU/drop"
-  },
-  "544": {
-   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 10 مل",
-   "name_en": "Choletrix D3 for Infants 400 IU per drop, 10 mL oral drops",
-   "form": "نقط بالفم",
-   "strength": "400 IU/drop"
-  },
-  "545": {
-   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 30 مل",
-   "name_en": "Choletrix D3 for Infants 400 IU per drop, 30 mL oral drops",
-   "form": "نقط بالفم",
-   "strength": "400 IU/drop"
   },
   "548": {
    "name_ar": "كروميوم ميباكو 200 ميكروجرام 20 كبسولة",
@@ -232,16 +188,122 @@
    "strength": "200MCG",
    "usage": "مكمل غذائي ضمن برامج التحكم في الوزن. كل كبسولة تحتوي على كروميوم بيكولينات 200 ميكروجرام (يعادل 24.85 ميكروجرام كروميوم عنصري)."
   },
-  "555": {
-   "active_ingredient": "Secnidazole",
-   "category": "Antiprotozoal",
-   "usage": "يُستخدم حسب وصف الطبيب."
+  "1651": {
+   "strength": "600MG"
   },
-  "578": {
-   "active_ingredient": "Potassium Sodium Hydrogen Citrate",
-   "name_ar": "سيترا فورت حبيبات 2.4 جم، عبوة 280 جم",
-   "name_en": "Citra Forte 2.4 g granules, 280 g",
-   "form": "Granules"
+  "1162": {
+   "active_ingredient": "Finerenone",
+   "category": "Nonsteroidal Mineralocorticoid Receptor Antagonist",
+   "usage": "مستحضر يحتوي على فينيرينون؛ يُستخدم حسب وصف الطبيب."
+  },
+  "1010": {
+   "active_ingredient": "Pioglitazone",
+   "category": "Antidiabetic",
+   "usage": "مستحضر يحتوي على بيوجليتازون؛ يُستخدم للسكري من النوع الثاني حسب وصف الطبيب."
+  },
+  "972": {
+   "active_ingredient": "Lurasidone Hydrochloride",
+   "category": "Antipsychotic",
+   "usage": "مستحضر يحتوي على لوراسيدون؛ يُستخدم حسب وصف الطبيب."
+  },
+  "969": {
+   "name_en": "Egy Zinc Cream, 75 g"
+  },
+  "967": {
+   "active_ingredient": "Calcium + Vitamin D3 + Vitamin K2 + Vitamin B12"
+  },
+  "951": {
+   "active_ingredient": "Parsley Seeds + Celery Seeds + Basil Leaves",
+   "name_ar": "ديوراي، 10 أكياس، 5 جم لكل كيس",
+   "name_en": "Dury, 10 sachets × 5 g",
+   "strength": "5G per sachet",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي في صورة أكياس."
+  },
+  "911": {
+   "active_ingredient": "Diclofenac Sodium",
+   "name_ar": "دولفين جل موضعي 3٪، 30 جم",
+   "name_en": "Dolphin 3% topical gel, 30 g",
+   "form": "Gel",
+   "strength": "3%"
+  },
+  "905": {
+   "active_ingredient": "Ibuprofen + Pseudoephedrine HCl",
+   "strength": "200MG/30MG",
+   "category": "Cold and Flu",
+   "usage": "لتخفيف أعراض البرد والاحتقان وفق النشرة."
+  },
+  "801": {
+   "active_ingredient": "Climbazole + Piroctone Olamine + Salicylic Acid",
+   "name_ar": "ديرماكتيف ترايكو أكت DS شامبو ضد القشرة 200 مل",
+   "name_en": "Dermactive Tricho-Act DS Anti-Dandruff Shampoo, 200 mL",
+   "strength": "200ML",
+   "category": "Anti-Dandruff Hair Care",
+   "usage": "شامبو للعناية بفروة الرأس المعرضة للقشرة."
+  },
+  "791": {
+   "name_ar": "دينتو فريش بخاخ للفم 60 مل",
+   "name_en": "Dento-Fresh mouth spray, 60 mL",
+   "strength": "60ML"
+  },
+  "785": {
+   "active_ingredient": "Cyanocobalamin",
+   "name_ar": "ديلتافيت B12، 1 مجم، 30 قرص تحت اللسان",
+   "name_en": "Deltavit B12 1 mg, 30 sublingual tablets",
+   "form": "Sublingual tablets"
+  },
+  "758": {
+   "active_ingredient": "Pseudoephedrine HCl + Cetirizine HCl",
+   "form": "Sustained-release tablets",
+   "strength": "120MG/5MG",
+   "category": "Antihistamine and Decongestant"
+  },
+  "730": {
+   "active_ingredient": "Vitamin D3 + Vitamin K2 + DHA",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي في صورة نقط بالفم."
+  },
+  "681": {
+   "active_ingredient": "N-Acetyl L-Cysteine + Vitamin C + Quercetin + Zinc + Vitamin D3",
+   "name_ar": "كورتوبيكت بلس، 20 كبسولة",
+   "name_en": "Cortopect Plus, 20 hard gelatin capsules",
+   "form": "Cap",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي."
+  },
+  "678": {
+   "active_ingredient": "Vitamin A Palmitate",
+   "name_ar": "كورنيتيرز جل للعين 1000 وحدة دولية/جم، 10 جم",
+   "name_en": "Cornetears eye gel 1000 IU/g, 10 g",
+   "form": "Eye gel",
+   "strength": "1000IU/G",
+   "usage": "جل مرطّب للعين."
+  },
+  "675": {
+   "name_ar": "كوريجا سوبر بدون طعم، 40 جم",
+   "name_en": "Corega Super Taste Free denture adhesive cream, 40 g",
+   "strength": "40G"
+  },
+  "670": {
+   "active_ingredient": "Vitamin D3 + Vitamin K",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على فيتاميني د3 وك."
+  },
+  "668": {
+   "active_ingredient": "Topiramate",
+   "category": "Antiepileptic",
+   "usage": "يحتوي على توبيراميت؛ يُستخدم حسب وصف الطبيب."
+  },
+  "647": {
+   "active_ingredient": "Prucalopride",
+   "category": "Gastrointestinal Prokinetic",
+   "usage": "يحتوي على بروكالوبرايد؛ يُستخدم حسب وصف الطبيب."
+  },
+  "642": {
+   "name_ar": "كونكور 5 بلس 5/12.5 مجم، 30 قرص مغلف",
+   "name_en": "Concor 5 Plus 5/12.5 mg, 30 film-coated tablets",
+   "form": "Film-coated tablets",
+   "strength": "5MG/12.5MG"
   },
   "607": {
    "active_ingredient": "Entecavir",
@@ -249,6 +311,77 @@
    "name_en": "CludineTech 1 mg, 10 capsules",
    "category": "Antiviral",
    "usage": "مضاد فيروسات يحتوي على إنتيكافير، ويُستخدم حسب وصف الطبيب."
+  },
+  "578": {
+   "active_ingredient": "Potassium Sodium Hydrogen Citrate",
+   "name_ar": "سيترا فورت حبيبات 2.4 جم، عبوة 280 جم",
+   "name_en": "Citra Forte 2.4 g granules, 280 g",
+   "form": "Granules"
+  },
+  "555": {
+   "active_ingredient": "Secnidazole",
+   "category": "Antiprotozoal",
+   "usage": "يُستخدم حسب وصف الطبيب."
+  },
+  "2018": {
+   "name_ar": "نوفستوريك بلس 10/10 مجم 30 قرص مغلف",
+   "name_en": "Novistoric Plus 10/10 mg, 30 film-coated tablets",
+   "active_ingredient": "Rosuvastatin + Ezetimibe",
+   "strength": "10MG/10MG",
+   "form": "Film-coated tablets"
+  },
+  "3202": {
+   "name_ar": "كابكسي بلسم مرطب للشعر 250 مل",
+   "name_en": "Capixy Hydrating Conditioner, 250 mL",
+   "form": "Conditioner",
+   "strength": "250ML",
+   "category": "Hair Care",
+   "usage": "بلسم مرطّب للشعر."
+  },
+  "2969": {
+   "name_ar": "بيبي زنك أوليف لوشن للأطفال 60 مل",
+   "name_en": "Baby Zinc Olive Lotion, 60 mL",
+   "form": "Lotion"
+  },
+  "2871": {
+   "active_ingredient": "Tiemonium Methyl Sulfate"
+  },
+  "2483": {
+   "active_ingredient": "Silymarin–Lecithin Complex",
+   "name_ar": "سيليبيكس، 30 كبسولة",
+   "name_en": "Silipex, 30 capsules"
+  },
+  "3234": {
+   "name_ar": "أكيوبان 30 مجم 30 قرص",
+   "name_en": "Acupan 30mg 30 tab"
+  },
+  "3892": {
+   "name_ar": "يوريبار كريم للقدمين يوريا 10٪، 75 مل",
+   "name_en": "Urepar Foot Cream Urea 10%, 75 mL",
+   "strength": "10%"
+  },
+  "3788": {
+   "name_ar": "كلاري بلسم للشعر 300 مل",
+   "name_en": "Clary Hair Fall Control Conditioner, 300 mL",
+   "form": "Conditioner",
+   "strength": "300ML",
+   "usage": "بلسم مرطب للشعر."
+  },
+  "3614": {
+   "name_ar": "كالسيماكس ماكس 600 مجم، 30 قرص مغلف",
+   "name_en": "Calcimax Max 600 mg, 30 film-coated tablets",
+   "form": "Film-coated tablets"
+  },
+  "3521": {
+   "name_ar": "نيو موف أون فريز جل 100 مل",
+   "name_en": "Neo Move On Freeze Gel, 100 mL",
+   "strength": "100ML"
+  },
+  "4088": {
+   "name_en": "360 probiotics cap",
+   "active_ingredient": "البروبيوتيك",
+   "category": "Probiotic Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على بكتيريا نافعة (بروبيوتيك) لدعم صحة الجهاز الهضمي."
   },
   "613": {
    "active_ingredient": "Dextromethorphan + Phenylephrine + Chlorpheniramine",
@@ -289,18 +422,335 @@
    "category": "Antibiotic",
    "usage": ""
   },
-  "642": {
-   "name_ar": "كونكور 5 بلس 5/12.5 مجم، 30 قرص مغلف",
-   "name_en": "Concor 5 Plus 5/12.5 mg, 30 film-coated tablets",
-   "form": "Film-coated tablets",
-   "strength": "5MG/12.5MG"
+  "704": {
+   "active_ingredient": "Nitazoxanide",
+   "category": "Antidiarrheal / Intestinal Antiseptic",
+   "usage": "علاج الإسهال والعدوى المعوية"
   },
-  "647": {
-   "active_ingredient": "Prucalopride",
-   "category": "Gastrointestinal Prokinetic",
-   "usage": "يحتوي على بروكالوبرايد؛ يُستخدم حسب وصف الطبيب."
+  "718": {
+   "active_ingredient": "Azithromycin",
+   "category": "Antibiotic",
+   "usage": "مضاد حيوي لقطرة العين لعلاج عدوى العين البكتيرية (التهاب الملتحمة)"
   },
-  "660": {
+  "726": {
+   "active_ingredient": "Solidago virgaurea Extract",
+   "category": "",
+   "usage": ""
+  },
+  "797": {
+   "name_en": "Depo Pen 1.2 MIU vial",
+   "name_ar": "ديبو بين 1.2 مليون وحدة فيال",
+   "strength": "1.2MIU"
+  },
+  "813": {
+   "active_ingredient": "Ofloxacin + Dexamethasone"
+  },
+  "814": {
+   "active_ingredient": "Betamethasone dipropionate + Betamethasone sodium phosphate"
+  },
+  "828": {
+   "active_ingredient": "Calcipotriol + Betamethasone"
+  },
+  "830": {
+   "active_ingredient": "Empagliflozin + Linagliptin",
+   "strength": "10MG/5MG"
+  },
+  "831": {
+   "active_ingredient": "Empagliflozin + Linagliptin",
+   "strength": "25MG/5MG"
+  },
+  "832": {
+   "active_ingredient": "Empagliflozin"
+  },
+  "833": {
+   "active_ingredient": "Empagliflozin"
+  },
+  "1051": {
+   "active_ingredient": "Eplerenone",
+   "category": "Aldosterone receptor antagonist",
+   "usage": "علاج ارتفاع ضغط الدم"
+  },
+  "1052": {
+   "active_ingredient": "Eplerenone",
+   "category": "Aldosterone receptor antagonist",
+   "usage": "علاج ارتفاع ضغط الدم"
+  },
+  "1180": {
+   "active_ingredient": "Diclofenac potassium 50mg + Methocarbamol 500mg"
+  },
+  "1227": {
+   "active_ingredient": "Dapoxetine",
+   "category": "Selective Serotonin Reuptake Inhibitor (SSRI)",
+   "usage": "يستخدم لعلاج سرعة القذف عند الرجال البالغين"
+  },
+  "1099": {
+   "active_ingredient": "Ursodeoxycholic acid",
+   "category": "Bile acid preparation",
+   "usage": "يُستخدم لإذابة حصوات المرارة الكوليسترولية غير الظاهرة بالأشعة (حتى 15 مم) عند وجود مرارة تعمل، ويُؤخذ حسب إرشاد الطبيب."
+  },
+  "1147": {
+   "strength": "0.5MG/ML"
+  },
+  "1177": {
+   "active_ingredient": "Troxerutin + Carbazochrome",
+   "strength": "150MG + 1.5MG per 3ML"
+  },
+  "1352": {
+   "active_ingredient": "Probenecid + Colchicine",
+   "strength": "500MG + 0.5MG"
+  },
+  "1567": {
+   "active_ingredient": "Lactoferrin + Vitamin C + Vitamin D3 + Zinc + Echinacea Purpurea"
+  },
+  "1469": {
+   "name_ar": "آيروسبيكت 20 قرص مغلف",
+   "active_ingredient": "Iron + Vitamins + Minerals"
+  },
+  "3441": {
+   "name_ar": "شاى اخضر ايزيس ١٢ ظرف"
+  },
+  "4111": {
+   "name_ar": "ايزيس بقدونس وكرفس ٢٠ كيس"
+  },
+  "3132": {
+   "active_ingredient": "زيت السمك"
+  },
+  "1558": {
+   "active_ingredient": "Lactoferrin + Iron + Folic Acid + Vitamin C + Copper + Vitamin B12"
+  },
+  "499": {
+   "strength": "215.2mg/ml"
+  },
+  "500": {
+   "strength": "215.2mg/ml"
+  },
+  "978": {
+   "active_ingredient": "Apixaban",
+   "category": "Anticoagulant (Factor Xa inhibitor)",
+   "usage": ""
+  },
+  "1020": {
+   "active_ingredient": "Ampicillin",
+   "category": "Antibiotic",
+   "usage": ""
+  },
+  "1044": {
+   "name_ar": "إبيريزين 5 مجم/5 مل شراب 60 مل",
+   "name_en": "Epirizine 5 mg/5 mL syrup 60 mL",
+   "active_ingredient": "Cetirizine",
+   "strength": "5MG/5ML",
+   "usage": ""
+  },
+  "1332": {
+   "active_ingredient": "Betamethasone",
+   "category": "Corticosteroid",
+   "usage": ""
+  },
+  "1383": {
+   "active_ingredient": "Rebamipide",
+   "category": "Gastroprotective agent",
+   "usage": ""
+  },
+  "478": {
+   "active_ingredient": "Cefoperazone"
+  },
+  "845": {
+   "name_en": "Diavance 5 mg/500 mg 30 film-coated tablets",
+   "active_ingredient": "Glibenclamide + Metformin",
+   "form": "أقراص مغلّفة",
+   "strength": "5 mg + 500 mg",
+   "usage": ""
+  },
+  "922": {
+   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "strength": "25MG/5MG/1000MG",
+   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
+  },
+  "1732": {
+   "name_ar": "مانوفيبركايين بلس 15% + 5% بخاخ 15 مل",
+   "name_en": "Manovipercaine Plus 15% + 5% Topical Spray 15 mL",
+   "strength": "15% + 5%"
+  },
+  "2413": {
+   "name_ar": "ساليكورتيدرم 0.02% + 3% مرهم 30 جرام",
+   "name_en": "Salicortiderm 0.02% + 3% Topical Ointment 30 g",
+   "active_ingredient": "Flumethasone pivalate + Salicylic acid",
+   "strength": "0.02% + 3%",
+   "usage": ""
+  },
+  "2652": {
+   "active_ingredient": "Alpha-lipoic acid + Vitamin B1 + Vitamin B6 + Vitamin B12 + Vitamin D3",
+   "usage": ""
+  },
+  "717": {
+   "active_ingredient": "Azithromycin + Dexamethasone phosphate",
+   "form": "قطرة للعين",
+   "strength": "1% + 0.1%",
+   "category": "Ophthalmic antibiotic + corticosteroid",
+   "usage": ""
+  },
+  "893": {
+   "active_ingredient": "Moxifloxacin",
+   "usage": ""
+  },
+  "534": {
+   "active_ingredient": "Ivy Leaf Extract + Thyme + Licorice"
+  },
+  "3462": {
+   "active_ingredient": "جلوكوزامين + كوندرويتين + ميثيل سلفونيل ميثان + كولاجين متحلل + جنكة بيلوبا + نحاس + منجنيز + كولي كالسيفيرول + حمض الأسكوربيك"
+  },
+  "3553": {
+   "active_ingredient": "Ibuprofen + Levomenthol",
+   "form": "Gel",
+   "strength": "50 mg/g + 30 mg/g",
+   "category": "Topical analgesic (NSAID + counterirritant)",
+   "usage": "جل موضعي لتخفيف آلام العضلات والمفاصل."
+  },
+  "3961": {
+   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "strength": "25MG/5MG/1000MG",
+   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
+  },
+  "1938": {
+   "active_ingredient": "Azithromycin",
+   "category": "Antibiotic",
+   "usage": ""
+  },
+  "117": {
+   "name_ar": "أمريزول 500 مجم/100 مل، محلول للتسريب الوريدي",
+   "name_en": "Amrizole 500 mg/100 mL IV infusion solution",
+   "form": "محلول للتسريب الوريدي",
+   "strength": "5 mg/mL"
+  },
+  "391": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/2 mL"
+  },
+  "1219": {
+   "strength": "5/1000 mg",
+   "name_ar": "فورفلوزين بلس XR 5/1000 مجم، 30 قرص ممتد المفعول",
+   "name_en": "Forflozin Plus XR 5/1000 mg, 30 extended-release film-coated tablets",
+   "form": "أقراص مغلّفة ممتدة المفعول",
+   "usage": "دواء مركب يُستخدم للمساعدة في ضبط سكر الدم في السكري من النوع التاني، حسب وصف الطبيب."
+  },
+  "1709": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.25 mg/2 mL",
+   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
+  },
+  "1710": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/2 mL",
+   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
+  },
+  "2160": {
+   "form": "لبوس شرجي",
+   "alternative_exclude_ids": [
+    33,
+    515,
+    2138,
+    2157,
+    2164,
+    2557
+   ]
+  },
+  "2297": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.25 mg/mL"
+  },
+  "2298": {
+   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
+   "strength": "0.5 mg/mL"
+  },
+  "544": {
+   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 10 مل",
+   "name_en": "Choletrix D3 for Infants 400 IU per drop, 10 mL oral drops",
+   "form": "نقط بالفم",
+   "strength": "400 IU/drop"
+  },
+  "545": {
+   "name_ar": "كوليتريكس D3 للرضّع 400 وحدة دولية لكل نقطة، نقط بالفم 30 مل",
+   "name_en": "Choletrix D3 for Infants 400 IU per drop, 30 mL oral drops",
+   "form": "نقط بالفم",
+   "strength": "400 IU/drop"
+  },
+  "1272": {
+   "name_ar": "جاماستين بنكهة البرتقال، 10 أكياس",
+   "name_en": "Gamasteine Orange Flavor, 10 sachets",
+   "active_ingredient": "N-Acetyl-L-cysteine + Thyme Leaf Extract + Vitamin C",
+   "form": "أكياس بالفم",
+   "strength": "NAC 300 mg + Thyme Leaf Extract 100 mg + Vitamin C 80 mg per sachet",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي أكياس بنكهة البرتقال."
+  },
+  "1367": {
+   "name_ar": "جايبيناش 600 مجم، 30 كبسولة جيلاتينية صلبة",
+   "name_en": "Gybenash 600 mg, 30 hard gelatin capsules",
+   "active_ingredient": "Palmitoylethanolamide (PEA)",
+   "form": "كبسولات جيلاتينية صلبة",
+   "strength": "600 mg",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على بالميتويل إيثانولاميد (PEA)."
+  },
+  "1336": {
+   "name_en": "Glucose 5%, 500 mL IV infusion solution",
+   "form": "محلول للتسريب الوريدي",
+   "name_ar": "جلوكوز 5%، 500 مل، محلول للتسريب الوريدي"
+  },
+  "1414": {
+   "name_ar": "هاي دو جل للرجال، 30 جم",
+   "name_en": "High-Do Gel for Men, 30 g",
+   "active_ingredient": "",
+   "form": "جل موضعي",
+   "strength": "",
+   "category": "Topical Gel",
+   "usage": "جل موضعي للرجال للاستعمال الخارجي."
+  },
+  "1440": {
+   "name_ar": "إيكوساليب 1 جم، 20 كبسولة جيلاتينية رخوة",
+   "name_en": "Icosalip 1 g, 20 soft gelatin capsules",
+   "active_ingredient": "Icosapent Ethyl",
+   "form": "كبسولات جيلاتينية رخوة",
+   "usage": "يحتوي على إيكوسابنت إيثيل ويُستخدم حسب وصف الطبيب."
+  },
+  "1446": {
+   "name_ar": "إيمونيفار، 30 قرص مغلّف",
+   "name_en": "Immuniphar, 30 film-coated tablets",
+   "active_ingredient": "Vitamin A + Vitamin C + Vitamin D + Vitamin E + Zinc",
+   "form": "أقراص مغلّفة",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على فيتامينات أ، ج، د، هـ والزنك."
+  },
+  "1499": {
+   "name_ar": "جاكميستون 500/25 مجم، 20 قرص مغلّف",
+   "name_en": "Jakmeston 500/25 mg, 20 film-coated tablets",
+   "active_ingredient": "Paracetamol + Pamabrom",
+   "strength": "Paracetamol 500 mg + Pamabrom 25 mg",
+   "form": "أقراص مغلّفة",
+   "category": "Analgesic + Diuretic",
+   "usage": "يحتوي على باراسيتامول وبامابروم ويُستخدم وفق النشرة أو توجيه الصيدلي."
+  },
+  "1507": {
+   "name_en": "Jocado 300 mg, 20 capsules",
+   "active_ingredient": "Avocado + Soybean",
+   "strength": "Avocado 100 mg + Soybean 200 mg",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي يحتوي على الأفوكادو والصويا لدعم صحة المفاصل والغضاريف."
+  },
+  "1508": {
+   "name_ar": "جوينت بكس، 30 قرص مغلّف",
+   "name_en": "Joint Pex, 30 film-coated tablets",
+   "form": "أقراص مغلّفة",
+   "category": "Dietary Supplement"
+  },
+  "1559": {
+   "active_ingredient": "Carboxymethylcellulose Sodium",
+   "form": "قطرة للعين",
+   "strength": "0.5%"
+  },
+  "150": {
    "alternative_exclude_ids": [
     661,
     1263,
@@ -329,260 +779,6 @@
     3000
    ]
   },
-  "668": {
-   "active_ingredient": "Topiramate",
-   "category": "Antiepileptic",
-   "usage": "يحتوي على توبيراميت؛ يُستخدم حسب وصف الطبيب."
-  },
-  "670": {
-   "active_ingredient": "Vitamin D3 + Vitamin K",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي يحتوي على فيتاميني د3 وك."
-  },
-  "675": {
-   "name_ar": "كوريجا سوبر بدون طعم، 40 جم",
-   "name_en": "Corega Super Taste Free denture adhesive cream, 40 g",
-   "strength": "40G"
-  },
-  "678": {
-   "active_ingredient": "Vitamin A Palmitate",
-   "name_ar": "كورنيتيرز جل للعين 1000 وحدة دولية/جم، 10 جم",
-   "name_en": "Cornetears eye gel 1000 IU/g, 10 g",
-   "form": "Eye gel",
-   "strength": "1000IU/G",
-   "usage": "جل مرطّب للعين."
-  },
-  "681": {
-   "active_ingredient": "N-Acetyl L-Cysteine + Vitamin C + Quercetin + Zinc + Vitamin D3",
-   "name_ar": "كورتوبيكت بلس، 20 كبسولة",
-   "name_en": "Cortopect Plus, 20 hard gelatin capsules",
-   "form": "Cap",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي."
-  },
-  "704": {
-   "active_ingredient": "Nitazoxanide",
-   "category": "Antidiarrheal / Intestinal Antiseptic",
-   "usage": "علاج الإسهال والعدوى المعوية"
-  },
-  "717": {
-   "active_ingredient": "Azithromycin + Dexamethasone phosphate",
-   "form": "قطرة للعين",
-   "strength": "1% + 0.1%",
-   "category": "Ophthalmic antibiotic + corticosteroid",
-   "usage": ""
-  },
-  "718": {
-   "active_ingredient": "Azithromycin",
-   "category": "Antibiotic",
-   "usage": "مضاد حيوي لقطرة العين لعلاج عدوى العين البكتيرية (التهاب الملتحمة)"
-  },
-  "726": {
-   "active_ingredient": "Solidago virgaurea Extract",
-   "category": "",
-   "usage": ""
-  },
-  "730": {
-   "active_ingredient": "Vitamin D3 + Vitamin K2 + DHA",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي في صورة نقط بالفم."
-  },
-  "741": {
-   "alternative_exclude_ids": [
-    2072,
-    2462,
-    2989
-   ]
-  },
-  "758": {
-   "active_ingredient": "Pseudoephedrine HCl + Cetirizine HCl",
-   "form": "Sustained-release tablets",
-   "strength": "120MG/5MG",
-   "category": "Antihistamine and Decongestant"
-  },
-  "778": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "785": {
-   "active_ingredient": "Cyanocobalamin",
-   "name_ar": "ديلتافيت B12، 1 مجم، 30 قرص تحت اللسان",
-   "name_en": "Deltavit B12 1 mg, 30 sublingual tablets",
-   "form": "Sublingual tablets"
-  },
-  "791": {
-   "name_ar": "دينتو فريش بخاخ للفم 60 مل",
-   "name_en": "Dento-Fresh mouth spray, 60 mL",
-   "strength": "60ML"
-  },
-  "797": {
-   "name_en": "Depo Pen 1.2 MIU vial",
-   "name_ar": "ديبو بين 1.2 مليون وحدة فيال",
-   "strength": "1.2MIU"
-  },
-  "801": {
-   "active_ingredient": "Climbazole + Piroctone Olamine + Salicylic Acid",
-   "name_ar": "ديرماكتيف ترايكو أكت DS شامبو ضد القشرة 200 مل",
-   "name_en": "Dermactive Tricho-Act DS Anti-Dandruff Shampoo, 200 mL",
-   "strength": "200ML",
-   "category": "Anti-Dandruff Hair Care",
-   "usage": "شامبو للعناية بفروة الرأس المعرضة للقشرة."
-  },
-  "813": {
-   "active_ingredient": "Ofloxacin + Dexamethasone"
-  },
-  "814": {
-   "active_ingredient": "Betamethasone dipropionate + Betamethasone sodium phosphate"
-  },
-  "828": {
-   "active_ingredient": "Calcipotriol + Betamethasone"
-  },
-  "830": {
-   "active_ingredient": "Empagliflozin + Linagliptin",
-   "strength": "10MG/5MG"
-  },
-  "831": {
-   "active_ingredient": "Empagliflozin + Linagliptin",
-   "strength": "25MG/5MG"
-  },
-  "832": {
-   "active_ingredient": "Empagliflozin"
-  },
-  "833": {
-   "active_ingredient": "Empagliflozin"
-  },
-  "845": {
-   "name_en": "Diavance 5 mg/500 mg 30 film-coated tablets",
-   "active_ingredient": "Glibenclamide + Metformin",
-   "form": "أقراص مغلّفة",
-   "strength": "5 mg + 500 mg",
-   "usage": ""
-  },
-  "893": {
-   "active_ingredient": "Moxifloxacin",
-   "usage": ""
-  },
-  "905": {
-   "active_ingredient": "Ibuprofen + Pseudoephedrine HCl",
-   "strength": "200MG/30MG",
-   "category": "Cold and Flu",
-   "usage": "لتخفيف أعراض البرد والاحتقان وفق النشرة."
-  },
-  "911": {
-   "active_ingredient": "Diclofenac Sodium",
-   "name_ar": "دولفين جل موضعي 3٪، 30 جم",
-   "name_en": "Dolphin 3% topical gel, 30 g",
-   "form": "Gel",
-   "strength": "3%"
-  },
-  "913": {
-   "active_ingredient": "Diclofenac sodium",
-   "form": "Rectal suppositories"
-  },
-  "922": {
-   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
-   "form": "أقراص مغلّفة ممتدة المفعول",
-   "strength": "25MG/5MG/1000MG",
-   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
-  },
-  "951": {
-   "active_ingredient": "Parsley Seeds + Celery Seeds + Basil Leaves",
-   "name_ar": "ديوراي، 10 أكياس، 5 جم لكل كيس",
-   "name_en": "Dury, 10 sachets × 5 g",
-   "strength": "5G per sachet",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي في صورة أكياس."
-  },
-  "967": {
-   "active_ingredient": "Calcium + Vitamin D3 + Vitamin K2 + Vitamin B12"
-  },
-  "969": {
-   "name_en": "Egy Zinc Cream, 75 g"
-  },
-  "972": {
-   "active_ingredient": "Lurasidone Hydrochloride",
-   "category": "Antipsychotic",
-   "usage": "مستحضر يحتوي على لوراسيدون؛ يُستخدم حسب وصف الطبيب."
-  },
-  "978": {
-   "active_ingredient": "Apixaban",
-   "category": "Anticoagulant (Factor Xa inhibitor)",
-   "usage": ""
-  },
-  "1010": {
-   "active_ingredient": "Pioglitazone",
-   "category": "Antidiabetic",
-   "usage": "مستحضر يحتوي على بيوجليتازون؛ يُستخدم للسكري من النوع الثاني حسب وصف الطبيب."
-  },
-  "1020": {
-   "active_ingredient": "Ampicillin",
-   "category": "Antibiotic",
-   "usage": ""
-  },
-  "1044": {
-   "name_ar": "إبيريزين 5 مجم/5 مل شراب 60 مل",
-   "name_en": "Epirizine 5 mg/5 mL syrup 60 mL",
-   "active_ingredient": "Cetirizine",
-   "strength": "5MG/5ML",
-   "usage": ""
-  },
-  "1051": {
-   "active_ingredient": "Eplerenone",
-   "category": "Aldosterone receptor antagonist",
-   "usage": "علاج ارتفاع ضغط الدم"
-  },
-  "1052": {
-   "active_ingredient": "Eplerenone",
-   "category": "Aldosterone receptor antagonist",
-   "usage": "علاج ارتفاع ضغط الدم"
-  },
-  "1099": {
-   "active_ingredient": "Ursodeoxycholic acid",
-   "category": "Bile acid preparation",
-   "usage": "يُستخدم لإذابة حصوات المرارة الكوليسترولية غير الظاهرة بالأشعة (حتى 15 مم) عند وجود مرارة تعمل، ويُؤخذ حسب إرشاد الطبيب."
-  },
-  "1147": {
-   "strength": "0.5MG/ML"
-  },
-  "1162": {
-   "active_ingredient": "Finerenone",
-   "category": "Nonsteroidal Mineralocorticoid Receptor Antagonist",
-   "usage": "مستحضر يحتوي على فينيرينون؛ يُستخدم حسب وصف الطبيب."
-  },
-  "1177": {
-   "active_ingredient": "Troxerutin + Carbazochrome",
-   "strength": "150MG + 1.5MG per 3ML"
-  },
-  "1180": {
-   "active_ingredient": "Diclofenac potassium 50mg + Methocarbamol 500mg"
-  },
-  "1219": {
-   "strength": "5/1000 mg",
-   "name_ar": "فورفلوزين بلس XR 5/1000 مجم، 30 قرص ممتد المفعول",
-   "name_en": "Forflozin Plus XR 5/1000 mg, 30 extended-release film-coated tablets",
-   "form": "أقراص مغلّفة ممتدة المفعول",
-   "usage": "دواء مركب يُستخدم للمساعدة في ضبط سكر الدم في السكري من النوع التاني، حسب وصف الطبيب."
-  },
-  "1227": {
-   "active_ingredient": "Dapoxetine",
-   "category": "Selective Serotonin Reuptake Inhibitor (SSRI)",
-   "usage": "يستخدم لعلاج سرعة القذف عند الرجال البالغين"
-  },
-  "1262": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ],
-   "form": "Enteric-coated tablets"
-  },
   "1263": {
    "alternative_exclude_ids": [
     150,
@@ -604,131 +800,270 @@
    ],
    "form": "Powder for IV injection (vial)"
   },
-  "1272": {
-   "name_ar": "جاماستين بنكهة البرتقال، 10 أكياس",
-   "name_en": "Gamasteine Orange Flavor, 10 sachets",
-   "active_ingredient": "N-Acetyl-L-cysteine + Thyme Leaf Extract + Vitamin C",
-   "form": "أكياس بالفم",
-   "strength": "NAC 300 mg + Thyme Leaf Extract 100 mg + Vitamin C 80 mg per sachet",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي أكياس بنكهة البرتقال."
+  "2145": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ]
   },
-  "1332": {
-   "active_ingredient": "Betamethasone",
-   "category": "Corticosteroid",
-   "usage": ""
+  "2156": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ],
+   "form": "Powder for IV injection or infusion (vial)"
   },
-  "1336": {
-   "name_en": "Glucose 5%, 500 mL IV infusion solution",
-   "form": "محلول للتسريب الوريدي",
-   "name_ar": "جلوكوز 5%، 500 مل، محلول للتسريب الوريدي"
+  "3001": {
+   "alternative_exclude_ids": [
+    150,
+    660,
+    778,
+    1262,
+    1939,
+    1941,
+    2144,
+    2152,
+    2154,
+    2155,
+    2188,
+    2284,
+    2285,
+    2287,
+    2562,
+    3000
+   ],
+   "form": "Powder for IV injection (vial)"
   },
-  "1352": {
-   "active_ingredient": "Probenecid + Colchicine",
-   "strength": "500MG + 0.5MG"
+  "660": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1367": {
-   "name_ar": "جايبيناش 600 مجم، 30 كبسولة جيلاتينية صلبة",
-   "name_en": "Gybenash 600 mg, 30 hard gelatin capsules",
-   "active_ingredient": "Palmitoylethanolamide (PEA)",
-   "form": "كبسولات جيلاتينية صلبة",
-   "strength": "600 mg",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي يحتوي على بالميتويل إيثانولاميد (PEA)."
+  "778": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1383": {
-   "active_ingredient": "Rebamipide",
-   "category": "Gastroprotective agent",
-   "usage": ""
+  "1262": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ],
+   "form": "Enteric-coated tablets"
   },
-  "1414": {
-   "name_ar": "هاي دو جل للرجال، 30 جم",
-   "name_en": "High-Do Gel for Men, 30 g",
-   "active_ingredient": "",
-   "form": "جل موضعي",
-   "strength": "",
-   "category": "Topical Gel",
-   "usage": "جل موضعي للرجال للاستعمال الخارجي."
+  "1939": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1440": {
-   "name_ar": "إيكوساليب 1 جم، 20 كبسولة جيلاتينية رخوة",
-   "name_en": "Icosalip 1 g, 20 soft gelatin capsules",
-   "active_ingredient": "Icosapent Ethyl",
-   "form": "كبسولات جيلاتينية رخوة",
-   "usage": "يحتوي على إيكوسابنت إيثيل ويُستخدم حسب وصف الطبيب."
+  "1941": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1446": {
-   "name_ar": "إيمونيفار، 30 قرص مغلّف",
-   "name_en": "Immuniphar, 30 film-coated tablets",
-   "active_ingredient": "Vitamin A + Vitamin C + Vitamin D + Vitamin E + Zinc",
-   "form": "أقراص مغلّفة",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي يحتوي على فيتامينات أ، ج، د، هـ والزنك."
+  "2144": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1469": {
-   "name_ar": "آيروسبيكت 20 قرص مغلف",
-   "active_ingredient": "Iron + Vitamins + Minerals"
+  "2152": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1499": {
-   "name_ar": "جاكميستون 500/25 مجم، 20 قرص مغلّف",
-   "name_en": "Jakmeston 500/25 mg, 20 film-coated tablets",
-   "active_ingredient": "Paracetamol + Pamabrom",
-   "strength": "Paracetamol 500 mg + Pamabrom 25 mg",
-   "form": "أقراص مغلّفة",
-   "category": "Analgesic + Diuretic",
-   "usage": "يحتوي على باراسيتامول وبامابروم ويُستخدم وفق النشرة أو توجيه الصيدلي."
+  "2154": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1507": {
-   "name_en": "Jocado 300 mg, 20 capsules",
-   "active_ingredient": "Avocado + Soybean",
-   "strength": "Avocado 100 mg + Soybean 200 mg",
-   "category": "Dietary Supplement",
-   "usage": "مكمل غذائي يحتوي على الأفوكادو والصويا لدعم صحة المفاصل والغضاريف."
+  "2155": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1508": {
-   "name_ar": "جوينت بكس، 30 قرص مغلّف",
-   "name_en": "Joint Pex, 30 film-coated tablets",
-   "form": "أقراص مغلّفة",
-   "category": "Dietary Supplement"
+  "2188": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1558": {
-   "active_ingredient": "Lactoferrin + Iron + Folic Acid + Vitamin C + Copper + Vitamin B12"
+  "2284": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1559": {
-   "active_ingredient": "Carboxymethylcellulose Sodium",
-   "form": "قطرة للعين",
-   "strength": "0.5%"
+  "2285": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1567": {
-   "active_ingredient": "Lactoferrin + Vitamin C + Vitamin D3 + Zinc + Echinacea Purpurea"
+  "2287": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1651": {
-   "strength": "600MG"
+  "2562": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1709": {
-   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
-   "strength": "0.25 mg/2 mL",
-   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
+  "3000": {
+   "alternative_exclude_ids": [
+    661,
+    1263,
+    2145,
+    2156,
+    3001
+   ]
   },
-  "1710": {
-   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
-   "strength": "0.5 mg/2 mL",
-   "usage": "معلّق بوديزونيد للاستنشاق يُستخدم حسب وصف الطبيب."
-  },
-  "1732": {
-   "name_ar": "مانوفيبركايين بلس 15% + 5% بخاخ 15 مل",
-   "name_en": "Manovipercaine Plus 15% + 5% Topical Spray 15 mL",
-   "strength": "15% + 5%"
-  },
-  "1767": {
-   "strength": "15 mg/1.5 mL",
-   "form": "IM injection (ampoule)"
+  "142": {
+   "alternative_exclude_ids": [
+    1768,
+    1842
+   ]
   },
   "1768": {
    "alternative_exclude_ids": [
     142,
     1843
    ]
+  },
+  "1842": {
+   "alternative_exclude_ids": [
+    142,
+    1843
+   ]
+  },
+  "1843": {
+   "alternative_exclude_ids": [
+    1768,
+    1842
+   ]
+  },
+  "741": {
+   "alternative_exclude_ids": [
+    2072,
+    2462,
+    2989
+   ]
+  },
+  "2072": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "2462": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "2989": {
+   "alternative_exclude_ids": [
+    741
+   ]
+  },
+  "1767": {
+   "strength": "15 mg/1.5 mL",
+   "form": "IM injection (ampoule)"
+  },
+  "1841": {
+   "strength": "15 mg/1.5 mL",
+   "form": "IM injection (ampoule)"
+  },
+  "913": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Rectal suppositories"
+  },
+  "2823": {
+   "active_ingredient": "Diclofenac potassium",
+   "form": "Sugar-coated tablets"
+  },
+  "3579": {
+   "active_ingredient": "Ondansetron",
+   "strength": "4 mg/2 mL",
+   "form": "IM or IV injection (ampoule)"
   },
   "1778": {
    "name_ar": "ميجاموكس 228.5 مجم/5 مل، معلق فموي 70 مل",
@@ -764,63 +1099,17 @@
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يدعم التكوّن الطبيعي لخلايا الدم الحمراء، في عبوة 20 كبسولة."
   },
-  "1841": {
-   "strength": "15 mg/1.5 mL",
-   "form": "IM injection (ampoule)"
-  },
-  "1842": {
-   "alternative_exclude_ids": [
-    142,
-    1843
-   ]
-  },
-  "1843": {
-   "alternative_exclude_ids": [
-    1768,
-    1842
-   ]
-  },
-  "1859": {
-   "active_ingredient": "Glucosamine Sulfate + Omega-3 + Vitamin C + Menthol + Camphor + Emu Oil + Peppermint + Clove + Methyl Salicylate + Green Tea + Thyme Extract",
-   "form": "Topical massage cream",
-   "category": "Topical Massage",
-   "usage": "كريم مساج موضعي 100 جم يحتوي على المنثول والكافور وميثيل ساليسيلات ومكونات أخرى. للاستعمال الخارجي فقط."
-  },
   "1868": {
    "active_ingredient": "Undenatured Type II Collagen + Hyaluronic Acid + Boron",
    "form": "Tablets",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي لدعم صحة المفاصل والعظام، في عبوة 20 قرصًا."
   },
-  "1938": {
-   "active_ingredient": "Azithromycin",
-   "category": "Antibiotic",
-   "usage": ""
-  },
-  "1939": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "1941": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2018": {
-   "name_ar": "نوفستوريك بلس 10/10 مجم 30 قرص مغلف",
-   "name_en": "Novistoric Plus 10/10 mg, 30 film-coated tablets",
-   "active_ingredient": "Rosuvastatin + Ezetimibe",
-   "strength": "10MG/10MG",
-   "form": "Film-coated tablets"
+  "1859": {
+   "active_ingredient": "Glucosamine Sulfate + Omega-3 + Vitamin C + Menthol + Camphor + Emu Oil + Peppermint + Clove + Methyl Salicylate + Green Tea + Thyme Extract",
+   "form": "Topical massage cream",
+   "category": "Topical Massage",
+   "usage": "كريم مساج موضعي 100 جم يحتوي على المنثول والكافور وميثيل ساليسيلات ومكونات أخرى. للاستعمال الخارجي فقط."
   },
   "2024": {
    "name_ar": "نوفورابيد بنفيل 100 وحدة/مل، 5 خراطيش × 3 مل",
@@ -844,105 +1133,12 @@
    "form": "Chewable jelly pieces",
    "category": "Dietary Supplement"
   },
-  "2072": {
-   "alternative_exclude_ids": [
-    741
-   ]
-  },
   "2083": {
    "active_ingredient": "Oxomemazine + Guaifenesin + Sodium benzoate",
    "form": "Oral syrup",
    "strength": "1.65 mg + 33.3 mg + 33.3 mg per 5 mL",
    "category": "Antitussive and Expectorant",
    "usage": "شراب 125 مل لتخفيف السعال، يحتوي على أوكسوميمازين وجوايفينيسين وبنزوات الصوديوم."
-  },
-  "2144": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2145": {
-   "alternative_exclude_ids": [
-    150,
-    660,
-    778,
-    1262,
-    1939,
-    1941,
-    2144,
-    2152,
-    2154,
-    2155,
-    2188,
-    2284,
-    2285,
-    2287,
-    2562,
-    3000
-   ]
-  },
-  "2152": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2154": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2155": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2156": {
-   "alternative_exclude_ids": [
-    150,
-    660,
-    778,
-    1262,
-    1939,
-    1941,
-    2144,
-    2152,
-    2154,
-    2155,
-    2188,
-    2284,
-    2285,
-    2287,
-    2562,
-    3000
-   ],
-   "form": "Powder for IV injection or infusion (vial)"
-  },
-  "2160": {
-   "form": "لبوس شرجي",
-   "alternative_exclude_ids": [
-    33,
-    515,
-    2138,
-    2157,
-    2164,
-    2557
-   ]
   },
   "2183": {
    "name_ar": "بنتوليجيك 1% قطرة عين، 30 وحدة × 0.5 مل",
@@ -951,15 +1147,6 @@
    "form": "Preservative-free single-dose eye drops",
    "category": "Ophthalmic Mydriatic and Cycloplegic",
    "usage": "قطرة تُستخدم لتوسيع حدقة العين وإرخاء التركيز مؤقتًا أثناء فحص العين، تحت إشراف طبي. ليست قطرة لعلاج الحساسية."
-  },
-  "2188": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
   },
   "2237": {
    "active_ingredient": "Vardenafil",
@@ -972,170 +1159,12 @@
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يحتوي على لاكتوفيرين وحديد وفيتامينات، في عبوة 10 أكياس، وزن كل كيس 10 جم."
   },
-  "2284": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2285": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2287": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2297": {
-   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
-   "strength": "0.25 mg/mL"
-  },
-  "2298": {
-   "form": "معلّق للاستنشاق بجهاز النيبولايزر",
-   "strength": "0.5 mg/mL"
-  },
-  "2413": {
-   "name_ar": "ساليكورتيدرم 0.02% + 3% مرهم 30 جرام",
-   "name_en": "Salicortiderm 0.02% + 3% Topical Ointment 30 g",
-   "active_ingredient": "Flumethasone pivalate + Salicylic acid",
-   "strength": "0.02% + 3%",
-   "usage": ""
-  },
-  "2462": {
-   "alternative_exclude_ids": [
-    741
-   ]
-  },
-  "2483": {
-   "active_ingredient": "Silymarin–Lecithin Complex",
-   "name_ar": "سيليبيكس، 30 كبسولة",
-   "name_en": "Silipex, 30 capsules"
-  },
-  "2562": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "2652": {
-   "active_ingredient": "Alpha-lipoic acid + Vitamin B1 + Vitamin B6 + Vitamin B12 + Vitamin D3",
-   "usage": ""
-  },
-  "2823": {
-   "active_ingredient": "Diclofenac potassium",
-   "form": "Sugar-coated tablets"
-  },
-  "2871": {
-   "active_ingredient": "Tiemonium Methyl Sulfate"
-  },
-  "2969": {
-   "name_ar": "بيبي زنك أوليف لوشن للأطفال 60 مل",
-   "name_en": "Baby Zinc Olive Lotion, 60 mL",
-   "form": "Lotion"
-  },
-  "2989": {
-   "alternative_exclude_ids": [
-    741
-   ]
-  },
-  "3000": {
-   "alternative_exclude_ids": [
-    661,
-    1263,
-    2145,
-    2156,
-    3001
-   ]
-  },
-  "3001": {
-   "alternative_exclude_ids": [
-    150,
-    660,
-    778,
-    1262,
-    1939,
-    1941,
-    2144,
-    2152,
-    2154,
-    2155,
-    2188,
-    2284,
-    2285,
-    2287,
-    2562,
-    3000
-   ],
-   "form": "Powder for IV injection (vial)"
-  },
-  "3132": {
-   "active_ingredient": "زيت السمك"
-  },
-  "3202": {
-   "name_ar": "كابكسي بلسم مرطب للشعر 250 مل",
-   "name_en": "Capixy Hydrating Conditioner, 250 mL",
-   "form": "Conditioner",
-   "strength": "250ML",
-   "category": "Hair Care",
-   "usage": "بلسم مرطّب للشعر."
-  },
-  "3234": {
-   "name_ar": "أكيوبان 30 مجم 30 قرص",
-   "name_en": "Acupan 30mg 30 tab"
-  },
-  "3280": {
-   "name_ar": "إيزي سويت حلاوة لإزالة الشعر، 12 كيس",
-   "name_en": "Easy Sweet Hair Removal Sugaring Paste, 12 sachets",
-   "active_ingredient": "",
-   "form": "Hair removal paste sachets",
-   "category": "Hair Removal",
-   "usage": "حلاوة لإزالة شعر الجسم، للاستعمال الخارجي فقط."
-  },
   "3424": {
    "name_ar": "دراكون مزيل عرق رول أون، عرض عبوتين Pink Bubble وPassion Peak",
    "name_en": "Drakon Pink Bubble + Passion Peak Roll-on Deodorant, 2-pack",
    "form": "Roll-on deodorant",
    "category": "Deodorant",
    "usage": "عرض عبوتين مزيل عرق رول أون برائحتي Pink Bubble وPassion Peak، للاستعمال الخارجي."
-  },
-  "3441": {
-   "name_ar": "شاى اخضر ايزيس ١٢ ظرف"
-  },
-  "3462": {
-   "active_ingredient": "جلوكوزامين + كوندرويتين + ميثيل سلفونيل ميثان + كولاجين متحلل + جنكة بيلوبا + نحاس + منجنيز + كولي كالسيفيرول + حمض الأسكوربيك"
-  },
-  "3521": {
-   "name_ar": "نيو موف أون فريز جل 100 مل",
-   "name_en": "Neo Move On Freeze Gel, 100 mL",
-   "strength": "100ML"
-  },
-  "3553": {
-   "active_ingredient": "Ibuprofen + Levomenthol",
-   "form": "Gel",
-   "strength": "50 mg/g + 30 mg/g",
-   "category": "Topical analgesic (NSAID + counterirritant)",
-   "usage": "جل موضعي لتخفيف آلام العضلات والمفاصل."
-  },
-  "3579": {
-   "active_ingredient": "Ondansetron",
-   "strength": "4 mg/2 mL",
-   "form": "IM or IV injection (ampoule)"
   },
   "3586": {
    "name_ar": "نيفيا مزيل عرق بخاخ",
@@ -1146,42 +1175,13 @@
    "category": "Deodorant",
    "usage": "بخاخ مزيل للعرق يُستخدم للعناية الشخصية وتقليل رائحة العرق."
   },
-  "3614": {
-   "name_ar": "كالسيماكس ماكس 600 مجم، 30 قرص مغلف",
-   "name_en": "Calcimax Max 600 mg, 30 film-coated tablets",
-   "form": "Film-coated tablets"
-  },
-  "3788": {
-   "name_ar": "كلاري بلسم للشعر 300 مل",
-   "name_en": "Clary Hair Fall Control Conditioner, 300 mL",
-   "form": "Conditioner",
-   "strength": "300ML",
-   "usage": "بلسم مرطب للشعر."
-  },
-  "3892": {
-   "name_ar": "يوريبار كريم للقدمين يوريا 10٪، 75 مل",
-   "name_en": "Urepar Foot Cream Urea 10%, 75 mL",
-   "strength": "10%"
-  },
-  "3961": {
-   "active_ingredient": "Empagliflozin + Linagliptin + Metformin",
-   "form": "أقراص مغلّفة ممتدة المفعول",
-   "strength": "25MG/5MG/1000MG",
-   "usage": "دواء لمرض السكري من النوع الثاني، ويُستخدم حسب وصف الطبيب."
-  },
-  "4001": {
-   "name_ar": "أكسال غسول للجسم 250 مل",
-   "name_en": "Axal Body Wash 250 mL",
-   "strength": "250 mL"
-  },
-  "4088": {
-   "name_en": "360 probiotics cap",
-   "active_ingredient": "البروبيوتيك",
-   "category": "Probiotic Dietary Supplement",
-   "usage": "مكمل غذائي يحتوي على بكتيريا نافعة (بروبيوتيك) لدعم صحة الجهاز الهضمي."
-  },
-  "4111": {
-   "name_ar": "ايزيس بقدونس وكرفس ٢٠ كيس"
+  "3280": {
+   "name_ar": "إيزي سويت حلاوة لإزالة الشعر، 12 كيس",
+   "name_en": "Easy Sweet Hair Removal Sugaring Paste, 12 sachets",
+   "active_ingredient": "",
+   "form": "Hair removal paste sachets",
+   "category": "Hair Removal",
+   "usage": "حلاوة لإزالة شعر الجسم، للاستعمال الخارجي فقط."
   }
  }
 }
