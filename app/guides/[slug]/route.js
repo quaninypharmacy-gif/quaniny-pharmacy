@@ -36,7 +36,7 @@ ${paras(g.intro)}
 </div></section>
 ${g.itemsList.length ? `<section><div class="wrap"><h2 class="med-h2">${esc(g.products_heading || 'منتجات عندنا فيها ' + g.name)}</h2><div class="prod-grid med-grid">${g.itemsList.map(card).join('')}</div></div></section>` : ''}
 <section><div class="wrap prose guide-body">
-${(g.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>${paras(s.p)}${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
+${/* 🆕 07/12/2026 قسم من غير h2 = فقرة ختام (سطر التواصل فى دليل البخاخة — نص الصيدلي بيتحط زي ما هو) */ ""}${(g.sections || []).map((s) => `${s.h2 ? `<h2>${esc(s.h2)}</h2>` : ''}${paras(s.p)}${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
 ${ing ? `<p class="learn-more">أدوية فيها نفس المادة: <a href="/products/ingredient/${ing.slug}" dir="ltr">${esc(ing.name)}</a></p>` : ''}
 ${relHtml}
 ${cta}

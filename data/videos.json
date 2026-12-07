@@ -250,6 +250,28 @@
         "type": "guide",
         "slug": "migraine"
       }
+    },
+    {
+      "id": "ckQ2PWy30vA",
+      "reviewed": true,
+      "short": true,
+      "thumb": "/assets/video-asthma-inhalers-short.webp",
+      "title": "البخاخة مش إدمان | الفرق بين بخاخ الربو الوقائي والإنقاذي وطريقة الاستنشاق الصح",
+      "description": "الفرق بين بخاخ الربو الوقائي والإنقاذي وطريقة الاستنشاق الصح، وأشهر خرافتين بنسمعهم عن البخاخة، في فيديو قصير من صيدلية كوانيني.",
+      "upload_date": "2026-12-07T03:42:00+02:00",
+      "duration": "PT2M12S",
+      "keywords": [
+        "بخاخ الربو",
+        "البخاخ الوقائي",
+        "البخاخ الإنقاذي",
+        "الربو",
+        "اسأل الصيدلي"
+      ],
+      "summary": [],
+      "place": {
+        "type": "guide",
+        "slug": "asthma-inhalers"
+      }
     }
   ]
 }
