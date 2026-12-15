@@ -1,6 +1,16 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
+    "2408": {
+      "name_ar": "ساجليمر بخاخ للأنف 100 مل",
+      "name_en": "SAGLIMER 100ML Spray",
+      "strength": "100ML"
+    },
+    "4077": {
+      "active_ingredient": "Pumpkin seed oil 1000 mg + Saw palmetto extract 160 mg + Stinging nettle root extract 300 mg + Vitamin B6 10 mg + Zinc gluconate 15 mg + Lycopene 3 mg",
+      "category": "Dietary Supplement",
+      "usage": "دعم صحة البروستاتا لدى الرجال"
+    },
     "3016": {
       "name_ar": "هوفكربون 290 مجم كبسولة",
       "strength": "290 mg",

@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-11-09",
  "price_updated_at": "2026-11-09",
- "count": 3708,
+ "count": 3711,
  "items": [
   {
    "id": 2,
@@ -14267,6 +14267,20 @@
    "category": "Laxative",
    "usage": "علاج الإمساك",
    "price": 140,
+   "rx": false
+  },
+  {
+   "id": 1086,
+   "slug": "evastine-10mg-20-tab",
+   "type": "drug",
+   "name_ar": "إيفاستين ١٠ مجم، ٢٠ قرص مغلف",
+   "name_en": "Evastine 10mg 20 tab",
+   "active_ingredient": "Ebastine",
+   "form": "Tab",
+   "strength": "10MG",
+   "category": "Antihistamine",
+   "usage": "أقراص لتخفيف أعراض حساسية الأنف الموسمية أو المستمرة.",
+   "price": 54,
    "rx": false
   },
   {
@@ -35144,6 +35158,20 @@
    "rx": false
   },
   {
+   "id": 2646,
+   "slug": "telfast-120mg-20-tab",
+   "type": "drug",
+   "name_ar": "تلفاست ١٢٠ مجم، ٢٠ قرص مغلف",
+   "name_en": "Telfast 120mg 20 tab",
+   "active_ingredient": "Fexofenadine hydrochloride",
+   "form": "Tab",
+   "strength": "120MG",
+   "category": "Antihistamine",
+   "usage": "أقراص لتخفيف أعراض حساسية الأنف الموسمية.",
+   "price": 116,
+   "rx": false
+  },
+  {
    "id": 2648,
    "slug": "telfast-30mg-5ml-susp",
    "type": "drug",
@@ -51286,6 +51314,20 @@
    "rx": false
   },
   {
+   "id": 4077,
+   "slug": "senjocan-10-capsules",
+   "type": "drug",
+   "name_ar": "سينجوكان، ١٠ كبسولات",
+   "name_en": "Senjocan 10 capsules",
+   "active_ingredient": "Pumpkin seed oil 1000 mg + Saw palmetto extract 160 mg + Stinging nettle root extract 300 mg + Vitamin B6 10 mg + Zinc gluconate 15 mg + Lycopene 3 mg",
+   "form": "Cap",
+   "strength": "",
+   "category": "Dietary Supplement",
+   "usage": "دعم صحة البروستاتا لدى الرجال",
+   "price": 140,
+   "rx": false
+  },
+  {
    "id": 4078,
    "slug": "dozova-flexeta-30-tabs",
    "type": "drug",
@@ -52188,11 +52230,6 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 1086,
-   "slug": "evastine-10mg-20-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 1133,
    "slug": "fastel-180mg-20-tab",
    "reason": "bad_active_ingredient"
@@ -52456,11 +52493,6 @@
    "id": 2590,
    "slug": "sutrim-40mg-100ml-susp",
    "reason": "no_price"
-  },
-  {
-   "id": 2646,
-   "slug": "telfast-120mg-20-tab",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 2647,
@@ -53171,11 +53203,6 @@
    "id": 4076,
    "slug": "disflatyl-40mg-30-tab",
    "reason": "no_price"
-  },
-  {
-   "id": 4077,
-   "slug": "senjocan-10-capsules",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4080,
