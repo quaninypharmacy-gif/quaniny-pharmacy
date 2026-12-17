@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-17",
  "price_updated_at": "2026-12-17",
- "count": 3971,
+ "count": 4041,
  "items": [
   {
    "id": 2,
@@ -942,6 +942,20 @@
    "rx": false
   },
   {
+   "id": 69,
+   "slug": "allear-5mg-20-tab",
+   "type": "drug",
+   "name_ar": "ألير 5 مجم 20 قرص",
+   "name_en": "Allear 5 mg 20 tab",
+   "active_ingredient": "Levocetirizine",
+   "form": "Tab",
+   "strength": "5MG",
+   "category": "Antihistamine",
+   "usage": "علاج الحساسية",
+   "price": 78,
+   "rx": false
+  },
+  {
    "id": 70,
    "slug": "allerban-sr-2mg-20-tab",
    "type": "drug",
@@ -1121,6 +1135,34 @@
    "category": "Antiglaucoma",
    "usage": "علاج الجلوكوما وارتفاع ضغط العين",
    "price": 57,
+   "rx": false
+  },
+  {
+   "id": 83,
+   "slug": "alphavim-300mg-20-cap",
+   "type": "drug",
+   "name_ar": "ألفافيم 300 مجم 20 كبسولة",
+   "name_en": "Alphavim 300 mg 20 cap",
+   "active_ingredient": "Thioctic acid + Vitamin B12 + Vitamin B6 + Folic acid + Ginkgo biloba + Bacopa monnieri",
+   "form": "Cap",
+   "strength": "300MG",
+   "category": "Supplement",
+   "usage": "مكمل غذائي",
+   "price": 160,
+   "rx": false
+  },
+  {
+   "id": 84,
+   "slug": "alphavim-600mg-20-cap",
+   "type": "drug",
+   "name_ar": "ألفافيم 600 مجم 20 كبسولة",
+   "name_en": "Alphavim 600 mg 20 cap",
+   "active_ingredient": "Thioctic acid + Vitamin B12 + Vitamin B6 + Folic acid + Ginkgo biloba + Bacopa extract",
+   "form": "Cap",
+   "strength": "600MG",
+   "category": "Supplement",
+   "usage": "مكمل غذائي",
+   "price": 350,
    "rx": false
   },
   {
@@ -6010,6 +6052,20 @@
    "rx": false
   },
   {
+   "id": 445,
+   "slug": "caro-ca-100-ml-syrup",
+   "type": "drug",
+   "name_ar": "كارو كا 100 مل شراب",
+   "name_en": "CARO CA 100 ML Syrup",
+   "active_ingredient": "Calcium + Cholecalciferol",
+   "form": "Syrup",
+   "strength": "100ML",
+   "category": "Calcium Supplement",
+   "usage": "مكمل غذائي للكالسيوم",
+   "price": 85,
+   "rx": false
+  },
+  {
    "id": 446,
    "slug": "caro-plus-30-pieces",
    "type": "drug",
@@ -7200,6 +7256,20 @@
    "rx": false
   },
   {
+   "id": 533,
+   "slug": "chemicetrizine-5mg-20-tab",
+   "type": "drug",
+   "name_ar": "كيميسيتريزين 5 مجم 20 قرص",
+   "name_en": "Chemicetrizine 5 mg 20 tab",
+   "active_ingredient": "Levocetirizine",
+   "form": "Tab",
+   "strength": "5MG",
+   "category": "Antihistamine",
+   "usage": "علاج الحساسية",
+   "price": 78,
+   "rx": false
+  },
+  {
    "id": 534,
    "slug": "chestoleaf-120ml-syrup",
    "type": "drug",
@@ -7211,6 +7281,20 @@
    "category": "Expectorant",
    "usage": "علاج الكحة وطارد للبلغم",
    "price": 65,
+   "rx": false
+  },
+  {
+   "id": 535,
+   "slug": "chicks-groweefor-kids-250ml-syrup",
+   "type": "drug",
+   "name_ar": "تشيكس جروي للأطفال 250 مل شراب",
+   "name_en": "Chicks Groweefor Kids 250 mL syrup",
+   "active_ingredient": "Arginine + Omega-3 + Zinc + Calcium + Vitamin D3 + Vitamin K2 + Vitamin A + Vitamin B2 + Iodine + Phosphorus",
+   "form": "Syrup",
+   "strength": "250ML",
+   "category": "Nutritional Supplement",
+   "usage": "مكمل غذائي للأطفال",
+   "price": 290,
    "rx": false
   },
   {
@@ -12366,6 +12450,20 @@
    "rx": false
   },
   {
+   "id": 916,
+   "slug": "dora-60-cap",
+   "type": "drug",
+   "name_ar": "دورا كالسيوم وفيتامين د 60 كبسولة",
+   "name_en": "Dora 60 cap",
+   "active_ingredient": "Ascorbic acid + Calcium + Cholecalciferol + Phosphorus",
+   "form": "Tab",
+   "strength": "",
+   "category": "Nutritional Supplement",
+   "usage": "مكمل غذائي",
+   "price": 245,
+   "rx": false
+  },
+  {
    "id": 917,
    "slug": "dormival-20-cap",
    "type": "drug",
@@ -13567,6 +13665,34 @@
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي عام",
    "price": 235,
+   "rx": false
+  },
+  {
+   "id": 1008,
+   "slug": "enrich-10mg-ml-100ml-syrup",
+   "type": "drug",
+   "name_ar": "انريش 10 مجم/مل 100 مل شراب",
+   "name_en": "Enrich 10 mg/mL 100 mL syrup",
+   "active_ingredient": "Iron polymaltose",
+   "form": "Syrup",
+   "strength": "100ML",
+   "category": "Hematinic",
+   "usage": "علاج ومنع نقص الحديد والأنيميا",
+   "price": 34,
+   "rx": false
+  },
+  {
+   "id": 1009,
+   "slug": "enrich-50mg-ml-30ml-oral-drops",
+   "type": "drug",
+   "name_ar": "انريش قطارة 50 مجم/مل 30 مل نقط بالفم",
+   "name_en": "Enrich 50 mg/mL 30 mL oral drops",
+   "active_ingredient": "Iron polymaltose",
+   "form": "Drop",
+   "strength": "30ML",
+   "category": "Hematinic",
+   "usage": "علاج ومنع نقص الحديد والأنيميا",
+   "price": 40,
    "rx": false
   },
   {
@@ -15625,6 +15751,20 @@
    "category": "Fertility Supplement",
    "usage": "دعم وزيادة الخصوبة لدى الرجال",
    "price": 360,
+   "rx": false
+  },
+  {
+   "id": 1157,
+   "slug": "fexon-180mg-10-tab",
+   "type": "drug",
+   "name_ar": "فيكسون 180 مجم 10 قرص",
+   "name_en": "Fexon 180 mg 10 tab",
+   "active_ingredient": "Fexofenadine",
+   "form": "Tab",
+   "strength": "180MG",
+   "category": "Antihistamine",
+   "usage": "علاج أعراض الحساسية والارتيكاريا",
+   "price": 42,
    "rx": false
   },
   {
@@ -22278,6 +22418,20 @@
    "rx": false
   },
   {
+   "id": 1643,
+   "slug": "limitless-man-multigummies-90-gummies",
+   "type": "drug",
+   "name_ar": "ليمتلس مان مالتي جاميز 90 قطعة",
+   "name_en": "LIMITLESS MAN MULTIGUMMIES 90 GUMMIES",
+   "active_ingredient": "Multivitamins + Minerals + Lycopene",
+   "form": "Tab",
+   "strength": "",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي للرجال",
+   "price": 320,
+   "rx": false
+  },
+  {
    "id": 1644,
    "slug": "limitless-methyl-folate-1000mcg-30-tab",
    "type": "drug",
@@ -24669,6 +24823,20 @@
    "category": "Anti-lice",
    "usage": "علاج قمل الرأس للأطفال",
    "price": 100,
+   "rx": false
+  },
+  {
+   "id": 1816,
+   "slug": "micky-vital100ml-syrup",
+   "type": "drug",
+   "name_ar": "ميكي فيتال 100 مل شراب",
+   "name_en": "MICKY VITAL100 mL Syrup",
+   "active_ingredient": "Ascorbic acid + Calcium + Cholecalciferol + Nicotinamide + Pyridoxine + Retinol + Riboflavin + Thiamine + Tocopherol + Iron",
+   "form": "Syrup",
+   "strength": "100ML",
+   "category": "Vitamin Supplement",
+   "usage": "مكمل غذائي للأطفال",
+   "price": 87,
    "rx": false
   },
   {
@@ -28326,6 +28494,20 @@
    "rx": false
   },
   {
+   "id": 2084,
+   "slug": "oponov-20-tab",
+   "type": "drug",
+   "name_ar": "أوبونوف 20 قرص",
+   "name_en": "Oponov 20 tab",
+   "active_ingredient": "Rutoside + Bromelain + Trypsin + Leucine",
+   "form": "Enteric-coated tablet",
+   "strength": "",
+   "category": "Supplement",
+   "usage": "ليس علاجًا للأورام.",
+   "price": 135,
+   "rx": false
+  },
+  {
    "id": 2085,
    "slug": "optaderol-plus-30-cap",
    "type": "drug",
@@ -30538,6 +30720,20 @@
    "rx": false
   },
   {
+   "id": 2248,
+   "slug": "preno-1o-sach",
+   "type": "drug",
+   "name_ar": "برينو 10 أكياس",
+   "name_en": "Preno, 10 sachets",
+   "active_ingredient": "Inulin",
+   "form": "Sach",
+   "strength": "",
+   "category": "Supplement",
+   "usage": "دعم صحة الجسم",
+   "price": 130,
+   "rx": false
+  },
+  {
    "id": 2249,
    "slug": "prepawest-2-sachet",
    "type": "drug",
@@ -31826,6 +32022,20 @@
    "rx": false
   },
   {
+   "id": 2341,
+   "slug": "restage-120ml-spray",
+   "type": "drug",
+   "name_ar": "ريستاج 120 مل بخاخ",
+   "name_en": "Restage 120 mL spray",
+   "active_ingredient": "Menthol + Clove Oil + Peppermint Oil + Camphor Oil",
+   "form": "Spray",
+   "strength": "120ML",
+   "category": "Topical Analgesic",
+   "usage": "تسكين آلام العضلات والمفاصل",
+   "price": 265,
+   "rx": false
+  },
+  {
    "id": 2342,
    "slug": "reta-star-30g-cream",
    "type": "drug",
@@ -32442,6 +32652,20 @@
    "rx": false
   },
   {
+   "id": 2386,
+   "slug": "rotone-complex-30-tab",
+   "type": "drug",
+   "name_ar": "روتون كومبلكس 30 قرص",
+   "name_en": "ROTONE COMPLEX 30 Tab",
+   "active_ingredient": "Iron + Zinc + Copper + Vitamin B1 + Vitamin B2 + Vitamin B6 + Vitamin B12 + Folic Acid + Vitamin C",
+   "form": "Tab",
+   "strength": "",
+   "category": "Supplement",
+   "usage": "مكمل غذائي عام",
+   "price": 120,
+   "rx": false
+  },
+  {
    "id": 2387,
    "slug": "rowachol-45-cap",
    "type": "drug",
@@ -32971,6 +33195,20 @@
    "category": "Dietary supplement - weight management",
    "usage": "مكمل غذائي لدعم إدارة الوزن، وليس دواءً لعلاج السمنة أو الأورام.",
    "price": 180,
+   "rx": false
+  },
+  {
+   "id": 2425,
+   "slug": "sanzal-75ml-spray",
+   "type": "drug",
+   "name_ar": "سانزال 75 مل بخاخ",
+   "name_en": "Sanzal 75 mL spray",
+   "active_ingredient": "Collagenase + Collagen + Hyaluronic acid + Chlorhexidine + Honey extract",
+   "form": "Cream",
+   "strength": "75G",
+   "category": "Topical Analgesic",
+   "usage": "تسكين آلام العضلات",
+   "price": 247,
    "rx": false
   },
   {
@@ -37216,6 +37454,20 @@
    "rx": false
   },
   {
+   "id": 2733,
+   "slug": "trinutrex-30-cap",
+   "type": "drug",
+   "name_ar": "ترينوتريكس 30 كبسولة",
+   "name_en": "Trinutrex 30 cap",
+   "active_ingredient": "Ginkgo biloba + Ginseng + Royal jelly",
+   "form": "Cap",
+   "strength": "",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي",
+   "price": 210,
+   "rx": false
+  },
+  {
    "id": 2734,
    "slug": "triocept-21-tab",
    "type": "drug",
@@ -39330,6 +39582,20 @@
    "rx": false
   },
   {
+   "id": 2888,
+   "slug": "vitorols-30-tab",
+   "type": "drug",
+   "name_ar": "فيتورولز 30 قرص",
+   "name_en": "Vitorols 30 tab",
+   "active_ingredient": "Calcium + Phosphorus + Magnesium + Zinc + Boron + Vitamin D3 + Vitamin C + Vitamin K2 + Vitamin B Complex",
+   "form": "Tab",
+   "strength": "",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي",
+   "price": 130,
+   "rx": false
+  },
+  {
    "id": 2889,
    "slug": "vitro-10-45g-10-sachet",
    "type": "drug",
@@ -39663,6 +39929,20 @@
    "category": "Topical Analgesic",
    "usage": "تخفيف آلام المفاصل والعضلات",
    "price": 85,
+   "rx": false
+  },
+  {
+   "id": 2913,
+   "slug": "welljen-30-tab",
+   "type": "drug",
+   "name_ar": "ويلجين 30 قرص",
+   "name_en": "Welljen 30 tab",
+   "active_ingredient": "Glucosamine + Chondroitin + Methylsulfonylmethane + Ginkgo Biloba + Collagen + Ascorbic Acid",
+   "form": "Tab",
+   "strength": "",
+   "category": "Dietary Supplement",
+   "usage": "مكمل غذائي",
+   "price": 300,
    "rx": false
   },
   {
@@ -45389,6 +45669,20 @@
    "category": "Anti-acne",
    "usage": "يستخدم لعلاج حب الشباب والرؤوس السوداء والرؤوس البيضاء.",
    "price": 135,
+   "rx": false
+  },
+  {
+   "id": 3386,
+   "slug": "lactosorex-drops",
+   "type": "drug",
+   "name_ar": "لاكتوسوريكس نقط",
+   "name_en": "lactosorex drops",
+   "active_ingredient": "Lactase",
+   "form": "Oral drops",
+   "strength": "",
+   "category": "Oral drops - formula verification",
+   "usage": "نقط فموية؛ لا تُستخدم للعين أو لعلاج الجلوكوما.",
+   "price": 125,
    "rx": false
   },
   {
@@ -54954,6 +55248,20 @@
    "rx": false
   },
   {
+   "id": 4165,
+   "slug": "brinomega-syrup-120-ml",
+   "type": "drug",
+   "name_ar": "برين أوميجا شراب ١٢٠ مل",
+   "name_en": "Brinomega Syrup, 120 mL",
+   "active_ingredient": "Omega-3 + Omega-6 + Vitamin E + Thyme oil",
+   "form": "syrup",
+   "strength": "120 ml",
+   "category": "",
+   "usage": "",
+   "price": 129,
+   "rx": false
+  },
+  {
    "id": 4166,
    "slug": "sputal-syrup-100-ml",
    "type": "drug",
@@ -54965,6 +55273,62 @@
    "category": "Ivy leaf cough preparation",
    "usage": "شراب يحتوي على اللبلاب.",
    "price": 65,
+   "rx": false
+  },
+  {
+   "id": 4167,
+   "slug": "bronchopro-syrup-100-ml",
+   "type": "drug",
+   "name_ar": "برونكوبرو شراب ١٠٠ مل",
+   "name_en": "Bronchopro Syrup, 100 mL",
+   "active_ingredient": "Ambroxol",
+   "form": "syrup",
+   "strength": "100 ml",
+   "category": "",
+   "usage": "",
+   "price": 35,
+   "rx": false
+  },
+  {
+   "id": 4169,
+   "slug": "rancif-500-mg-10-tablets",
+   "type": "drug",
+   "name_ar": "رانسيف ٥٠٠ مجم، ١٠ أقراص",
+   "name_en": "Rancif 500 mg, 10 tablets",
+   "active_ingredient": "Ciprofloxacin",
+   "form": "tab",
+   "strength": "500 mg",
+   "category": "",
+   "usage": "",
+   "price": 69,
+   "rx": false
+  },
+  {
+   "id": 4170,
+   "slug": "oramax-mouth-spray-30-ml",
+   "type": "drug",
+   "name_ar": "أوراماكس بخاخ للفم، ٣٠ مل",
+   "name_en": "Oramax Mouth Spray, 30 mL",
+   "active_ingredient": "Clove oil + Thyme oil + Chamomile + Menthol + Sage oil + Myrrh oil",
+   "form": "spray",
+   "strength": "30 ml",
+   "category": "",
+   "usage": "",
+   "price": 65,
+   "rx": false
+  },
+  {
+   "id": 4171,
+   "slug": "santa-flata-baby-oral-drops-10-ml",
+   "type": "drug",
+   "name_ar": "سانتا فلاتا نقط بالفم للأطفال، ١٠ مل",
+   "name_en": "Santa Flata Baby Oral Drops, 10 mL",
+   "active_ingredient": "Lactobacillus reuteri",
+   "form": "drop",
+   "strength": "10 ml",
+   "category": "",
+   "usage": "",
+   "price": 85,
    "rx": false
   },
   {
@@ -55010,6 +55374,48 @@
    "rx": false
   },
   {
+   "id": 4180,
+   "slug": "flatocarbon-30-capsules",
+   "type": "drug",
+   "name_ar": "فلاتوكاربون ٣٠ كبسولة",
+   "name_en": "Flatocarbon, 30 capsules",
+   "active_ingredient": "Activated charcoal + Ginger extract + Alpha-galactosidase",
+   "form": "caps",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 99.9,
+   "rx": false
+  },
+  {
+   "id": 4182,
+   "slug": "selective-q10-30-capsules",
+   "type": "drug",
+   "name_ar": "سيليكتف كيو ١٠، ٣٠ كبسولة",
+   "name_en": "Selective Q10, 30 capsules",
+   "active_ingredient": "Coenzyme Q10",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 350,
+   "rx": false
+  },
+  {
+   "id": 4183,
+   "slug": "byacored-20-tab",
+   "type": "drug",
+   "name_ar": "Byacored 20 tab",
+   "name_en": "Byacored 20 tab",
+   "active_ingredient": "Trypsin + Rutoside + Bromelain",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 160,
+   "rx": false
+  },
+  {
    "id": 4188,
    "slug": "feburic-40-mg-10-tablets",
    "type": "drug",
@@ -55052,6 +55458,20 @@
    "rx": false
   },
   {
+   "id": 4193,
+   "slug": "liopath-comp-30-capsules",
+   "type": "drug",
+   "name_ar": "ليوباث كومب، ٣٠ كبسولة",
+   "name_en": "Liopath Comp, 30 capsules",
+   "active_ingredient": "Thioctic acid + Benfotiamine + Cyanocobalamin",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 300,
+   "rx": false
+  },
+  {
    "id": 4194,
    "slug": "abilify-10-mg-10-tablets",
    "type": "drug",
@@ -55063,6 +55483,34 @@
    "category": "Atypical antipsychotic",
    "usage": "مضاد ذهان يُستخدم في الفصام وبعض حالات الاضطراب ثنائي القطب وفق تشخيص ووصفة اختصاصي.",
    "price": 220.5,
+   "rx": false
+  },
+  {
+   "id": 4195,
+   "slug": "somazina-supra-500-mg-20-capsules",
+   "type": "drug",
+   "name_ar": "سومازينا سوبرا ٥٠٠ مجم، ٢٠ كبسولة",
+   "name_en": "Somazina Supra 500 mg, 20 capsules",
+   "active_ingredient": "Citicoline",
+   "form": "cap",
+   "strength": "500 mg",
+   "category": "",
+   "usage": "",
+   "price": 695,
+   "rx": false
+  },
+  {
+   "id": 4196,
+   "slug": "moonflex-30-tablets",
+   "type": "drug",
+   "name_ar": "مون فليكس ٣٠ قرص",
+   "name_en": "Moonflex, 30 tablets",
+   "active_ingredient": "Glucosamine + Chondroitin + Methylsulfonylmethane",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 420,
    "rx": false
   },
   {
@@ -55108,6 +55556,20 @@
    "rx": false
   },
   {
+   "id": 4201,
+   "slug": "futacoxib-60-mg-30-tablets",
+   "type": "drug",
+   "name_ar": "فوتاكوكسِب ٦٠ مجم، ٣٠ قرص",
+   "name_en": "Futacoxib 60 mg, 30 tablets",
+   "active_ingredient": "Etoricoxib",
+   "form": "tab",
+   "strength": "60 mg",
+   "category": "",
+   "usage": "",
+   "price": 231,
+   "rx": false
+  },
+  {
    "id": 4202,
    "slug": "sulfozinc-20-mg-5-ml-80-ml-syrup",
    "type": "drug",
@@ -55122,6 +55584,34 @@
    "rx": false
   },
   {
+   "id": 4203,
+   "slug": "sinomarin-children-nasal-spray-100-ml",
+   "type": "drug",
+   "name_ar": "سينومارين بخاخ أنف للأطفال، ١٠٠ مل",
+   "name_en": "Sinomarin Children Nasal Spray, 100 mL",
+   "active_ingredient": "Sea water",
+   "form": "nasal spray",
+   "strength": "",
+   "category": "Saline nasal hygiene",
+   "usage": "بخاخ محلول ملحي للأنف للمساعدة على التنظيف وإزالة المخاط.",
+   "price": 330,
+   "rx": false
+  },
+  {
+   "id": 4206,
+   "slug": "jointguard-30-capsules",
+   "type": "drug",
+   "name_ar": "جوينت جارد ٣٠ كبسولة",
+   "name_en": "Jointguard, 30 capsules",
+   "active_ingredient": "Glucosamine + Ginkgo biloba",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 220,
+   "rx": false
+  },
+  {
    "id": 4208,
    "slug": "arcoxia-120-mg-7-tablets",
    "type": "drug",
@@ -55133,6 +55623,20 @@
    "category": "NSAID",
    "usage": "مضاد التهاب انتقائي COX-2؛ قوة ١٢٠ مجم للاستخدام القصير في نوبات النقرس الحادة حسب النشرة.",
    "price": 137,
+   "rx": false
+  },
+  {
+   "id": 4209,
+   "slug": "potarino-syrup-360-ml",
+   "type": "drug",
+   "name_ar": "بوتارينو شراب، ٣٦٠ مل",
+   "name_en": "POTARINO Syrup 360 ml",
+   "active_ingredient": "Electrolytes + Zinc",
+   "form": "syrup",
+   "strength": "360 ml",
+   "category": "",
+   "usage": "",
+   "price": 75,
    "rx": false
   },
   {
@@ -55290,6 +55794,118 @@
    "rx": false
   },
   {
+   "id": 4223,
+   "slug": "zomegipral-40-mg-vial",
+   "type": "drug",
+   "name_ar": "زوميجيبرال ٤٠ مجم، فيال",
+   "name_en": "Zomegipral 40 mg Vial",
+   "active_ingredient": "Esomeprazole",
+   "form": "vial",
+   "strength": "40MG",
+   "category": "",
+   "usage": "",
+   "price": 48,
+   "rx": false
+  },
+  {
+   "id": 4224,
+   "slug": "selective-d-blend-30-tablets",
+   "type": "drug",
+   "name_ar": "سيليكتف دي بلند، ٣٠ قرص",
+   "name_en": "Selective D Blend, 30 tablets",
+   "active_ingredient": "Cholecalciferol + Menaquinone",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 195,
+   "rx": false
+  },
+  {
+   "id": 4225,
+   "slug": "dulopressive-20mg-30-cap",
+   "type": "drug",
+   "name_ar": "دولوبريسيف ٢٠ مجم، ٣٠ كبسولة",
+   "name_en": "DULOPRESSIVE 20MG 30 CAP",
+   "active_ingredient": "Duloxetine",
+   "form": "cap",
+   "strength": "20MG",
+   "category": "",
+   "usage": "",
+   "price": 112,
+   "rx": false
+  },
+  {
+   "id": 4226,
+   "slug": "cartino-plus-20-cap",
+   "type": "drug",
+   "name_ar": "كارتينو بلس، ٢٠ كبسولة",
+   "name_en": "CARTINO PLUS 20 CAP",
+   "active_ingredient": "Collagen + Glucosamine + Methylsulfonylmethane + Chondroitin + Hyaluronic Acid + Curcuma + Boswellia",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 460,
+   "rx": false
+  },
+  {
+   "id": 4227,
+   "slug": "frost-max-massage-spray-200-ml",
+   "type": "drug",
+   "name_ar": "فروست ماكس بخاخ مساج، ٢٠٠ مل",
+   "name_en": "Frost Max Massage Spray, 200 mL",
+   "active_ingredient": "Menthol + Camphor + Eucalyptus oil",
+   "form": "spray",
+   "strength": "200 ML",
+   "category": "",
+   "usage": "",
+   "price": 250,
+   "rx": false
+  },
+  {
+   "id": 4229,
+   "slug": "francotretinoin-0-05-pct-gm",
+   "type": "drug",
+   "name_ar": "فرانكوتريتينوين ٠٫٠٥٪",
+   "name_en": "FRANCOTRETINOIN 0.05% GM",
+   "active_ingredient": "Tretinoin",
+   "form": "",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 47,
+   "rx": false
+  },
+  {
+   "id": 4230,
+   "slug": "feramix-fe-20-tablets",
+   "type": "drug",
+   "name_ar": "فيراميكس إف إي، ٢٠ قرص",
+   "name_en": "Feramix Fe, 20 tablets",
+   "active_ingredient": "Iron + Lactoferrin + Folic acid + Ascorbic acid",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 140,
+   "rx": false
+  },
+  {
+   "id": 4233,
+   "slug": "item-n-hair-shampoo",
+   "type": "drug",
+   "name_ar": "أيتم إن شامبو للشعر",
+   "name_en": "Item N Hair Shampoo",
+   "active_ingredient": "Phenothrin",
+   "form": "",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 60,
+   "rx": false
+  },
+  {
    "id": 4234,
    "slug": "tarolimus-0-1-pct-ointment-15-g",
    "type": "drug",
@@ -55332,6 +55948,34 @@
    "rx": false
   },
   {
+   "id": 4237,
+   "slug": "averocobavit-5mg-30-tablet",
+   "type": "drug",
+   "name_ar": "أفيروكوبافيت، ٣٠ قرص",
+   "name_en": "AVEROCOBAVIT 5MG 30 TABLET",
+   "active_ingredient": "Mecobalamin",
+   "form": "tablet",
+   "strength": "5MG",
+   "category": "",
+   "usage": "",
+   "price": 162,
+   "rx": false
+  },
+  {
+   "id": 4239,
+   "slug": "pyridovit-30-capsules",
+   "type": "drug",
+   "name_ar": "بيريدوفيت ٣٠ كبسولة",
+   "name_en": "Pyridovit, 30 capsules",
+   "active_ingredient": "Benfotiamine + Riboflavin + Pyridoxine + Folic Acid + Cyanocobalamin + Pantothenic Acid",
+   "form": "caps",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 150,
+   "rx": false
+  },
+  {
    "id": 4240,
    "slug": "mobic-15-mg-30-tablets",
    "type": "drug",
@@ -55360,6 +56004,34 @@
    "rx": false
   },
   {
+   "id": 4242,
+   "slug": "pharsert-30gm-topical-cream",
+   "type": "drug",
+   "name_ar": "فارسيرت كريم موضعي، ٣٠ جم",
+   "name_en": "PHARSERT 30GM TOPICAL CREAM",
+   "active_ingredient": "Sertaconazole",
+   "form": "cream",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 64,
+   "rx": false
+  },
+  {
+   "id": 4243,
+   "slug": "nerotonex-20-capsules",
+   "type": "drug",
+   "name_ar": "نيروتونيكس ٢٠ كبسولة",
+   "name_en": "Nerotonex, 20 capsules",
+   "active_ingredient": "Alpha lipoic acid + Benfotiamine + Vitamin B Complex + L-Carnitine",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 225,
+   "rx": false
+  },
+  {
    "id": 4244,
    "slug": "acc-long-600-mg-10-effervescent-tablets",
    "type": "drug",
@@ -55371,6 +56043,20 @@
    "category": "Mucolytic",
    "usage": "مذيب للبلغم في حالات السعال المصحوب بإفرازات لزجة؛ هذه العبوة الفوارة ليست بروتوكول علاج تسمم الباراسيتامول.",
    "price": 91,
+   "rx": false
+  },
+  {
+   "id": 4247,
+   "slug": "trioglobinal-30-tablets",
+   "type": "drug",
+   "name_ar": "تريوجلوبينال ٣٠ قرص",
+   "name_en": "Trioglobinal, 30 tablets",
+   "active_ingredient": "Iron + Levomefolate + Lactoferrin + Ascorbic Acid + Vitamin B Complex",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 255,
    "rx": false
   },
   {
@@ -55388,6 +56074,20 @@
    "rx": false
   },
   {
+   "id": 4251,
+   "slug": "dryolief-5-pct-20-mono-dose-eye-drops",
+   "type": "drug",
+   "name_ar": "درايوليف قطرة للعين، ٢٠ وحدة أحادية الجرعة",
+   "name_en": "Dryolief 5% 20 Mono Dose eye drops",
+   "active_ingredient": "Lifitegrast",
+   "form": "eye drops",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 608,
+   "rx": false
+  },
+  {
    "id": 4253,
    "slug": "nazowell-150-mg-1-cap",
    "type": "drug",
@@ -55402,6 +56102,118 @@
    "rx": false
   },
   {
+   "id": 4254,
+   "slug": "torbenor-300mg-10-cap",
+   "type": "drug",
+   "name_ar": "توربينور ٣٠٠ مجم، ١٠ كبسولات",
+   "name_en": "torbenor 300mg 10 cap",
+   "active_ingredient": "Cefdinir",
+   "form": "cap",
+   "strength": "300mg",
+   "category": "",
+   "usage": "",
+   "price": 157,
+   "rx": false
+  },
+  {
+   "id": 4255,
+   "slug": "caltonex-children-s-syrup-120-ml",
+   "type": "drug",
+   "name_ar": "كالتونيكس للأطفال شراب، ١٢٠ مل",
+   "name_en": "Caltonex Children’s Syrup, 120 mL",
+   "active_ingredient": "Calcium + Vitamin D3 + Magnesium + Zinc",
+   "form": "syrup",
+   "strength": "120ML",
+   "category": "",
+   "usage": "شراب مكمل غذائي للأطفال يحتوي على الكالسيوم وفيتامين د وعناصر أخرى؛ لا يُعتبر علاجًا لتأخر النمو دون تقييم.",
+   "price": 150,
+   "rx": false
+  },
+  {
+   "id": 4256,
+   "slug": "folic-b-complex-20-tablets",
+   "type": "drug",
+   "name_ar": "فوليك بي كومبلكس ٢٠ قرص",
+   "name_en": "Folic B Complex, 20 tablets",
+   "active_ingredient": "Pyridoxine + Folic acid + Cyanocobalamin",
+   "form": "tab",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 100,
+   "rx": false
+  },
+  {
+   "id": 4257,
+   "slug": "rheumamax-100-mg-10-tab",
+   "type": "drug",
+   "name_ar": "ريوما ماكس، ١٠ وحدات",
+   "name_en": "RHEUMAMAX 100 mg 10 tab",
+   "active_ingredient": "Celecoxib",
+   "form": "tab",
+   "strength": "100 mg",
+   "category": "",
+   "usage": "طابق المادة والتركيز المكتوب على هذه العبوة؛ لا يُطابق تلقائيًا عبوة ٢٠٠ مجم.",
+   "price": 19.2,
+   "rx": false
+  },
+  {
+   "id": 4260,
+   "slug": "itronox-100-mg-5-capsules",
+   "type": "drug",
+   "name_ar": "إيترونوكس ١٠٠ مجم، ٥ كبسولات",
+   "name_en": "Itronox 100 mg, 5 capsules",
+   "active_ingredient": "Itraconazole",
+   "form": "cap",
+   "strength": "100 mg",
+   "category": "",
+   "usage": "",
+   "price": 36,
+   "rx": false
+  },
+  {
+   "id": 4262,
+   "slug": "symmebact-vit-100-ml-syrup",
+   "type": "drug",
+   "name_ar": "سيمباكت فيت شراب، ١٠٠ مل",
+   "name_en": "symmebact vit 100 ml syrup",
+   "active_ingredient": "Lactobacillus rhamnosus + Vitamin B Complex + Zinc",
+   "form": "syrup",
+   "strength": "100 ml",
+   "category": "",
+   "usage": "",
+   "price": 88,
+   "rx": false
+  },
+  {
+   "id": 4263,
+   "slug": "somatropin-4-m-iu-1-vial",
+   "type": "drug",
+   "name_ar": "سوماتروبين، فيال واحد",
+   "name_en": "somatropin 4 m iu 1 vial",
+   "active_ingredient": "Somatropin",
+   "form": "vial",
+   "strength": "",
+   "category": "",
+   "usage": "طابق الشركة والمستحضر وطريقة التحضير ووحدة القوة والصيغة قبل الصرف؛ الجرعة حسب اختصاصي الغدد.",
+   "price": 321,
+   "rx": false
+  },
+  {
+   "id": 4264,
+   "slug": "albustix-d-16-12-5-mg-30-tab",
+   "type": "drug",
+   "name_ar": "ألبوستيكس دي ١٦/١٢٫٥ مجم، ٣٠ قرص",
+   "name_en": "albustix d 16/12.5 mg 30 tab",
+   "active_ingredient": "Candesartan + Hydrochlorothiazide",
+   "form": "tab",
+   "strength": "16/12.5 mg",
+   "category": "",
+   "usage": "",
+   "price": 156,
+   "rx": false
+  },
+  {
    "id": 4266,
    "slug": "efexor-xr-75-mg-14-capsules",
    "type": "drug",
@@ -55413,6 +56225,20 @@
    "category": "SNRI",
    "usage": "مضاد اكتئاب ممتد الإطلاق؛ حسب التشخيص والوصفة.",
    "price": 158,
+   "rx": false
+  },
+  {
+   "id": 4269,
+   "slug": "latipen-20-capsules",
+   "type": "drug",
+   "name_ar": "لاتيبن ٢٠ كبسولة",
+   "name_en": "Latipen, 20 capsules",
+   "active_ingredient": "Yeast Peptides + Green Tea Extract",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 300,
    "rx": false
   },
   {
@@ -55441,6 +56267,20 @@
    "category": "Probiotic and digestive enzyme supplement",
    "usage": "مكمل بروبيوتيك وإنزيمات هضمية؛ لا يُعامل كبديل للعلاج أو تقييم سبب اضطراب هضمي مستمر.",
    "price": 390,
+   "rx": false
+  },
+  {
+   "id": 4273,
+   "slug": "torbenor-250-mg-susp",
+   "type": "drug",
+   "name_ar": "توربينور 250 مجم معلق فموي",
+   "name_en": "torbenor 250 mg susp",
+   "active_ingredient": "Cefdinir",
+   "form": "susp",
+   "strength": "125 mg",
+   "category": "",
+   "usage": "",
+   "price": 155,
    "rx": false
   },
   {
@@ -55497,6 +56337,146 @@
    "category": "",
    "usage": "إمباغليفلوزين منفرد (مثبط SGLT2).",
    "price": 303,
+   "rx": false
+  },
+  {
+   "id": 4279,
+   "slug": "ferrotron-forte-27mg-30-cap",
+   "type": "drug",
+   "name_ar": "فيروترون فورت 27 مجم 30 كبسولة",
+   "name_en": "FERROTRON FORTE 27MG 30 CAP",
+   "active_ingredient": "Iron + Ascorbic acid + Zinc + Copper + Folic acid + Thiamine + Riboflavin + Pyridoxine + Cyanocobalamin + Biotin + Molybdenum",
+   "form": "cap",
+   "strength": "27MG",
+   "category": "",
+   "usage": "",
+   "price": 210,
+   "rx": false
+  },
+  {
+   "id": 4280,
+   "slug": "pregtility-60-cap",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "PREGTILITY 60 cap",
+   "active_ingredient": "Inositol + Coenzyme Q10 + Folic acid",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 450,
+   "rx": false
+  },
+  {
+   "id": 4281,
+   "slug": "c-retard-500-mg-20-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "c retard 500 mg 20 tab",
+   "active_ingredient": "Ascorbic acid",
+   "form": "tab",
+   "strength": "500 mg",
+   "category": "",
+   "usage": "",
+   "price": 80,
+   "rx": false
+  },
+  {
+   "id": 4283,
+   "slug": "protofix-20-mg-21-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "protofix 20 mg 21 tab",
+   "active_ingredient": "Pantoprazole",
+   "form": "tab",
+   "strength": "20 mg",
+   "category": "",
+   "usage": "",
+   "price": 135,
+   "rx": false
+  },
+  {
+   "id": 4284,
+   "slug": "dilateral-6-25-mg-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "dilateral 6.25 mg tab",
+   "active_ingredient": "Carvedilol",
+   "form": "tab",
+   "strength": "6.25 mg",
+   "category": "",
+   "usage": "",
+   "price": 48,
+   "rx": false
+  },
+  {
+   "id": 4285,
+   "slug": "euthyrox-25-mg-100-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "euthyrox 25 mg 100 tab",
+   "active_ingredient": "Levothyroxine",
+   "form": "tab",
+   "strength": "25 mg",
+   "category": "",
+   "usage": "",
+   "price": 77,
+   "rx": false
+  },
+  {
+   "id": 4288,
+   "slug": "baritava-4mg-28-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "BARITAVA 4MG 28 TAB",
+   "active_ingredient": "Baricitinib",
+   "form": "tab",
+   "strength": "4MG",
+   "category": "",
+   "usage": "",
+   "price": 2254,
+   "rx": false
+  },
+  {
+   "id": 4290,
+   "slug": "nerkadou-2-5-mg-30-tab",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "nerkadou 2.5 mg 30 tab",
+   "active_ingredient": "Bisoprolol",
+   "form": "tab",
+   "strength": "2.5 mg",
+   "category": "",
+   "usage": "",
+   "price": 60,
+   "rx": false
+  },
+  {
+   "id": 4291,
+   "slug": "fenupolyen-30-cap",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "FENUPOLYEN 30 CAP",
+   "active_ingredient": "Fenugreek + Fennel",
+   "form": "cap",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 105,
+   "rx": false
+  },
+  {
+   "id": 4292,
+   "slug": "ponid-antiseptic-solution",
+   "type": "drug",
+   "name_ar": "",
+   "name_en": "ponid antiseptic solution",
+   "active_ingredient": "Povidone-Iodine",
+   "form": "solution",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 95,
    "rx": false
   },
   {
@@ -55600,21 +56580,6 @@
  ],
  "held": [
   {
-   "id": 69,
-   "slug": "allear-5mg-20-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 83,
-   "slug": "alphavim-300mg-20-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 84,
-   "slug": "alphavim-600mg-20-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 99,
    "slug": "amavarol-000iu-amp",
    "reason": "broken_name"
@@ -55660,24 +56625,9 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 445,
-   "slug": "caro-ca-100-ml-syrup",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 517,
    "slug": "ceutismile-50g-cream",
    "reason": "no_price"
-  },
-  {
-   "id": 533,
-   "slug": "chemicetrizine-5mg-20-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 535,
-   "slug": "chicks-groweefor-kids-250ml-syrup",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 597,
@@ -55715,11 +56665,6 @@
    "reason": "no_price"
   },
   {
-   "id": 916,
-   "slug": "dora-60-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 968,
    "slug": "egy-totavit-100ml-syrup",
    "reason": "bad_active_ingredient"
@@ -55727,21 +56672,6 @@
   {
    "id": 974,
    "slug": "elbavit-calcium-60ml-syrup",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 1008,
-   "slug": "enrich-10mg-ml-100ml-syrup",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 1009,
-   "slug": "enrich-50mg-ml-30ml-oral-drops",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 1157,
-   "slug": "fexon-180mg-10-tab",
    "reason": "bad_active_ingredient"
   },
   {
@@ -55765,19 +56695,9 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 1643,
-   "slug": "limitless-man-multigummies-90-gummies",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 1803,
    "slug": "mesocept-5mg-amp",
    "reason": "no_price"
-  },
-  {
-   "id": 1816,
-   "slug": "micky-vital100ml-syrup",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 1894,
@@ -55795,33 +56715,8 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 2084,
-   "slug": "oponov-20-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 2172,
    "slug": "pediamil-h-a-350g-sach",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2248,
-   "slug": "preno-1o-sach",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2341,
-   "slug": "restage-120ml-spray",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2386,
-   "slug": "rotone-complex-30-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2425,
-   "slug": "sanzal-75ml-spray",
    "reason": "bad_active_ingredient"
   },
   {
@@ -55835,24 +56730,9 @@
    "reason": "no_price"
   },
   {
-   "id": 2733,
-   "slug": "trinutrex-30-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 2876,
    "slug": "visine-a-c-0-05-pct-15ml-eye-drops",
    "reason": "no_price"
-  },
-  {
-   "id": 2888,
-   "slug": "vitorols-30-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2913,
-   "slug": "welljen-30-tab",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 3019,
@@ -55877,11 +56757,6 @@
   {
    "id": 3365,
    "slug": "cerelac-rice-without-milk-400g",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 3386,
-   "slug": "lactosorex-drops",
    "reason": "bad_active_ingredient"
   },
   {
@@ -55980,34 +56855,9 @@
    "reason": "no_price"
   },
   {
-   "id": 4165,
-   "slug": "brinomega-syrup-120-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4167,
-   "slug": "bronchopro-syrup-100-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4168,
    "slug": "novactam-750-mg-vial",
    "reason": "no_price"
-  },
-  {
-   "id": 4169,
-   "slug": "rancif-500-mg-10-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4170,
-   "slug": "oramax-mouth-spray-30-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4171,
-   "slug": "santa-flata-baby-oral-drops-10-ml",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4172,
@@ -56035,23 +56885,8 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4180,
-   "slug": "flatocarbon-30-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4181,
    "slug": "mazenger-syrup-120-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4182,
-   "slug": "selective-q10-30-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4183,
-   "slug": "byacored-20-tab",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56085,34 +56920,9 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4193,
-   "slug": "liopath-comp-30-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4195,
-   "slug": "somazina-supra-500-mg-20-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4196,
-   "slug": "moonflex-30-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4200,
    "slug": "epicopentin-600-mg-30-tablets",
    "reason": "no_price"
-  },
-  {
-   "id": 4201,
-   "slug": "futacoxib-60-mg-30-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4203,
-   "slug": "sinomarin-children-nasal-spray-100-ml",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4204,
@@ -56125,18 +56935,8 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4206,
-   "slug": "jointguard-30-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4207,
    "slug": "persifoy-lozeners",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4209,
-   "slug": "potarino-syrup-360-ml",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56150,73 +56950,13 @@
    "reason": "no_price"
   },
   {
-   "id": 4223,
-   "slug": "zomegipral-40-mg-vial",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4224,
-   "slug": "selective-d-blend-30-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4225,
-   "slug": "dulopressive-20mg-30-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4226,
-   "slug": "cartino-plus-20-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4227,
-   "slug": "frost-max-massage-spray-200-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4229,
-   "slug": "francotretinoin-0-05-pct-gm",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4230,
-   "slug": "feramix-fe-20-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4231,
    "slug": "singulair-pediatric-5-mg",
    "reason": "no_price"
   },
   {
-   "id": 4233,
-   "slug": "item-n-hair-shampoo",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4237,
-   "slug": "averocobavit-5mg-30-tablet",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4238,
    "slug": "vensana-massage-cream",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4239,
-   "slug": "pyridovit-30-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4242,
-   "slug": "pharsert-30gm-topical-cream",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4243,
-   "slug": "nerotonex-20-capsules",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56230,11 +56970,6 @@
    "reason": "no_price"
   },
   {
-   "id": 4247,
-   "slug": "trioglobinal-30-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4249,
    "slug": "cogicin-1000-30-tab",
    "reason": "no_price"
@@ -56245,34 +56980,9 @@
    "reason": "no_price"
   },
   {
-   "id": 4251,
-   "slug": "dryolief-5-pct-20-mono-dose-eye-drops",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4252,
    "slug": "cryoverd-cold-aerosol-spry",
    "reason": "no_price"
-  },
-  {
-   "id": 4254,
-   "slug": "torbenor-300mg-10-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4255,
-   "slug": "caltonex-children-s-syrup-120-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4256,
-   "slug": "folic-b-complex-20-tablets",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4257,
-   "slug": "rheumamax-100-mg-10-tab",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4258,
@@ -56285,28 +56995,8 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4260,
-   "slug": "itronox-100-mg-5-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4261,
    "slug": "hepta-panthenol-heel-gel-75-g",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4262,
-   "slug": "symmebact-vit-100-ml-syrup",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4263,
-   "slug": "somatropin-4-m-iu-1-vial",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4264,
-   "slug": "albustix-d-16-12-5-mg-30-tab",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56325,19 +57015,9 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4269,
-   "slug": "latipen-20-capsules",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4272,
    "slug": "aleavia-plus-ear-drops",
    "reason": "no_price"
-  },
-  {
-   "id": 4273,
-   "slug": "torbenor-250-mg-susp",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4274,
@@ -56345,38 +57025,8 @@
    "reason": "no_price"
   },
   {
-   "id": 4279,
-   "slug": "ferrotron-forte-27mg-30-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4280,
-   "slug": "pregtility-60-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4281,
-   "slug": "c-retard-500-mg-20-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4282,
    "slug": "vendoty-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4283,
-   "slug": "protofix-20-mg-21-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4284,
-   "slug": "dilateral-6-25-mg-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4285,
-   "slug": "euthyrox-25-mg-100-tab",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56390,28 +57040,8 @@
    "reason": "no_price"
   },
   {
-   "id": 4288,
-   "slug": "baritava-4mg-28-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4289,
    "slug": "superkids-curly-shampoo",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4290,
-   "slug": "nerkadou-2-5-mg-30-tab",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4291,
-   "slug": "fenupolyen-30-cap",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4292,
-   "slug": "ponid-antiseptic-solution",
    "reason": "bad_active_ingredient"
   },
   {
