@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-17",
- "price_updated_at": "2026-12-17",
- "count": 4041,
+ "generated_at": "2026-12-18",
+ "price_updated_at": "2026-12-18",
+ "count": 4066,
  "items": [
   {
    "id": 2,
@@ -3697,6 +3697,48 @@
    "category": "Vitamin",
    "usage": "فيتامينات ب حقنية وفق استطباب النشرة.",
    "price": 48,
+   "rx": false
+  },
+  {
+   "id": 270,
+   "slug": "bebelac-400g-powder",
+   "type": "cosmetic",
+   "name_ar": "بيبيلاك 2 لبن أطفال 400 جرام بودرة",
+   "name_en": "Bebelac 2 400 g powder",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Formula",
+   "usage": "غذاء وحليب للرضع",
+   "price": 363,
+   "rx": false
+  },
+  {
+   "id": 271,
+   "slug": "bebelac-1-powder-milk",
+   "type": "cosmetic",
+   "name_ar": "بيبيلاك 1 حليب 400 جرام بودرة",
+   "name_en": "Bebelac 1 Milk Powder, 400 g",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Formula",
+   "usage": "غذاء وحليب للرضع",
+   "price": 363,
+   "rx": false
+  },
+  {
+   "id": 272,
+   "slug": "bebelac-ec-milk-400g",
+   "type": "cosmetic",
+   "name_ar": "بيبيلاك اي سي 400 جرام",
+   "name_en": "Bebelac EC Milk 400 g",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Formula",
+   "usage": "غذاء وحليب للرضع لعلاج المغص",
+   "price": 349,
    "rx": false
   },
   {
@@ -21368,6 +21410,34 @@
    "rx": false
   },
   {
+   "id": 1565,
+   "slug": "lacto-1-milk-400-gm",
+   "type": "cosmetic",
+   "name_ar": "لاكتو 1 لبن 400 جرام",
+   "name_en": "LACTO 1 MILK 400 g",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Nutrition",
+   "usage": "تغذية الرضع من الولادة لستة أشهر",
+   "price": 230,
+   "rx": false
+  },
+  {
+   "id": 1566,
+   "slug": "lacto-2-advanced-milk-400-gm",
+   "type": "cosmetic",
+   "name_ar": "لاكتو 2 ادفانسد لبن اطفال 400 جم",
+   "name_en": "LACTO 2 ADVANCED MILK 400 g",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Nutrition",
+   "usage": "تغذية الرضع من ستة أشهر فما فوق",
+   "price": 275,
+   "rx": false
+  },
+  {
    "id": 1567,
    "slug": "lacto-apex-20-cap",
    "type": "drug",
@@ -26660,6 +26730,34 @@
    "rx": false
   },
   {
+   "id": 1949,
+   "slug": "nestogen-1-milk-400-gm-400-g",
+   "type": "cosmetic",
+   "name_ar": "نيستوجين 1 لبن اطفال 400 جم",
+   "name_en": "NESTOGEN 1 MILK 400 g 400 g",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Nutrition",
+   "usage": "تغذية الرضع من الولادة لستة أشهر",
+   "price": 275,
+   "rx": false
+  },
+  {
+   "id": 1950,
+   "slug": "nestogen-2-400g-powder",
+   "type": "cosmetic",
+   "name_ar": "نيستوجين 2 حليب 400 جرام بودرة",
+   "name_en": "Nestogen 2 400 g powder",
+   "active_ingredient": "Infant Formula",
+   "form": "Milk",
+   "strength": "400G",
+   "category": "Infant Nutrition",
+   "usage": "تغذية الرضع من ستة أشهر فما فوق",
+   "price": 280,
+   "rx": false
+  },
+  {
    "id": 1951,
    "slug": "netalopalm-30-cap",
    "type": "drug",
@@ -29681,6 +29779,20 @@
    "category": "Supplement",
    "usage": "تخفيف آلام الأعصاب",
    "price": 210,
+   "rx": false
+  },
+  {
+   "id": 2172,
+   "slug": "pediamil-h-a-350g-sach",
+   "type": "cosmetic",
+   "name_ar": "بيدياميل إتش إيه حليب 350 جم",
+   "name_en": "PEDIAMIL H A 350 g Sach",
+   "active_ingredient": "Infant formula",
+   "form": "Sach",
+   "strength": "350G",
+   "category": "Nutrition",
+   "usage": "تغذية الرضع",
+   "price": 379,
    "rx": false
   },
   {
@@ -42886,6 +42998,20 @@
    "rx": false
   },
   {
+   "id": 3152,
+   "slug": "javel-facial-cleanser",
+   "type": "cosmetic",
+   "name_ar": "جافل غسول للوجه 120 مل",
+   "name_en": "JAVEL FACIAL CLEANSER",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "Facial Cleanser",
+   "usage": "غسول وجه بحسب اسم السجل؛ لا يعتمد على التركيبة السابقة لحين مطابقة الملصق.",
+   "price": 95,
+   "rx": false
+  },
+  {
    "id": 3153,
    "slug": "elbaluran-20mg-30-tab",
    "type": "drug",
@@ -45431,6 +45557,20 @@
    "category": "Antihypertensive",
    "usage": "يُستخدم لعلاج ارتفاع ضغط الدم (ارتفاع ضغط الدم) وتقليل خطر المضاعفات القلبية الوعائية مثل السكتة الدماغية والنوبات القلبية.",
    "price": 140,
+   "rx": false
+  },
+  {
+   "id": 3365,
+   "slug": "cerelac-rice-without-milk-400g",
+   "type": "cosmetic",
+   "name_ar": "سيريلاك ارز بدون لبن 400 جرام",
+   "name_en": "Cerelac Rice Without Milk 400 g",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "Infant complementary food",
+   "usage": "غذاء تكميلي للرضع من دقيق الأرز مدعم بالفيتامينات والمعادن.",
+   "price": 115,
    "rx": false
   },
   {
@@ -53736,6 +53876,20 @@
    "rx": false
   },
   {
+   "id": 4048,
+   "slug": "item-4048",
+   "type": "cosmetic",
+   "name_ar": "إلفيف شامبو، العبوة الذهبية، ٢٠٠ مل",
+   "name_en": "Elvive Shampoo, Gold Pack, 200 mL",
+   "active_ingredient": "",
+   "form": "shampoo",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "شامبو للعناية بالشعر وتنظيفه، وليس شامبو كيتوكونازول علاجيًا.",
+   "price": 120,
+   "rx": false
+  },
+  {
    "id": 4049,
    "slug": "item-4049",
    "type": "drug",
@@ -55066,6 +55220,34 @@
    "rx": false
   },
   {
+   "id": 4148,
+   "slug": "cerelac-rice-iron-125-g",
+   "type": "cosmetic",
+   "name_ar": "سيريلاك أرز وحديد 125 جرام",
+   "name_en": "Cerelac Rice & Iron 125 g",
+   "active_ingredient": "",
+   "form": "powder",
+   "strength": "",
+   "category": "Complementary Infant Food",
+   "usage": "غذاء تكميلي؛ تُراجع السن المناسبة والمكونات ومسببات الحساسية من العبوة المطابقة.",
+   "price": 45,
+   "rx": false
+  },
+  {
+   "id": 4149,
+   "slug": "cerelac-wheat-without-milk-400-g",
+   "type": "cosmetic",
+   "name_ar": "سيريلاك قمح بدون لبن 400 جرام",
+   "name_en": "Cerelac Wheat Without Milk 400 g",
+   "active_ingredient": "",
+   "form": "powder",
+   "strength": "",
+   "category": "Complementary Infant Food",
+   "usage": "غذاء تكميلي؛ تُراجع السن المناسبة والمكونات ومسببات الحساسية من العبوة المطابقة.",
+   "price": 115,
+   "rx": false
+  },
+  {
    "id": 4150,
    "slug": "humaxin-rapid-100-iu-ml-5-x-3-ml-cartridges",
    "type": "drug",
@@ -55332,6 +55514,20 @@
    "rx": false
   },
   {
+   "id": 4173,
+   "slug": "selenix-shampoo-150-ml",
+   "type": "cosmetic",
+   "name_ar": "سيلينكس شامبو، ١٥٠ مل",
+   "name_en": "Selenix Shampoo, 150 mL",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 190,
+   "rx": false
+  },
+  {
    "id": 4175,
    "slug": "citotriple-syrup-120-ml",
    "type": "drug",
@@ -55343,6 +55539,20 @@
    "category": "Multi-ingredient dietary supplement",
    "usage": "مكمل متعدد المكونات.",
    "price": 450,
+   "rx": false
+  },
+  {
+   "id": 4177,
+   "slug": "sootal-50-gm-cream",
+   "type": "cosmetic",
+   "name_ar": "سوتال كريم، ٥٠ جم",
+   "name_en": "sootal 50 gm cream",
+   "active_ingredient": "",
+   "form": "cream",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 25,
    "rx": false
   },
   {
@@ -55416,6 +55626,34 @@
    "rx": false
   },
   {
+   "id": 4184,
+   "slug": "agera-acne-50gm-cream",
+   "type": "cosmetic",
+   "name_ar": "أجيرا أكني كريم، ٥٠ جم",
+   "name_en": "agera acne 50gm cream",
+   "active_ingredient": "",
+   "form": "cream",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 199,
+   "rx": false
+  },
+  {
+   "id": 4186,
+   "slug": "bearfast-hair-tonic-5-vials",
+   "type": "cosmetic",
+   "name_ar": "بيرفاست تونك للشعر، ٥ فيالات",
+   "name_en": "Bearfast Hair Tonic, 5 vials",
+   "active_ingredient": "",
+   "form": "vial",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "منتج عناية شخصية؛ يُستخدم وفق تعليمات العبوة، وليس علاجًا دوائيًا.",
+   "price": 600,
+   "rx": false
+  },
+  {
    "id": 4188,
    "slug": "feburic-40-mg-10-tablets",
    "type": "drug",
@@ -55455,6 +55693,20 @@
    "category": "5-HT3 antagonist antiemetic",
    "usage": "مضاد للغثيان والقيء المرتبطين بالعلاج الكيماوي أو الإشعاعي أو الجراحة وفق البروتوكول؛ مستحضر حقني.",
    "price": 159,
+   "rx": false
+  },
+  {
+   "id": 4191,
+   "slug": "selenix-shampoo-conditioner-150-ml",
+   "type": "cosmetic",
+   "name_ar": "سيلينكس شامبو وبلسم 150 مل",
+   "name_en": "Selenix Shampoo & Conditioner 150 mL",
+   "active_ingredient": "",
+   "form": "shampoo",
+   "strength": "150ml",
+   "category": "",
+   "usage": "",
+   "price": 190,
    "rx": false
   },
   {
@@ -55595,6 +55847,20 @@
    "category": "Saline nasal hygiene",
    "usage": "بخاخ محلول ملحي للأنف للمساعدة على التنظيف وإزالة المخاط.",
    "price": 330,
+   "rx": false
+  },
+  {
+   "id": 4205,
+   "slug": "adult-nebulizer-mask",
+   "type": "cosmetic",
+   "name_ar": "ماسك نيبولايزر للكبار",
+   "name_en": "Adult Nebulizer Mask",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "Medical Supplies",
+   "usage": "",
+   "price": 30,
    "rx": false
   },
   {
@@ -55791,6 +56057,20 @@
    "category": "Antianginal",
    "usage": "رانولازين ممتد المفعول يُضاف لعلاج أعراض الذبحة المستقرة في الحالات المناسبة، وليس لإيقاف نوبة ألم صدر حادة.",
    "price": 1088,
+   "rx": false
+  },
+  {
+   "id": 4221,
+   "slug": "azha-c-serum",
+   "type": "cosmetic",
+   "name_ar": "أزها سي سيروم",
+   "name_en": "Azha C Serum",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "منتج عناية شخصية؛ يُستخدم وفق تعليمات العبوة، وليس علاجًا دوائيًا.",
+   "price": 349,
    "rx": false
   },
   {
@@ -56158,6 +56438,34 @@
    "rx": false
   },
   {
+   "id": 4258,
+   "slug": "bioderma-s-bium-gel-moussant",
+   "type": "cosmetic",
+   "name_ar": "بيوديرما سيبيوم جل رغوي",
+   "name_en": "Bioderma Sébium Gel Moussant",
+   "active_ingredient": "",
+   "form": "gel",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "منتج عناية شخصية؛ يُستخدم وفق تعليمات العبوة، وليس علاجًا دوائيًا.",
+   "price": 449,
+   "rx": false
+  },
+  {
+   "id": 4259,
+   "slug": "topi-gent-delicate-mouth-cleanser",
+   "type": "cosmetic",
+   "name_ar": "توبي جنت غسول فم لطيف",
+   "name_en": "Topi Gent Delicate Mouth Cleanser",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 260,
+   "rx": false
+  },
+  {
    "id": 4260,
    "slug": "itronox-100-mg-5-capsules",
    "type": "drug",
@@ -56169,6 +56477,20 @@
    "category": "",
    "usage": "",
    "price": 36,
+   "rx": false
+  },
+  {
+   "id": 4261,
+   "slug": "hepta-panthenol-heel-gel-75-g",
+   "type": "cosmetic",
+   "name_ar": "هيبتا بانثينول جل للكعبين، ٧٥ جم",
+   "name_en": "Hepta Panthenol Heel Gel, 75 g",
+   "active_ingredient": "",
+   "form": "gel",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "منتج عناية شخصية؛ يُستخدم وفق تعليمات العبوة، وليس علاجًا دوائيًا.",
+   "price": 120,
    "rx": false
   },
   {
@@ -56225,6 +56547,20 @@
    "category": "SNRI",
    "usage": "مضاد اكتئاب ممتد الإطلاق؛ حسب التشخيص والوصفة.",
    "price": 158,
+   "rx": false
+  },
+  {
+   "id": 4268,
+   "slug": "charm-allure-leave-in-cream-150-g",
+   "type": "cosmetic",
+   "name_ar": "تشارم ألور كريم يترك على الشعر، ١٥٠ جم",
+   "name_en": "Charm Allure Leave-in Cream, 150 g",
+   "active_ingredient": "",
+   "form": "cream",
+   "strength": "",
+   "category": "Personal Care",
+   "usage": "منتج عناية شخصية؛ يُستخدم وفق تعليمات العبوة، وليس علاجًا دوائيًا.",
+   "price": 178,
    "rx": false
   },
   {
@@ -56438,6 +56774,20 @@
    "rx": false
   },
   {
+   "id": 4289,
+   "slug": "superkids-curly-shampoo",
+   "type": "cosmetic",
+   "name_ar": "",
+   "name_en": "SUPERKIDS CURLY SHAMPOO",
+   "active_ingredient": "",
+   "form": "",
+   "strength": "",
+   "category": "",
+   "usage": "",
+   "price": 105.26,
+   "rx": false
+  },
+  {
    "id": 4290,
    "slug": "nerkadou-2-5-mg-30-tab",
    "type": "drug",
@@ -56600,21 +56950,6 @@
    "reason": "no_price"
   },
   {
-   "id": 270,
-   "slug": "bebelac-400g-powder",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 271,
-   "slug": "bebelac-1-powder-milk",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 272,
-   "slug": "bebelac-ec-milk-400g",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 402,
    "slug": "calcipoheal-cort-15g-oint",
    "reason": "no_price"
@@ -56680,16 +57015,6 @@
    "reason": "no_price"
   },
   {
-   "id": 1565,
-   "slug": "lacto-1-milk-400-gm",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 1566,
-   "slug": "lacto-2-advanced-milk-400-gm",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 1576,
    "slug": "lanovamin-120ml-syrup",
    "reason": "bad_active_ingredient"
@@ -56703,21 +57028,6 @@
    "id": 1894,
    "slug": "mycostatin-100-000iu-ml-susp",
    "reason": "no_price"
-  },
-  {
-   "id": 1949,
-   "slug": "nestogen-1-milk-400-gm-400-g",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 1950,
-   "slug": "nestogen-2-400g-powder",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 2172,
-   "slug": "pediamil-h-a-350g-sach",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 2473,
@@ -56748,16 +57058,6 @@
    "id": 3041,
    "slug": "urginfect-plus-5-25",
    "reason": "no_price"
-  },
-  {
-   "id": 3152,
-   "slug": "javel-facial-cleanser",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 3365,
-   "slug": "cerelac-rice-without-milk-400g",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 3606,
@@ -56815,11 +57115,6 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4048,
-   "slug": "item-4048",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4080,
    "slug": "mirox-15-tab",
    "reason": "no_price"
@@ -56840,16 +57135,6 @@
    "reason": "bad_active_ingredient"
   },
   {
-   "id": 4148,
-   "slug": "cerelac-rice-iron-125-g",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4149,
-   "slug": "cerelac-wheat-without-milk-400-g",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4158,
    "slug": "malinzyme-20-tab",
    "reason": "no_price"
@@ -56865,11 +57150,6 @@
    "reason": "no_price"
   },
   {
-   "id": 4173,
-   "slug": "selenix-shampoo-150-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4174,
    "slug": "cross-step-massage-gel-75-g",
    "reason": "no_price"
@@ -56880,18 +57160,8 @@
    "reason": "no_price"
   },
   {
-   "id": 4177,
-   "slug": "sootal-50-gm-cream",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4181,
    "slug": "mazenger-syrup-120-ml",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4184,
-   "slug": "agera-acne-50gm-cream",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56900,19 +57170,9 @@
    "reason": "no_price"
   },
   {
-   "id": 4186,
-   "slug": "bearfast-hair-tonic-5-vials",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4187,
    "slug": "solu-cortef-100-mg-1-vial",
    "reason": "no_price"
-  },
-  {
-   "id": 4191,
-   "slug": "selenix-shampoo-conditioner-150-ml",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4192,
@@ -56930,18 +57190,8 @@
    "reason": "no_price"
   },
   {
-   "id": 4205,
-   "slug": "adult-nebulizer-mask",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4207,
    "slug": "persifoy-lozeners",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4221,
-   "slug": "azha-c-serum",
    "reason": "bad_active_ingredient"
   },
   {
@@ -56985,21 +57235,6 @@
    "reason": "no_price"
   },
   {
-   "id": 4258,
-   "slug": "bioderma-s-bium-gel-moussant",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4259,
-   "slug": "topi-gent-delicate-mouth-cleanser",
-   "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4261,
-   "slug": "hepta-panthenol-heel-gel-75-g",
-   "reason": "bad_active_ingredient"
-  },
-  {
    "id": 4265,
    "slug": "ferrotage-syrup-100-ml",
    "reason": "bad_active_ingredient"
@@ -57008,11 +57243,6 @@
    "id": 4267,
    "slug": "ciproquin-750-mg-10-tablets",
    "reason": "no_price"
-  },
-  {
-   "id": 4268,
-   "slug": "charm-allure-leave-in-cream-150-g",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4272,
@@ -57038,11 +57268,6 @@
    "id": 4287,
    "slug": "levoverroes-500mg-7-tab",
    "reason": "no_price"
-  },
-  {
-   "id": 4289,
-   "slug": "superkids-curly-shampoo",
-   "reason": "bad_active_ingredient"
   },
   {
    "id": 4295,
