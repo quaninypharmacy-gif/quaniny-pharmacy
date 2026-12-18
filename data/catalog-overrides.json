@@ -1,92 +1,107 @@
 {
  "_note": "تصحيحات الموقع بموافقة أحمد (حسب العبوة). بتتطبق وقت البناء فوق catalog.json بالـ id، فمتتمسحش لو التصدير من PC1 اتعاد. لو الأصل اتصحح فى PC1 تبقى نفس القيم ومفيش ضرر.",
  "by_id": {
-    "2697": {
-      "active_ingredient": "Cefdinir",
-      "category": "Antibiotic",
-      "usage": "مضاد حيوي لبعض العدوى البكتيرية الحساسة، حسب وصف الطبيب."
-    },
-    "3097": {
-      "strength": "50 mcg"
-    },
-    "4285": {
-      "name_ar": "يوثيروكس 25 ميكروجرام 100 قرص",
-      "name_en": "Euthyrox 25 mcg 100 tab",
-      "strength": "25 mcg"
-    },
-    "1080": {
-      "category": "Massage spray"
-    },
-    "2408": {
-      "name_ar": "ساجليمر بخاخ للأنف 100 مل",
-      "name_en": "SAGLIMER 100ML Spray",
-      "strength": "100ML"
-    },
-    "4077": {
-      "active_ingredient": "Pumpkin seed oil 1000 mg + Saw palmetto extract 160 mg + Stinging nettle root extract 300 mg + Vitamin B6 10 mg + Zinc gluconate 15 mg + Lycopene 3 mg",
-      "category": "Dietary Supplement",
-      "usage": "دعم صحة البروستاتا لدى الرجال"
-    },
-    "3016": {
-      "name_ar": "هوفكربون 290 مجم كبسولة",
-      "strength": "290 mg",
-      "active_ingredient": "فحم منشط 290 مجم + مستخلص بذور اليانسون 100 مجم + مستخلص النعناع 80 مجم"
-    },
-    "34": {
-      "strength": "30 mg/2 mL",
-      "form": "Solution for IM or IV administration (ampoule)",
-      "alternative_exclude_ids": [
-        1541
-      ]
-    },
-    "1834": {
-      "active_ingredient": "Mirogabalin",
-      "form": "Film-coated tablet",
-      "strength": "10 mg",
-      "category": "Gabapentinoid",
-      "usage": "",
-      "alternative_exclude_ids": [
-        4096
-      ]
-    },
-    "2464": {
-    "form": "Orally disintegrating tablet"
+  "2697": {
+   "active_ingredient": "Cefdinir",
+   "category": "Antibiotic",
+   "usage": "مضاد حيوي لبعض العدوى البكتيرية الحساسة، حسب وصف الطبيب."
   },
-    "2463": {
-    "form": "Orally disintegrating tablet"
+  "3097": {
+   "strength": "50 mcg"
   },
-    "2073": {
-    "name_ar": "أوندالينز 8 مجم، 5 شرائط فموية سريعة الذوبان",
-    "name_en": "Ondalenz 8 mg, 5 oral soluble films",
-    "form": "Oral soluble film"
+  "4285": {
+   "name_ar": "يوثيروكس 25 ميكروجرام 100 قرص",
+   "name_en": "Euthyrox 25 mcg 100 tab",
+   "strength": "25 mcg"
   },
-    "742": {
-    "strength": "8 mg/4 mL",
-    "form": "Solution for IM or IV injection (ampoule)",
-    "alternative_exclude_ids": [
-      4000
-    ]
+  "1080": {
+   "category": "Massage spray"
   },
-    "1251": {
-    "active_ingredient": "Esomeprazole",
-    "form": "Delayed-release hard gelatin capsules"
+  "2408": {
+   "name_ar": "ساجليمر بخاخ للأنف 100 مل",
+   "name_en": "SAGLIMER 100ML Spray",
+   "strength": "100ML"
   },
-    "1026": {
-      "alternative_exclude_ids": [1027, 1028]
-    },
-    "1027": {
-      "alternative_exclude_ids": [1028]
-    },
+  "4077": {
+   "active_ingredient": "Pumpkin seed oil 1000 mg + Saw palmetto extract 160 mg + Stinging nettle root extract 300 mg + Vitamin B6 10 mg + Zinc gluconate 15 mg + Lycopene 3 mg",
+   "category": "Dietary Supplement",
+   "usage": "دعم صحة البروستاتا لدى الرجال"
+  },
+  "3016": {
+   "name_ar": "هوفكربون 290 مجم كبسولة",
+   "strength": "290 mg",
+   "active_ingredient": "فحم منشط 290 مجم + مستخلص بذور اليانسون 100 مجم + مستخلص النعناع 80 مجم"
+  },
+  "34": {
+   "strength": "30 mg/2 mL",
+   "form": "Solution for IM or IV administration (ampoule)",
+   "alternative_exclude_ids": [
+    1541
+   ]
+  },
+  "1834": {
+   "active_ingredient": "Mirogabalin",
+   "form": "Film-coated tablet",
+   "strength": "10 mg",
+   "category": "Gabapentinoid",
+   "usage": "",
+   "alternative_exclude_ids": [
+    4096
+   ]
+  },
+  "2464": {
+   "form": "Orally disintegrating tablet"
+  },
+  "2463": {
+   "form": "Orally disintegrating tablet"
+  },
+  "2073": {
+   "name_ar": "أوندالينز 8 مجم، 5 شرائط فموية سريعة الذوبان",
+   "name_en": "Ondalenz 8 mg, 5 oral soluble films",
+   "form": "Oral soluble film"
+  },
+  "742": {
+   "strength": "8 mg/4 mL",
+   "form": "Solution for IM or IV injection (ampoule)",
+   "alternative_exclude_ids": [
+    4000
+   ]
+  },
+  "1251": {
+   "active_ingredient": "Esomeprazole",
+   "form": "Delayed-release hard gelatin capsules"
+  },
+  "1026": {
+   "alternative_exclude_ids": [
+    1027,
+    1028
+   ]
+  },
+  "1027": {
+   "alternative_exclude_ids": [
+    1028
+   ]
+  },
   "550": {
    "form": "Immediate-release film-coated tablet",
-   "alternative_exclude_ids": [1333,1759,1801,1808]
+   "alternative_exclude_ids": [
+    1333,
+    1759,
+    1801,
+    1808
+   ]
   },
   "1333": {
    "form": "Extended-release tablet"
   },
   "1334": {
    "form": "Immediate-release film-coated tablet",
-   "alternative_exclude_ids": [1333,1759,1801,1808]
+   "alternative_exclude_ids": [
+    1333,
+    1759,
+    1801,
+    1808
+   ]
   },
   "1759": {
    "form": "Extended-release tablet"
@@ -98,14 +113,14 @@
    "form": "Extended-release tablet"
   },
   "2067": {
-    "form": "Powder for solution for intravenous infusion (vial)",
-    "alternative_exclude_ids": [
-      1296,
-      1385,
-      1918,
-      2066,
-      2188
-    ]
+   "form": "Powder for solution for intravenous infusion (vial)",
+   "alternative_exclude_ids": [
+    1296,
+    1385,
+    1918,
+    2066,
+    2188
+   ]
   },
   "1366": {
    "active_ingredient": "Palmitoylethanolamide (PEA)",
@@ -146,11 +161,11 @@
    "name_en": "Kids Appetite Syrup 125 mL",
    "strength": "125 mL"
   },
-   "4001": {
-    "name_ar": "أكسال غسول للجسم 250 مل",
-    "name_en": "Axal Body Wash 250 mL",
-    "strength": "250 mL"
-   },
+  "4001": {
+   "name_ar": "أكسال غسول للجسم 250 مل",
+   "name_en": "Axal Body Wash 250 mL",
+   "strength": "250 mL"
+  },
   "16": {
    "category": "Acid Suppressant (P-CAB)",
    "usage": "دواء يقلل إفراز حمض المعدة، ويُستخدم حسب وصف الطبيب."
@@ -1190,16 +1205,16 @@
    ]
   },
   "2072": {
-    "alternative_exclude_ids": [
-      741
-    ],
-    "form": "Oral soluble film"
+   "alternative_exclude_ids": [
+    741
+   ],
+   "form": "Oral soluble film"
   },
   "2462": {
-    "alternative_exclude_ids": [
-      741
-    ],
-    "form": "Orally disintegrating tablet"
+   "alternative_exclude_ids": [
+    741
+   ],
+   "form": "Orally disintegrating tablet"
   },
   "2989": {
    "alternative_exclude_ids": [
@@ -1349,6 +1364,20 @@
    "active_ingredient": "Tiemonium",
    "category": "Antispasmodic",
    "usage": "تخفيف المغص والتقلصات"
+  },
+  "2290": {
+   "name_ar": "بروكسيمول حبيبات فوارة 60 جرام",
+   "form": "Granules",
+   "active_ingredient": "Halfa bar extract + Hexamine + Piperazine citrate"
+  },
+  "916": {
+   "name_ar": "دورا كالسيوم وفيتامين د 60 قطعة جيلي",
+   "form": "Jelly"
+  },
+  "397": {
+   "category": "Dietary Supplement",
+   "active_ingredient": "Calcium citrate + Magnesium + Vitamin C",
+   "usage": "دعم صحة العظام والأسنان"
   }
  }
 }
