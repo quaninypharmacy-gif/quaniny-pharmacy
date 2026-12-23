@@ -1378,6 +1378,15 @@
    "category": "Dietary Supplement",
    "active_ingredient": "Calcium citrate + Magnesium + Vitamin C",
    "usage": "دعم صحة العظام والأسنان"
+  },
+  "1905": {
+   "alternative_exclude_ids": [3196]
+  },
+  "1986": {
+   "alternative_exclude_ids": [1988]
+  },
+  "3118": {
+   "alternative_exclude_ids": [1905, 3196]
   }
  }
 }
