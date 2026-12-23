@@ -46,6 +46,6 @@ test('Dolabactin retains 400 mg tablets and links only with 400 mg Moxifloxacin 
   assert.equal(schema.url, 'https://quaniny.com/products/' + dola);
   const alts = alternativesOf(it);
   assert.equal(alts.length, 8);
-  assert.ok(alts.every(x => x.active_ingredient === 'Moxifloxacin' && x.strength === '400MG' && x.form.toLowerCase() === 'tab'));
+  assert.ok(alts.every(x => x.active_ingredient === 'Moxifloxacin' && x.strength.toUpperCase() === '400MG' && x.form.toLowerCase() === 'tab'));
   assert.ok(getIngredient('moxifloxacin').items.some(i => i.id === it.id));
 });
