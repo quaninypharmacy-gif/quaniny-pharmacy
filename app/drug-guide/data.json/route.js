@@ -4,7 +4,7 @@ import { sorted, alternativesOf, identOf, meta } from '../../../lib/catalog/data
 
 export const dynamic = 'force-static';
 export function GET() {
-  const drugs = sorted; // 24/12/2026: كل الكتالوج، أدوية وعناية
+  const drugs = sorted; // 23/12/2026: كل الكتالوج، أدوية وعناية
   const at = new Map(drugs.map((it, i) => [it.id, i])), uses = [], useAt = new Map();
   const use = (u) => { if (!u) return -1; if (!useAt.has(u)) { useAt.set(u, uses.length); uses.push(u); } return useAt.get(u); };
   const rows = drugs.map((it) => {

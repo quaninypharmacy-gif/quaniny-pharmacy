@@ -4,7 +4,7 @@ import { cleanIngredient, cleanName } from '../lib/catalog/market-clean.mjs';
 import { marketItems, oursFor } from '../lib/catalog/market.mjs';
 import { identOf } from '../lib/catalog/data.mjs';
 
-// 24/12/2026: قرار الصيدلي إن الدليل يبقى فيه كل حاجة، والملغي بحالته ومن غير سلة
+// 23/12/2026: قرار الصيدلي إن الدليل يبقى فيه كل حاجة، والملغي بحالته ومن غير سلة
 test('كل أصناف الملف موجودة: الحالة منفصلة عن الاسم، ومفيش ملغي بيتباع ولا بيتعرض كبديل', async () => {
   assert.ok(marketItems.length > 21000); const { catalogPrice } = await import('../lib/api/prices.mjs'); const { marketId } = await import('../lib/catalog/market-clean.mjs');
   for (const m of marketItems) { assert.ok(!/cancel|\bn\s*\/\s*a\b|illegal/i.test(m.en), m.en); assert.ok(m.price > 0, m.en); if (m.status) assert.equal(catalogPrice(marketId(m.en)), null, m.en); if (m.care || !m.ingredient) assert.equal(m.key, null, m.en); }
