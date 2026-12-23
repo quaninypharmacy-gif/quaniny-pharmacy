@@ -25,6 +25,7 @@
   var q = $('dgq'), res = $('dgres'), panel = $('dgitem'), rx = $('dgrx');
   if (!q) return;
   var DB = null, loading = null, MK = null, mkDate = '', cur = -1, lines = [], showAll = false, showMk = false, av = null;
+  var ST = ['', 'غير متوفر فى السوق', 'لسه مانزلش السوق', 'ملغي', 'مستورد غير مسجل فى مصر']; // حالة صنف السوق، من الملف
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function money(n) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' جنيه'; }
   function boxes(n) { return n === 1 ? 'علبة' : n === 2 ? 'علبتين' : n + (n <= 10 ? ' علب' : ' علبة'); }
@@ -36,7 +37,7 @@
     return loading || (loading = fetch('/drug-guide/data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       DB = j.rows.map(function (r, i) {
         var t = r[1] + ' ' + r[2] + ' ' + r[3];
-        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), cid: 'm' + r[10], use: j.uses[r[8]] || '', ai: r[9], t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[2]) };
+        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], use: j.uses[r[8]] || '', ai: r[9], t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[2]) };
       });
       DB.forEach(function (d) { d.alts = d.ai.map(function (k) { return DB[k]; }); d.mk = []; });
       loadMarket();
@@ -50,8 +51,8 @@
       var base = DB.length, by = {};
       mkDate = j.date.split('-').reverse().map(Number).join('/');
       var one = function (r, k) {
-        var t = r[0] + ' ' + r[1] + ' ' + r[2], id = 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, slug: id, cid: id, rx: !!(r[6] & 2), ar: r[0], en: '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[0]), alts: r[8].map(function (x) { return DB[x]; }), mk: [] };
-        if (r[7] >= 0) (by[r[7]] = by[r[7]] || []).push(d);
+        var t = r[0] + ' ' + r[1] + ' ' + r[2], id = 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, slug: id, cid: id, rx: !!(r[6] & 2), care: !!(r[6] & 4), st: r[9] || 0, g: r[7], ar: r[0], en: '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[0]), alts: r[8].map(function (x) { return DB[x]; }), mk: [] };
+        if (r[7] >= 0 && !d.st) (by[r[7]] = by[r[7]] || []).push(d);
         all.push(d);
       }, all = [];
       var step = function (k) {
@@ -63,6 +64,7 @@
           by[g].forEach(function (d) { d.mk = by[g]; });
           by[g][0].alts.forEach(function (o) { o.mk = by[g]; });
         });
+        all.forEach(function (d) { if (d.st && by[d.g]) d.mk = by[d.g]; }); // الملغي بيعرض البدايل، ومابيتعرضش كبديل
         MK = 'ready';
         if (q.value.trim().length > 1) search();
         if (cur >= 0) draw(); else openHash();
@@ -78,12 +80,13 @@
       var w = norm(v).split(' ').filter(Boolean), lw = loose(v).split(' ').filter(Boolean), nv = norm(v);
       if (!w.length) { res.innerHTML = ''; return; }
       var hit = DB.filter(function (x) { return w.every(function (k) { return x.t.indexOf(k) >= 0; }) || (lw.join('').length > 2 && lw.length === w.length && lw.every(function (k) { return x.l.indexOf(k) >= 0; })); }); // المطابقة المتساهلة من 3 حروف وطالع، وإلا «zzzz» بتطابق كل حاجة
-      var rank = function (x) { return x.first.split('|').some(function (f) { return f.indexOf(nv) === 0; }) ? 0 : 1; }; // اللي بيبدأ بالكلمة الأول
+      if (!hit.length && nv.replace(/ /g, '').length > 4) { var nj = nv.replace(/ /g, ''); hit = DB.filter(function (x) { return x.t.replace(/ /g, '').indexOf(nj) >= 0; }); } // «alphachymotrypsin» = «Alpha Chymotrypsin»
+      var rank = function (x) { return (x.first.split('|').some(function (f) { return f.indexOf(nv) === 0; }) ? 0 : 2) + (x.st ? 1 : 0); }; // اللي بيبدأ بالكلمة الأول
       hit.sort(function (a, b) { return !!a.market - !!b.market || rank(a) - rank(b) || a.i - b.i; }); // أصناف كوانيني الأول
-      var own = hit.filter(function (x) { return !x.market; }).slice(0, 14); hit = own.concat(hit.filter(function (x) { return x.market; }).slice(0, 24 - own.length));
+      var found = hit.length, mkt = hit.filter(function (x) { return x.market; }), own = hit.filter(function (x) { return !x.market; }).slice(0, Math.max(14, 40 - mkt.length)); hit = own.concat(mkt.slice(0, 40 - own.length));
       res.innerHTML = hit.length ? '<ul>' + hit.map(function (x) {
-        return '<li><button type="button" data-pick="' + x.i + '"><b' + (x.market ? ' dir="ltr"' : '') + '>' + esc(x.ar) + '</b>' + (x.market ? '<span>من باقي السوق، سعر تقريبي</span>' : '<span dir="ltr">' + esc(x.en) + '</span>') + '<em>' + money(x.price) + '</em></button></li>';
-      }).join('') + '</ul>' : MK === 'loading' ? '<p class="med-none">بندوّر فى باقي السوق…</p>' : '<p class="med-none">الصنف ده مش فى الدليل دلوقتي. جرّب الاسم بالإنجليزي أو المادة الفعالة.</p>';
+        return '<li><button type="button" data-pick="' + x.i + '"><b' + (x.market ? ' dir="ltr"' : '') + '>' + esc(x.ar) + '</b>' + (x.market ? '<span>' + (x.st ? '<i class="dg-st">' + ST[x.st] + '</i>' : (x.care ? 'عناية وتجميل' : 'من باقي السوق') + '، سعر تقريبي') + '</span>' : '<span dir="ltr">' + esc(x.en) + '</span>') + '<em>' + (x.st === 4 ? '' : money(x.price)) + '</em></button></li>';
+      }).join('') + '</ul>' + (found > hit.length ? '<p class="med-none">ظاهر ' + hit.length + ' من ' + found.toLocaleString('en-US') + ' نتيجة. اكتب الاسم أدق أو ضيف التركيز.</p>' : '') : MK === 'loading' ? '<p class="med-none">بندوّر فى باقي السوق…</p>' : '<p class="med-none">الصنف ده مش فى الدليل دلوقتي. جرّب الاسم بالإنجليزي أو المادة الفعالة، أو <a href="' + esc(waGuide('عايز أسأل عن ' + v + '، مالقيتوش فى دليل الأدوية', '')) + '" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>.</p>';
     }).catch(function () { res.innerHTML = '<p class="med-none">البيانات ماوصلتش. اتأكد من النت واكتب تاني.</p>'; });
   }
 
@@ -101,23 +104,23 @@
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = d.alts, shown = showAll ? alts : alts.slice(0, 6);
     panel.innerHTML = '<div class="dg-card"><h2 tabindex="-1" id="dgname"' + (d.market ? ' dir="ltr"' : '') + '>' + esc(d.ar) + '</h2><p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
-      '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (per(d) ? '<span>' + per(d) + '</span>' : '') + '</div>' +
-      (d.market ? '<p class="dg-info">الصنف ده من باقي السوق، مش من كتالوج كوانيني. السعر تقريبي بتاريخ ' + mkDate + '. ' + (d.rx ? 'ابعت الروشتة' : 'اطلبه') + ' وهنتصل بيك نأكد السعر والتوفر.</p>' : '') +
+      (d.st === 4 ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) ? '<span>' + per(d) + '</span>' : '') + '</div>') +
+      (d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (d.alts.length || d.mk.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">الصنف ده من باقي السوق، مش من كتالوج كوانيني. السعر تقريبي بتاريخ ' + mkDate + '. اسأل الصيدلي يأكدلك السعر والتوفر.</p>' : '') +
       (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
-      '<div class="dg-act">' + buyHtml(d) + '<button type="button" class="btn btn-outline" data-add="' + d.i + '">ضيف لحساب الروشتة</button>' + (d.market ? '' : '<a class="btn btn-outline" href="/products/' + esc(d.slug) + '">صفحة الصنف</a>') + '</div><p class="dg-jump">' + jump() + '</p></div>' +
+      '<div class="dg-act">' + buyHtml(d) + (d.st ? '' : '<button type="button" class="btn btn-outline" data-add="' + d.i + '">ضيف لحساب الروشتة</button>') + '</div><p class="dg-jump">' + jump() + '</p></div>' +
       (alts.length ? '<h3 class="dg-h">' + (d.market ? 'أصناف كوانيني' : 'بدائل') + ' بنفس المادة والتركيز والشكل (' + alts.length + ')</h3>' +
         (d.sensitive ? '<p class="dg-warn">الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.</p>' : '<p class="dg-note">مترتبة من الأرخص بسعر الوحدة. اسأل الصيدلي أو الدكتور قبل التبديل.</p>') +
         '<ul class="dg-alts">' + shown.map(function (a) { return altRow(d, a); }).join('') + '</ul>' +
         (alts.length > shown.length ? '<button type="button" class="btn btn-outline" data-more>اعرض الـ ' + alts.length + ' بديل</button>' : '')
-        : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. <a href="https://wa.me/201036181518?text=' + encodeURIComponent('عايز أسأل عن بديل ' + d.en) + '" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>.</p>') + marketHtml(d);
+        : d.care || d.mk.length ? '' : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. <a href="https://wa.me/201036181518?text=' + encodeURIComponent('عايز أسأل عن بديل ' + (d.en || d.ar)) + '" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>.</p>') + marketHtml(d);
   }
-  // زرار الطلب: نفس قواعد صفحة الصنف — سلة عادي، «اطلبه بروشتة» للي محتاج روشتة، وواتساب للغير متوفر المؤكد (avIsOut فى app.js)
+  // 🆕 24/12/2026 الدليل معلومات بس، من غير سلة ولا طلب (قرار الصيدلي): أصنافنا ← صفحة الصنف وفيها السلة، والسوق ← واتساب
   function buyHtml(d) {
-    if (d.rx) return '<a class="btn btn-solid" href="/delivery?mode=rx&amp;drug=' + encodeURIComponent(d.en || d.ar) + '">اطلبه بروشتة</a>';
-    var url = d.market ? '/drug-guide#' + d.slug : '/products/' + d.slug;
-    if (av && avIsOut(av, d.cid)) return '<span class="dg-out">غير متوفر حاليًا</span><a class="btn btn-solid" href="' + esc(waAsk(d.ar, url)) + '" target="_blank" rel="noopener">اسأل على واتساب</a>';
-    return '<button type="button" class="btn btn-solid" data-med="' + esc(JSON.stringify({ id: d.cid, n: d.ar, p: d.price, u: url })) + '">أضف للسلة</button>';
+    if (!d.market) return '<a class="btn btn-solid" href="/products/' + esc(d.slug) + '">صفحة الصنف</a>' + (av && avIsOut(av, d.cid) ? '<span class="dg-out">غير متوفر حاليًا</span>' : '');
+    return d.st === 4 ? '' : '<a class="btn btn-solid" href="' + esc(waGuide('عايز أسأل عن ' + (d.st ? 'بديل ' : 'سعر وتوفر ') + d.ar, d.slug)) + '" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>';
   }
+  // رسالة الدليل: من غير «مكتوب إنه غير متوفر» بتاعة waAsk، لأن حالة صنف السوق مش معروفة
+  function waGuide(m, slug) { return 'https://wa.me/201036181518?text=' + encodeURIComponent('السلام عليكم، ' + m + (slug ? '\nhttps://quaniny.com/drug-guide#' + slug : '')); }
   function marketHtml(d) {
     var m = d.mk.filter(function (x) { return x !== d; }), s = showMk ? m : m.slice(0, 5);
     return m.length ? '<h3 class="dg-h">أسماء تانية فى السوق لنفس الدوا (' + m.length + ')</h3><p class="dg-note">من باقي السوق، مش من كتالوج كوانيني. الأسعار تقريبية بتاريخ ' + mkDate + '.' + (d.sensitive && !d.alts.length ? ' الدوا ده فرق بسيط فيه بيأثر على العلاج، ماتغيّرش النوع من غير الدكتور.' : '') + '</p><ul class="dg-alts">' + s.map(function (a) { return altRow(d, a); }).join('') + '</ul>' + (m.length > s.length ? '<button type="button" class="btn btn-outline" data-mkmore>اعرض الـ ' + m.length + ' اسم</button>' : '') : '';

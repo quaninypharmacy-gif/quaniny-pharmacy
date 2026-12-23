@@ -1,6 +1,7 @@
 // 🆕 23/12/2026 المرحلة 2 من دليل الأدوية (SPEC-drug-guide.md): باقي أدوية السوق من ملف Drug Eye ← data/market.json
 // node tools/build-market.mjs <egyptian-drugs.csv> <تاريخ الأسعار YYYY-MM-DD>
-// بيشيل: الملغي، غير المتوفر (N/A)، المستورد غير القانوني، الكوزمتكس، اللي من غير مادة، وأي صنف موجود فى كتالوج كوانيني.
+// 🆕 24/12/2026 قرار الصيدلي: الدليل فيه كل حاجة (اللي بيدوّر ومايلاقيش بيفقد الثقة). الملغي/غير المتوفر/المستورد غير المسجل بحالته ومن غير سلة،
+// والعناية واللي من غير مادة من غير بدائل. بيتشال بس الموجود فى كتالوج كوانيني والمكرر.
 import fs from 'node:fs';
 import { items, identOf } from '../lib/catalog/data.mjs';
 import { identify } from '../lib/catalog/alternatives.mjs';
@@ -44,41 +45,40 @@ function parse(name) {
   const brand = s.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w && !NOISE.has(w));
   return { form, nums: [...new Set(nums)].filter((x) => x !== 1).sort((a, b) => a - b).join('|'), brand: brand.join(''), first: brand[0] || '' };
 }
-function sim(a, b) { // Levenshtein ratio
-  const m = a.length, n = b.length; if (!m || !n) return 0;
-  let p = Array.from({ length: n + 1 }, (_, j) => j);
-  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
-  return 1 - p[n] / Math.max(m, n);
-}
 const formOk = (a, b) => a === b || a === '?' || b === '?';
 const strengthOf = (s) => (String(s || '').toLowerCase().replace(/(\d),(\d{3})\b/g, '$1$2').match(/(\d+(?:\.\d+)?)\s*(?:mg|gm|g|mcg|%|i\.?u)?/) || [])[1] || '';
 
-const BAD_NAME = /cancel|\bn\s*\/\s*a\b|illegal|import|veterin/i;
+// الحالة مكتوبة فى آخر الاسم. 1 غير متوفر · 2 لسه مانزلش · 3 ملغي · 4 مستورد غير مسجل
+const STATUS = [[/\(\s*n\s*\/\s*a\s*yet\s*\)/i, 2], [/\(\s*n\s*\/\s*a\s*\)/i, 1], [/\(\s*cancel\w*\s*\)/i, 3], [/\(\s*illegal\s*import\s*\)/i, 4]];
+// أدوية حقيقية الملف مصنفها «منشط» أو «شعر» أو «تخسيس»: دوا عادي مش عناية
+const MEDICINE = /SILDENAFIL|TADALAFIL|VARDENAFIL|AVANAFIL|UDENAFIL|DAPOXETINE|ORLISTAT|MINOXIDIL|FINASTERIDE|DUTASTERIDE/i;
 const COSMETIC = /SKIN|HAIR|SUN ?BLOCK|SUNSCREEN|ORAL CARE|TOOTH|WHITENING|MOISTUR|COSMETIC|MAKE ?UP|SOAP|SHAMPOO|DEODOR|EYE CONTOUR|VAGINAL WASH|SWEETENER|BABY CARE|DIAPER|PERFUM|ANTI-?AG(E|ING)|WEIGHT LOSS|SEXUAL TONIC|MEDICAL DEVICE|HAEMODIALYSIS/i;
 const [h, ...raw] = parseCsv(fs.readFileSync(csvPath, 'utf8'));
 const rows = raw.filter((r) => r.length === h.length).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i].trim()])));
 const why = {}, drop = (k) => { why[k] = (why[k] || 0) + 1; };
 const ours = new Map();
-for (const it of items) { const p = parse(it.name_en), k = p.brand.slice(0, 2); if (p.brand) { if (!ours.has(k)) ours.set(k, []); ours.get(k).push({ p, st: strengthOf(it.strength) || strengthOf(it.name_en) }); } }
+for (const it of items) { const p = parse(it.name_en), k = p.brand.slice(0, 2); if (p.brand) { if (!ours.has(k)) ours.set(k, []); ours.get(k).push({ p, powder: /powder/i.test(it.name_en) && !/susp|syrup|oral/i.test(it.name_en), st: strengthOf(it.strength) || strengthOf(it.name_en) }); } }
 // نفس الدوا بالظبط وأول كلمة فى الاسم واحدة = عندنا، مهما كان باقي الاسم مكتوب إزاي (3 Fly، Chartoreg Co)
 const word = (s) => (String(s).toLowerCase().match(/[a-z]{3,}/) || [''])[0];
 const oursKeyWord = new Set(items.map((it) => `${identOf(it).key}~${word(it.name_en)}`));
 const out = [], seen = new Set();
+const statusOf = (n) => (STATUS.find(([re]) => re.test(n)) || [])[1] || 0;
+rows.sort((a, b) => !!statusOf(a.commercial_name_en) - !!statusOf(b.commercial_name_en)); // المتوفر الأول: لو نفس الاسم متوفر وملغي، المتوفر يكسب
 for (const x of rows) {
-  const name = x.commercial_name_en.replace(/\s+/g, ' ').trim(), price = +x.price_egp;
-  if (BAD_NAME.test(name)) { drop('ملغي/غير متوفر/مستورد غير قانوني'); continue; }
-  if (!x.scientific_name || /^[.\-]+$/.test(x.scientific_name)) { drop('من غير مادة'); continue; }
-  if (x.route === 'SOAP' || COSMETIC.test(x.drug_class)) { drop('كوزمتكس/مش دوا'); continue; }
+  const status = statusOf(x.commercial_name_en), price = +x.price_egp;
+  const name = STATUS.reduce((s, [re]) => s.replace(re, ' '), x.commercial_name_en).replace(/\s+/g, ' ').trim();
+  const ingredient = /^[.\-\s]*$/.test(x.scientific_name) ? '' : x.scientific_name.replace(/\s+/g, ' ');
+  const care = (x.route === 'SOAP' || COSMETIC.test(x.drug_class)) && !MEDICINE.test(ingredient) ? 1 : 0;
   if (!(price > 0)) { drop('من غير سعر'); continue; }
   const k = marketId(name); if (seen.has(k)) { drop('مكرر'); continue; } seen.add(k);
   const p = parse(name), st = strengthOf(name);
-  // نفس الاسم التجاري ونفس الأرقام، أو نفس الاسم ونفس التركيز بعبوة تانية، أو اسم قريب جدًا بنفس الأرقام = عندنا
-  const dup = (ours.get(p.brand.slice(0, 2)) || []).some((o) => formOk(o.p.form, p.form) && (o.p.brand === p.brand ? o.p.nums === p.nums || o.st === st || !o.p.nums
-    : (o.p.nums && o.p.nums === p.nums && sim(o.p.brand, p.brand) >= 0.82)));
-  const key = identify({ type: 'drug', name_en: cleanName(name), active_ingredient: cleanIngredient(x.scientific_name), form: '', strength: '', usage: '', price }).key;
+  // نفس الاسم التجاري (ونفس الأرقام أو التركيز) = عندنا. الاسم «القريب» مايكفيش: Cefazone غير Cefaxone، ومين يدوّر عليه لازم يلاقيه
+  const dup = (ours.get(p.brand.slice(0, 2)) || []).some((o) => o.p.brand === p.brand && formOk(o.p.form, p.form) && o.powder === /topical powder|dusting/i.test(name) && (o.p.nums === p.nums || o.st === st || !o.p.nums));
+  const key = identify({ type: 'drug', name_en: cleanName(name), active_ingredient: cleanIngredient(ingredient), form: '', strength: '', usage: '', price }).key;
   if (dup || (key && oursKeyWord.has(`${key}~${word(name)}`))) { drop('موجود عندنا'); continue; }
-  out.push([name, x.commercial_name_ar, x.scientific_name.replace(/\s+/g, ' '), x.route, price]);
+  drop(['متاح', 'غير متوفر', 'لسه مانزلش', 'ملغي', 'مستورد غير مسجل'][status] + (care ? ' (عناية)' : ingredient ? '' : ' (من غير مادة)'));
+  out.push([name, x.commercial_name_ar, ingredient, x.route, price, status, care]);
 }
 out.sort((a, b) => a[0].localeCompare(b[0], 'en'));
-fs.writeFileSync(new URL('../data/market.json', import.meta.url), JSON.stringify({ source: 'Drug Eye', price_date: date, fields: ['en', 'ar', 'ingredient', 'route', 'price'], items: out }).replace(/\],\[/g, '],\n['));
+fs.writeFileSync(new URL('../data/market.json', import.meta.url), JSON.stringify({ source: 'Drug Eye', price_date: date, fields: ['en', 'ar', 'ingredient', 'route', 'price', 'status', 'care'], items: out }).replace(/\],\[/g, '],\n['));
 console.log('الملف', rows.length, '← اتضاف', out.length, why);

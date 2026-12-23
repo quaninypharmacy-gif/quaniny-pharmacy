@@ -4,15 +4,20 @@ import { cleanIngredient, cleanName } from '../lib/catalog/market-clean.mjs';
 import { marketItems, oursFor } from '../lib/catalog/market.mjs';
 import { identOf } from '../lib/catalog/data.mjs';
 
-test('أصناف السوق: مفيش ملغي ولا غير متوفر ولا مستورد غير قانوني، وكل صف بسعر ومادة', () => {
-  assert.ok(marketItems.length > 10000);
-  for (const m of marketItems) { assert.ok(!/cancel|\bn\s*\/\s*a\b|illegal/i.test(m.en), m.en); assert.ok(m.price > 0 && m.ingredient, m.en); }
+// 24/12/2026: قرار الصيدلي إن الدليل يبقى فيه كل حاجة، والملغي بحالته ومن غير سلة
+test('كل أصناف الملف موجودة: الحالة منفصلة عن الاسم، ومفيش ملغي بيتباع ولا بيتعرض كبديل', async () => {
+  assert.ok(marketItems.length > 21000); const { catalogPrice } = await import('../lib/api/prices.mjs'); const { marketId } = await import('../lib/catalog/market-clean.mjs');
+  for (const m of marketItems) { assert.ok(!/cancel|\bn\s*\/\s*a\b|illegal/i.test(m.en), m.en); assert.ok(m.price > 0, m.en); if (m.status) assert.equal(catalogPrice(marketId(m.en)), null, m.en); if (m.care || !m.ingredient) assert.equal(m.key, null, m.en); }
+  const n = (s) => marketItems.filter((m) => m.status === s).length; assert.ok(n(1) > 800 && n(2) > 50 && n(3) > 150 && n(4) > 50);
+  assert.ok(marketItems.some((m) => m.status && m.key), 'الملغي بيعرض بدايله');
+  const ed = marketItems.filter((m) => /TADALAFIL|ORLISTAT|MINOXIDIL/i.test(m.ingredient)); assert.ok(ed.length > 60 && ed.every((m) => !m.care), String(ed.length));
 });
+test('اسم شبه اسم عندنا بس دوا تاني لازم يتلاقي', () => { for (const n of ['CEFAZONE 2 GM VIAL', 'HEPATIC FORTE 30 SOFT GELATIN CAPS.']) assert.ok(marketItems.some((m) => m.en === n), n); });
 test('الربط بأصناف كوانيني: نفس المفتاح بالظبط، وفرق سعر الوحدة مايعديش 8 أضعاف', () => {
   let links = 0;
   for (const m of marketItems) for (const it of oursFor(m)) {
     links++; assert.equal(identOf(it).key, m.key);
-    const u = identOf(it).unitPrice; if (u && m.unitPrice) assert.ok(Math.max(u, m.unitPrice) / Math.min(u, m.unitPrice) <= 8, m.en);
+    const u = identOf(it).unitPrice; if (u && m.unitPrice && !m.status) assert.ok(Math.max(u, m.unitPrice) / Math.min(u, m.unitPrice) <= 8, m.en);
   }
   assert.ok(links > 1000);
 });

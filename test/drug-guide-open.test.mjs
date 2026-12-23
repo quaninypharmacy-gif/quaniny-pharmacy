@@ -9,5 +9,9 @@ test('الدليل مفتوح للناس وجوجل من غير شريط تجر�
 });
 test('ملفات البيانات شغالة وnoindex، وكل صف عندنا فيه رقم السلة', async () => {
   for (const f of ['data', 'market']) { const r = await get(`../app/drug-guide/${f}.json/route.js`); assert.equal(r.status, 200); assert.equal(r.headers.get('x-robots-tag'), 'noindex');
-    if (f === 'data') for (const x of (await r.json()).rows) assert.ok(x[10] > 0, x[2]); }
+    if (f === 'data') { const rows = (await r.json()).rows; for (const x of rows) assert.ok(x[10] > 0, x[2]); assert.ok(rows.some((x) => /Vatika/.test(x[2])) && rows.some((x) => /Dabur Amla/.test(x[2])), 'كوزمتكس كوانيني'); } }
+});
+test('الدليل من غير سلة: مفيش زرار إضافة ولا طلب روشتة', async () => {
+  const js = (await import('node:fs')).readFileSync(new URL('../public/drug-guide.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(js, /data-med=|أضف للسلة|mode=rx/); assert.match(js, /صفحة الصنف/); assert.doesNotMatch(js, /waAsk\(/); // waAsk بتقول للصيدلي «غير متوفر»
 });

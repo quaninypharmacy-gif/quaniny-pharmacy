@@ -152,3 +152,4 @@
 .dg-name b[dir=ltr],.dg-card h2[dir=ltr],.dg-search li b[dir=ltr]{text-align:right}
 .dg .btn.added{background:var(--green)}.dg-out{align-self:center;font-weight:700;color:var(--danger)}
 .dg-link{text-align:center;margin:0 0 var(--s5)}.dg-link a{display:inline-flex;align-items:center;min-height:44px}
+.dg-st{font-style:normal;font-weight:700;color:#9a3412}
