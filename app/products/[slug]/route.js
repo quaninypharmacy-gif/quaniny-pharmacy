@@ -1,6 +1,6 @@
 // صفحة صنف: /products/<slug> — بتتبني ثابتة وقت البناء لكل صنف مكتمل فى data/catalog.json (SPEC §5.4).
 // 10/11/2026: اتنقلت من /medicine/<slug> واتفتحت لجوجل (index,follow) بقرار الصيدلي «اظهر كله لجوجل».
-import { items, getItem, ingredientOf, alternativesOf, meta } from '../../../lib/catalog/data.mjs';
+import { items, getItem, ingredientOf, alternativesOf, identOf, meta } from '../../../lib/catalog/data.mjs';
 import { imgOf } from '../../../lib/catalog/images.mjs';
 import { page, htmlResponse, esc, card, thumb, orderButton, stockFlag, breadcrumb, price, priceDate, ORG, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
 import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/content.mjs';
@@ -85,7 +85,7 @@ ${it.rx ? '<p class="med-note">الصنف ده بيتصرف بروشتة — ص�
 <a class="text-link" href="https://wa.me/201036181518?text=${encodeURIComponent('عايز أسأل عن ' + it.name_en)}" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>
 </aside>
 </div></section>
-${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنفس المادة والتركيز</h2><div class="prod-grid med-grid">${alts.map(card).join('')}</div></div></section>` : ''}`;
+${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنفس المادة والتركيز والشكل</h2><p class="med-alt-note">${identOf(it).sensitive ? 'الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.' : 'اسأل الصيدلي أو الدكتور قبل التبديل.'}</p><div class="prod-grid med-grid">${alts.map(card).join('')}</div></div></section>` : ''}`;
 
   const offer = { '@type': 'Offer', price: String(it.price), priceCurrency: 'EGP', url: `${SITE}/products/${it.slug}`, seller: ORG, priceValidUntil: undefined };
   const product = {

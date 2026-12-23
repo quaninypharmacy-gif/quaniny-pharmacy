@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GET } from '../app/products/[slug]/route.js';
-import { alternativesOf, getIngredient, getItem } from '../lib/catalog/data.mjs';
+import { alternativesOf, identOf, getIngredient, getItem } from '../lib/catalog/data.mjs';
 
 const active = 'Empagliflozin + Linagliptin + Metformin';
 const slug = count => `downbetes-trio-25-5-1000mg-${count}-tab`;
@@ -37,7 +37,7 @@ test('Downbetes Trio appears in the exact composition group and links only to ma
     const it = getItem(slug(count));
     const others = alternativesOf(it);
     assert.ok(others.some(i => i.slug === slug(count === 20 ? 30 : 20)));
-    assert.ok(others.every(i => i.active_ingredient === active && i.strength.toLowerCase() === it.strength.toLowerCase()));
+    assert.ok(others.every(i => identOf(i).key === 'empagliflozin+linagliptin+metformin|tab-er|1000000mcg+25000mcg+5000mcg'));
     const html = await (await GET(null, { params: Promise.resolve({ slug: it.slug }) })).text();
     assert.ok(html.includes('/products/ingredient/' + group));
   }

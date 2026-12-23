@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { cleanIngredient, cleanName } from '../lib/catalog/market-clean.mjs';
+import { marketItems, oursFor } from '../lib/catalog/market.mjs';
+import { identOf } from '../lib/catalog/data.mjs';
+
+test('أصناف السوق: مفيش ملغي ولا غير متوفر ولا مستورد غير قانوني، وكل صف بسعر ومادة', () => {
+  assert.ok(marketItems.length > 10000);
+  for (const m of marketItems) { assert.ok(!/cancel|\bn\s*\/\s*a\b|illegal/i.test(m.en), m.en); assert.ok(m.price > 0 && m.ingredient, m.en); }
+});
+test('الربط بأصناف كوانيني: نفس المفتاح بالظبط، وفرق سعر الوحدة مايعديش 8 أضعاف', () => {
+  let links = 0;
+  for (const m of marketItems) for (const it of oursFor(m)) {
+    links++; assert.equal(identOf(it).key, m.key);
+    const u = identOf(it).unitPrice; if (u && m.unitPrice) assert.ok(Math.max(u, m.unitPrice) / Math.min(u, m.unitPrice) <= 8, m.en);
+  }
+  assert.ok(links > 1000);
+});
+test('الممتد مش بديل للعادي، والمادة اللي «equivalent» مابتتحسمش', () => {
+  assert.match(cleanName('X S.R. 100 MG 10 TABS.'), /\bsr\b/); assert.match(cleanName('PEROLEAD 10 MG 10 ORAL DIS. TABS.'), /orodispersible/);
+  assert.equal(cleanIngredient('RUPATADINE FUMARATE 12.8 MG EQUIVALENT TO RUPATADINE 10 MG'), ''); assert.equal(cleanIngredient('PARACETAMOL(ACETAMINOPHEN)+CAFFEINE 30 MG'), 'paracetamol + caffeine');
+  for (const m of marketItems) if (m.key && /\b[SMXEC]\.?R\b|RETARD|PROLONGED|CONTINUS|\bLONG\b|\bSLOW/.test(m.en) && /\|(tab|cap)\|/.test(m.key)) assert.fail(m.en + ' ' + m.key);
+});
+test('أصناف كوانيني جوه كارت السوق مترتبة من الأرخص بسعر الوحدة', () => {
+  const m = marketItems.find((x) => x.en === 'MOXEN 15 MG 20 TABS.'), u = oursFor(m).map((it) => identOf(it).unitPrice);
+  assert.ok(u.length > 2); assert.deepEqual(u, [...u].sort((a, b) => a - b));
+});

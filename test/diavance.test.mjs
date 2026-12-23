@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GET } from '../app/products/[slug]/route.js';
-import { alternativesOf, getIngredient, getItem, items } from '../lib/catalog/data.mjs';
+import { alternativesOf, identOf, getIngredient, getItem, items } from '../lib/catalog/data.mjs';
 
 const slug = 'diavance-500-mg-30-tab';
 const ingredient = 'Glibenclamide + Metformin';
@@ -43,7 +43,6 @@ test('Diavance is no longer listed as an alternative to vildagliptin combination
     assert.ok(!(await render(n.slug)).includes(`href="/products/${slug}"`));
   }
   for (const n of alternativesOf(d)) {
-    assert.equal(n.active_ingredient, d.active_ingredient);
-    assert.equal(n.strength, d.strength);
+    assert.equal(identOf(n).key, 'glibenclamide+metformin|tab|500000mcg+5000mcg');
   }
 });

@@ -23,6 +23,7 @@
 <div id="checkout" style="display:none">
 <div class="freeship" id="fs"></div>
 <div class="total-box"><span>الإجمالي</span><span id="total"></span></div>
+<p class="est-note" id="estnote" style="display:none">فى السلة صنف سعره تقريبي. هنتصل بيك نأكد السعر والتوفر قبل التوصيل.</p>
 <div class="form-card">
 <div class="field"><label for="n">الاسم</label><input id="n" type="text" autocomplete="name"></div>
 <div class="field"><label for="t">رقم التليفون</label><input id="t" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
@@ -49,17 +50,20 @@ function freeship(){
    cartAv من availability.json (avGet/avParse فى app.js)، ولو مااتقراش ← مفيش منع. السيرفر بيفحص تاني. */
 var cartAv=null;
 function cartOut(){var c=getCart(),o=[];for(var i=0;i<c.length;i++){if(avIsOut(cartAv,c[i].id)){var p=P(c[i].id);if(p)o.push(p.name)}}return o}
+/* 🆕 23/12/2026 صنف من باقي السوق (دليل الأدوية، id = x-…): سعره تقريبي وبيتأكد مع الزبون قبل التوصيل */
+function isMk(id){return /^x-/.test(id)}
+function hx(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){
- var c=getCart(),box=document.getElementById('items'),h='',tot=0,nOut=0;
+ var c=getCart(),box=document.getElementById('items'),h='',tot=0,nOut=0,mk=0;
  if(!c.length){box.innerHTML='<div class="empty"><p>السلة فاضية.</p><p><a href="/products">تصفح المنتجات</a></p></div>';document.getElementById('checkout').style.display='none';return}
  for(var i=0;i<c.length;i++){var p=P(c[i].id);if(!p)continue;
  if(avIsOut(cartAv,p.id)){nOut++;
   h+='<div class="cart-row is-out"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.onerror=null;this.src=\'/logo.webp\'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p out">غير متوفر حاليًا — مش محسوب فى الإجمالي</div><a class="out-wa" href="'+waAsk(p.name,p.url)+'" target="_blank" rel="noopener">اسأل على واتساب عن البديل</a></div><div class="qty"><button class="rm" data-a="x" data-id="'+p.id+'">شيله</button></div></div>';
   continue;}
- tot+=p.price*c[i].q;
- h+='<div class="cart-row"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.onerror=null;this.src=\'/logo.webp\'"><div class="cart-info"><div class="n">'+p.name+'</div><div class="p">'+p.price+' جنيه</div></div><div class="qty"><button data-a="-" data-id="'+p.id+'">−</button><span>'+c[i].q+'</span><button data-a="+" data-id="'+p.id+'">+</button></div></div>';}
+ tot+=p.price*c[i].q;if(isMk(p.id))mk++;
+ h+='<div class="cart-row"><img src="'+p.img+'" alt="'+hx(p.name)+'" onerror="this.onerror=null;this.src=\'/logo.webp\'"><div class="cart-info"><div class="n"><bdi>'+hx(p.name)+'</bdi></div><div class="p">'+p.price+' جنيه</div>'+(isMk(p.id)?'<div class="est">سعر تقريبي، هنأكده معاك</div>':'')+'</div><div class="qty"><button data-a="-" data-id="'+p.id+'">−</button><span>'+c[i].q+'</span><button data-a="+" data-id="'+p.id+'">+</button></div></div>';}
  if(nOut)h='<div class="cart-out-note">'+(nOut>1?'فيه '+nOut+' أصناف':'فيه صنف')+' فى السلة بقى غير متوفر. شيله عشان تقدر تأكد الطلب.</div>'+h;
- box.innerHTML=h;document.getElementById('checkout').style.display='';document.getElementById('total').textContent=tot+' جنيه';freeship();
+ box.innerHTML=h;document.getElementById('checkout').style.display='';document.getElementById('total').textContent=(mk?'حوالي ':'')+Math.round(tot*100)/100+' جنيه';document.getElementById('estnote').style.display=mk?'':'none';freeship();
 }
 render();
 if(window.fetch)avGet(0).then(function(a){var n=avParse(a);if(n){cartAv=n;render();}}).catch(function(){});
@@ -98,7 +102,7 @@ document.getElementById('send').addEventListener('click',async function(){
   try{localStorage.removeItem('qcart')}catch(e){}
   document.getElementById('ph').style.display='none';
   track('purchase',{transaction_id:d.orderNo,currency:'EGP',value:d.total});
-  document.querySelector('section .wrap').innerHTML='<div class="receipt"><div class="tick">✓</div><h2>تم استلام طلبك</h2><p>فريق الصيدلية هيراجعه ويتصل بيك لتأكيد الموعد.</p><div class="no">'+d.orderNo+'</div><div class="meta">الإجمالي: <b>'+d.total+' جنيه</b></div><span class="cod">الدفع عند الاستلام</span><p style="margin-top:22px"><a href="/products">ارجع للمنتجات</a></p></div>';
+  document.querySelector('section .wrap').innerHTML='<div class="receipt"><div class="tick">✓</div><h2>تم استلام طلبك</h2><p>فريق الصيدلية هيراجعه ويتصل بيك لتأكيد الموعد.</p><div class="no">'+d.orderNo+'</div><div class="meta">الإجمالي: <b>'+(d.estimated?'حوالي ':'')+d.total+' جنيه</b></div>'+(d.estimated?'<p>السعر النهائي والتوفر هنأكدهم معاك فى المكالمة.</p>':'')+'<span class="cod">الدفع عند الاستلام</span><p style="margin-top:22px"><a href="/products">ارجع للمنتجات</a></p></div>';
   updateBadge();
  }catch(e){
   btn.disabled=false;btn.textContent='تأكيد الطلب';

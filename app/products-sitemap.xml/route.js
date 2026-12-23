@@ -9,6 +9,7 @@ export function GET() {
   // Catalog export time is not the last significant change date of each URL.
   // Omit optional lastmod rather than publish an unverifiable timestamp.
   const urls = [
+    '/drug-guide', // 🆕 23/12/2026
     ...Array.from({ length: pageCount - 1 }, (_, i) => `/products/page/${i + 2}`),
     ...ingredients.map((g) => `/products/ingredient/${g.slug}`),
     ...items.map((it) => `/products/${it.slug}`),

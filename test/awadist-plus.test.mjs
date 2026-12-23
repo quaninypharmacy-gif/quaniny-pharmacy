@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GET } from '../app/products/[slug]/route.js';
-import { alternativesOf, getIngredient, getItem, items } from '../lib/catalog/data.mjs';
+import { alternativesOf, identOf, getIngredient, getItem, items } from '../lib/catalog/data.mjs';
 
 const slug = 'awadist-plus-500-25mg-20-tab';
 const correctedIngredient = 'Paracetamol + Diphenhydramine';
@@ -35,7 +35,7 @@ test('Awadist Plus is not suggested in the metformin/glibenclamide group', async
   assert.ok(wrongGroup.length > 0);
   assert.ok(!getIngredient('metformin-glibenclamide')?.items.some(item => item.id === 244));
   assert.ok(alternativesOf(product).every(item =>
-    item.active_ingredient === correctedIngredient && item.strength.toUpperCase() === '500MG/25MG'));
+    identOf(item).key === 'diphenhydramine+paracetamol|tab|25000mcg+500000mcg'));
   for (const item of wrongGroup) {
     assert.ok(!alternativesOf(item).some(alt => alt.id === 244));
     assert.ok(!(await render(item.slug)).includes('href="/products/' + slug + '"'));
