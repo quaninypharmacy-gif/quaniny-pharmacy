@@ -15,7 +15,7 @@ export function GET() {
 <div class="dg-search"><label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <input id="dgq" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: أوجمنتين أو Augmentin">
 <div id="dgres" class="med-results" aria-live="polite"></div></div>
-<p class="dg-meta">${count.toLocaleString('en-US')} صنف من كتالوج كوانيني بأسعار ${priceDate(meta.price_updated_at)}${MARKET ? `، و${marketItems.length.toLocaleString('en-US')} صنف من باقي السوق بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، منهم ${off.toLocaleString('en-US')} ملغي أو غير متوفر للمعرفة بس. بيانات باقي السوق من ${source}. وكمان ${moreItems.length.toLocaleString('en-US')} دوا ومنتج عناية ومستلزمات من قايمة موزع أدوية بأسعار تقريبية بتاريخ ${priceDate(moreDate)}.` : '.'}</p>
+<p class="dg-meta">${count.toLocaleString('en-US')} صنف من كتالوج كوانيني بأسعار ${priceDate(meta.price_updated_at)}${MARKET ? `، و${marketItems.length.toLocaleString('en-US')} صنف من باقي السوق بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، منهم ${off.toLocaleString('en-US')} ملغي أو غير متوفر للمعرفة بس. بيانات باقي السوق من ${source}. وكمان ${moreItems.length.toLocaleString('en-US')} دوا ومنتج عناية ومستلزمات من قوايم موزعين أدوية بأسعار تقريبية بتاريخ ${priceDate(moreDate)}.` : '.'}</p>
 <div class="dg-cols"><div id="dgitem" class="dg-item"></div>
 <aside id="dgrx" class="dg-rx" aria-label="حساب الروشتة"></aside></div>
 <div class="disclaimer">${DISCLAIMER}</div>

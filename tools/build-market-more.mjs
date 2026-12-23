@@ -26,13 +26,19 @@ for (const it of items) if (it.type === 'drug' && /^[\x20-\x7e]+$/.test(it.activ
 const tidyAr = (s) => s.replace(/[\u200b-\u200f\u202a-\u202e\u0640]/g, '').replace(/لا ?يرتجع|نقد[يى]( موزع)?|(ب)?سعر جديد|شكل جديد|-?\s*new look/gi, ' ').replace(/(\d)([ء-ي])/g, '$1 $2').replace(/([ء-ي])(\d)/g, '$1 $2').replace(/\s+/g, ' ').replace(/^[\s\-.]+|[\s\-(]+$/g, '');
 const tidyEn = (s) => { let t = s.replace(/[ء-ي]+/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length >= 39) t = t.replace(/\s\S*$/, '').replace(/[\s\d(+\-,.&]+$/, ''); return /[a-z]{2}/i.test(t) ? t : ''; }; // اسم المورد الإنجليزي بيتقص عند 40 حرف
 const CARE = /shampoo|hair|soap|deo|wash|sun|spf|perfum|whiten|moistur|brush|mascara|lip|diaper|wipe|serum|scrub|toner|cleans|lash|contour|gummies|jelly|biotin|protein|creatin|panthen|retinol|body|facial|omega|collagen|vitamin|milk|protein|cereal|cerelac|hero|mask|glove|syringe|bandage|plaster|condom|strip|device|now food|limitless/i;
-const isMed = (o) => o.u ? o.u === 'Medicines' : !CARE.test(o.n) && (/\d\s*(mg|mcg|iu|i\.u|%)|vial|\bamp|supp\b|eye|nasal|inhal|ophth|vag|\binj/i.test(o.n) || (ingOf.get(ingKey(o.n))?.size === 1));
+const isMed = (o) => o.u ? o.u === 'Medicines' : !CARE.test(o.n) && (/\d\s*(mg|mcg|iu|i\.u|%)|vial|\bamp|supp\b|eye|nasal|inhal|ophth|vag|\binj|\bi\.?[mv]\b|susp\b|infusion|\binf\b/i.test(o.n) || (ingOf.get(ingKey(o.n))?.size === 1));
 // اسم البوابة فيه أكواد جملة وفرع (*48، WS، MEAP، Booth) ولام-ألف متوصلة، والعربي أحيانًا مقلوب أو مش اسم ← نعرض الإنجليزي
 const cleanP = (o) => {
-  const n = o.n.normalize('NFKC').replace(/\((k|mt|n|bc|booth|amazon|lm|local|cc)\)/gi, ' ').replace(/(ml|gm|gr|g|l|pcs|litre|sh|mg)\s*\*\s*(6|8|12|18|20|24|30|36|48|60|72|96)\s*$/i, '$1').replace(/([a-zء-ي)])\s*\*\s*(12|24|36|48|72|96|288)\s*$/i, '$1').replace(/\b(0?0?\d{7,})\b|\b(ws|meap?|mena|psp|fg|eg)\b\s*$/gi, ' ').replace(/\{[^}]*\}?|booth\s*$/gi, ' ').replace(/\s+/g, ' ').replace(/^[\s.,\-*]+|[\s.,\-*(]+$/g, '').replace(/\b(ws|meap?|mena)$/i, '').trim();
+  const n = o.n.normalize('NFKC').replace(/((?:ml|ct|gm|g|pcs)\)?)\s+\d{5,6}\s*$/i, '$1').replace(/\(discount\)/i, ' ').replace(/\((k|mt|n|bc|booth|amazon|lm|local|cc)\)/gi, ' ').replace(/(ml|gm|gr|g|l|pcs|litre|sh|mg)\s*\*\s*(6|8|12|18|20|24|30|36|48|60|72|96)\s*$/i, '$1').replace(/([a-zء-ي)])\s*\*\s*(12|24|36|48|72|96|288)\s*$/i, '$1').replace(/\b(0?0?\d{7,})\b|\b(ws|meap?|mena|psp|fg|eg)\b\s*$/gi, ' ').replace(/\{[^}]*\}?|booth\s*$/gi, ' ').replace(/\s+/g, ' ').replace(/^[\s.,\-*]+|[\s.,\-*(]+$/g, '').replace(/\b(ws|meap?|mena)$/i, '').trim().replace(/((?:ml|ct|gm|g|pcs)\)?)\s+\d{5,6}$/i, '$1');
   const arOnly = /[ء-ي]{2}/.test(n), raw = arOnly ? o.n : /^.{29,30}$/.test(o.a) ? o.a.replace(/\s\S*$/, '') : o.a; // العربي بيتقص عند 30 حرف
   let a = raw.replace(/([\ufef5-\ufefc]) /g, '$1').normalize('NFKC').replace(/^\s*1\s+(?=[ء-ي])/, '').replace(/\s*\*\s*(12|24|36|48|72|96|288)\s*$/, '').replace(/\(?(booth|mt|k|n)\)?\s*$/i, '').replace(/\s+/g, ' ').replace(/^[\s.,\-*]+|[\s.,\-*(]+$/g, '').trim();
   if (!arOnly && (a.length < 4 || !/^[ء-ي]{2}/.test(a) || /[a-z]\)?[ء-ي]|[ء-ي][a-z]/i.test(a))) a = '';
+  // العربي مقلوب أو ناقص العلامة: «5.228» = 228.5، «100/150» = 150/100، «9%» = 0.9%، «2 مجم» = 2 GM ← الرقم من الإنجليزي
+  const en = n.replace(/(\d),(\d)/g, '$1.$2').replace(/(^|[^\d])\.(\d)/g, '$10.$2'), has = (x) => new RegExp('(?<![\\d.])' + x.replace(/\./g, '\\.') + '(?![\\d]|\\.\\d)').test(en);
+  if (!arOnly) a = a.replace(/(\d+)([./])(\d+)/g, (m, p, d, q) => (!has(m) && has(q + d + p) ? q + d + p : m)).replace(/(?<![\d.])(\d+)\s*%/g, (m, p) => (!has(p) && has('0.' + p) ? '0.' + p + '%' : m));
+  if (!arOnly && /\d\s*(gm|g|gr)\b/i.test(n) && !/mg|mcg/i.test(n)) a = a.replace(/(\d\s*)(مجم|ملج|مج)(?![ء-ي])/g, '$1جم');
+  const cnt = /(\d+)(\s*(?:tab|cap|قرص|اقراص|أقراص|كبسول))/i, ce = n.match(cnt), ca = a.match(cnt); // عدد القرص فى العربي غير الإنجليزي (رومانتيجرا 4 و8)
+  if (!arOnly && ce && ca && ce[1] !== ca[1] && /\d\s*mg/i.test(n) && !/stra?i?p/i.test(n)) a = a.replace(cnt, `${ce[1]}$2`);
   return { ...o, n: arOnly ? '' : n, a };
 };
 const why = {}, drop = (k) => { why[k] = (why[k] || 0) + 1; };
@@ -44,7 +50,7 @@ for (const o0 of JSON.parse(fs.readFileSync(src, 'utf8')).fresh) {
   const swap = !prefix && !/[ء-ي]{2}/.test(o.a) && /[ء-ي]{2}/.test(o.n);
   const en = swap ? o.a : prefix ? o.n : tidyEn(o.n), ar = tidyAr(swap ? o.n : o.a) || (prefix ? (en || o.n) : ''), med = isMed(o) ? 1 : 0;
   if (prefix && !/[a-zء-ي]{3}/i.test(ar)) { drop('اسم مش مفهوم'); continue; }
-  const k = `${ar.replace(/\s/g, '')}|${o.pr}`; if (seen.has(k)) { drop('مكرر عند المورد'); continue; } seen.add(k);
+  const k = `${ar.replace(/\s/g, '')}|${o.pr}${prefix ? '|' + en.replace(/\W/g, '') : ''}`; if (seen.has(k)) { drop('مكرر عند المورد'); continue; } seen.add(k);
   const c = ingKey(o.n), ing = med && !(prefix && /^(extra|plus|forte|super|baby|kids|new|night|cold|max|zinc|omega|now|eva|vit|vitamin)\b[^a-z]*$/.test(c)) && ingOf.get(c)?.size === 1 ? raw.get(c) || '' : '';
   out.push([prefix + String(o.code).replace(/^0+/, ''), ar, en, ing.toUpperCase(), o.pr, med]); drop(med ? (ing ? 'أدوية بمادة' : 'أدوية من غير مادة') : 'عناية ومكملات ومستلزمات');
 }

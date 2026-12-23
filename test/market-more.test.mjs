@@ -28,3 +28,9 @@ test('مركّب مش بيتحط مع المفرد: Bisolock D (فيه مدر) �
   for (const c of ['61962', '36094', '21317', '42865', '896', '1734', '47127', '27621']) { const m = moreItems.find((x) => x.code === c); assert.equal(m.ingredient, '', m.en); assert.equal(m.key, null, m.en); }
   for (const m of moreItems) if (m.key && !/[+&,]/.test(m.ingredient)) assert.doesNotMatch(m.en, /(?<![a-z.])(d|h|co|hct|comp)(?![a-z.])\s*\d+(\.\d+)?\s*(mg)?\s*[-\/]\s*\d/i, m.en);
 });
+test('أصناف الموزع التاني (كود i): العربي بنفس أرقام الإنجليزي، ومفيش أكواد مناقصات ولا أسعار شراء', () => { // 🆕 23/12/2026
+  const L = moreItems.filter((m) => m.code.startsWith('i')); assert.ok(L.length > 1500, String(L.length));
+  for (const m of L) { assert.match(m.code, /^i\d+$/); assert.doesNotMatch(m.en, /^TN\b|booth|pharmacyPrice/i, m.en); if (/\d\.\d/.test(m.en) && /5\.228|100\/150/.test(m.ar)) assert.fail(m.ar); }
+  const aug = L.find((m) => /^AUGMENTIN 228\.5/.test(m.en)); if (aug) assert.match(aug.ar, /228\.5/);
+  assert.ok(!L.some((m) => /^HI BIOTIC/.test(m.en)), 'موجود باسم Hibiotic');
+});
