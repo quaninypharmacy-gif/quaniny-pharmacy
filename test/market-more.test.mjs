@@ -24,3 +24,7 @@ test('مش بتتطلب من /api/order، وأرقام المجموعات واح
   const key = new Map(a.rows.map((x, i) => [x[7], marketItems[i].key]).filter((x) => x[0] >= 0)); let same = 0;
   b.rows.forEach((x, i) => { if (key.has(x[7])) { same++; assert.equal(key.get(x[7]), moreItems[i].key); } }); assert.ok(same > 100, String(same));
 });
+test('مركّب مش بيتحط مع المفرد: Bisolock D (فيه مدر) مالوش مجموعة بيسوبرولول، والمادة المنقولة من اسم ناقص اتشالت', () => { // 🩹 23/12/2026
+  for (const c of ['61962', '36094', '21317', '42865', '896', '1734', '47127', '27621']) { const m = moreItems.find((x) => x.code === c); assert.equal(m.ingredient, '', m.en); assert.equal(m.key, null, m.en); }
+  for (const m of moreItems) if (m.key && !/[+&,]/.test(m.ingredient)) assert.doesNotMatch(m.en, /(?<![a-z.])(d|h|co|hct|comp)(?![a-z.])\s*\d+(\.\d+)?\s*(mg)?\s*[-\/]\s*\d/i, m.en);
+});
