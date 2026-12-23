@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-23",
  "price_updated_at": "2026-12-23",
- "count": 4190,
+ "count": 4191,
  "items": [
   {
    "id": 2,
@@ -54198,6 +54198,20 @@
    "rx": false
   },
   {
+   "id": 4080,
+   "slug": "miroxnoric-15-mg-tab",
+   "type": "drug",
+   "name_ar": "ميروكسنوريك 15 مجم قرص",
+   "name_en": "Miroxnoric 15 mg tab",
+   "active_ingredient": "Mirogabalin",
+   "form": "tab",
+   "strength": "15mg",
+   "category": "Gabapentinoid",
+   "usage": "علاج ألم الأعصاب، حسب وصف الطبيب",
+   "price": 203,
+   "rx": false
+  },
+  {
    "id": 4081,
    "slug": "avalox-400mg-5-tab",
    "type": "drug",
@@ -58829,11 +58843,6 @@
    "id": 3975,
    "slug": "vitamount-120-ml-syrup",
    "reason": "bad_active_ingredient"
-  },
-  {
-   "id": 4080,
-   "slug": "mirox-15-tab",
-   "reason": "no_price"
   },
   {
    "id": 4110,

@@ -85,3 +85,6 @@
 .guide-related{margin:var(--s5) 0 0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
 .guide-related h2{margin:0 0 var(--s2);font-size:var(--fs-lg)}
 .guide-related ul{margin:0;padding-inline-start:1.2em;line-height:2}
+/* 🩹 [23/12/2026] خط مؤقت قريب من عرض Cairo لحد ما الخط يوصل (lib/catalog/fonts.mjs) */
+.pagehead h1{font-family:'Cairo',Tahoma,Arial,sans-serif}
+.lib-topics a{font-family:'Tajawal',Tahoma,Arial,sans-serif}

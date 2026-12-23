@@ -6,7 +6,7 @@ import { alternativesOf, getIngredient, getItem, items } from '../lib/catalog/da
 const chest = 'chestoleaf-120ml-syrup';
 const joint = 'zswev-joint-20-tab';
 const activeChest = 'Ivy Leaf Extract + Thyme + Licorice';
-const activeJoint = 'جلوكوزامين + كوندرويتين + ميثيل سلفونيل ميثان + كولاجين متحلل + جنكة بيلوبا + نحاس + منجنيز + كولي كالسيفيرول + حمض الأسكوربيك';
+const activeJoint = 'Glucosamine + Chondroitin + MSM + Hydrolyzed Collagen + Ginkgo Biloba + Copper + Manganese + Vitamin D3 + Vitamin C';
 const render = async slug => {
   const response = await GET(null, { params: Promise.resolve({ slug }) });
   assert.equal(response.status, 200);

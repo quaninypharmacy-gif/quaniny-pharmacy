@@ -35,7 +35,8 @@ test('inhalation products keep the exact per-mL or per-2-mL denominator', () => 
 
 test('Forflozin strengths stay distinct and infant Choletrix strength is per drop, not per bottle', () => {
   assert.equal(byId.get(1219).strength, '5/1000 mg');
-  assert.equal(byId.get(1218).strength, '10/1000mg');
+  // التركيز نفسه هو المهم؛ المسافة قبل mg اتوحدت فى السيستم 23/12.
+  assert.equal(byId.get(1218).strength.replace(/\s+/g, ''), '10/1000mg');
   for (const [id,size] of [[544,'10 mL'],[545,'30 mL']]) {
     assert.equal(byId.get(id).strength, '400 IU/drop');
     assert.ok(byId.get(id).name_en.includes(size));
