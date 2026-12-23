@@ -6,12 +6,25 @@ var PHONE = '01036181518', WA = '201036181518';
    عن الروشتة أو الصور. دي بيانات صحية — إرسالها مخالف لسياسة
    جوجل نفسها وغلط أخلاقيًا. بنقيس **إن الفعل حصل**، مش مين عمله.
 
-   شغّله: حط الـ Measurement ID تحت (شكله G-XXXXXXXXXX).
-   من غيره السكربت ساكت تمامًا ومش بيحمّل أي حاجة. */
-var GA_ID = '';
+   🆕 23/12/2026 اتشغّل (property «quaninypharmacy»). بيشتغل على quaniny.com بس — التجربة والمعاينة ساكتين.
+   العنوان بيتبعت من غير ? و# (غير utm/gclid): فيهم رقم صنف الدليل ووضع الروشتة. وEnhanced measurement
+   فى جوجل لازم تفضل **مقفولة**: بتبعت لينكات واتساب وفيها اسم الدوا. للإيقاف: فضّي الـ ID. */
+var GA_ID = /^(www\.)?quaniny\.com$/.test(location.hostname) ? 'G-SWME72C9TJ' : '';
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
+function gaUrl(u) { // المسار بس + علامات الحملات
+  try {
+    var x = new URL(u), keep = [];
+    x.searchParams.forEach(function (v, k) { if (/^(utm_[a-z]+|gclid)$/.test(k)) keep.push(k + '=' + encodeURIComponent(v.slice(0, 80))); });
+    return x.origin + x.pathname + (keep.length ? '?' + keep.join('&') : '');
+  } catch (e) { return ''; }
+}
+function gaParams(name, p) { // رقم طلب الروشتة/التأمين بيوصل لصاحبه ← مايتبعتش
+  if (!/^(insurance|prescription)_/.test(name)) return p;
+  var o = {}; for (var k in p) if (k !== 'transaction_id') o[k] = p[k];
+  return o;
+}
 
 (function () {
   if (!GA_ID) return;
@@ -20,7 +33,7 @@ function gtag() { dataLayer.push(arguments); }
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(s);
   gtag('js', new Date());
-  gtag('config', GA_ID);
+  gtag('config', GA_ID, { page_location: gaUrl(location.href), page_referrer: gaUrl(document.referrer), allow_google_signals: false, allow_ad_personalization_signals: false });
 })();
 
 /* نادِها من أي صفحة. قبل ما الـ ID يتحط، بتطبع في الكونسول بس
@@ -28,8 +41,9 @@ function gtag() { dataLayer.push(arguments); }
    بتتنده في مكانها الصح. */
 function track(name, params) {
   metaTrack(name, params || {});
-  if (!GA_ID) { if (window.__trackDebug) console.log('[track]', name, params || {}); return; }
-  gtag('event', name, params || {});
+  params = gaParams(name, params || {});
+  if (!GA_ID) { if (window.__trackDebug) console.log('[track]', name, params); return; }
+  gtag('event', name, params);
 }
 
 /* ================= بيكسل ميتا (🆕 28/11/2026) =================
@@ -226,6 +240,7 @@ function chrome(active) {
           '<a href="/branches">فروعنا</a>' +
           '<a href="/ask">اسأل الصيدلي</a>' +
           '<a href="/about">عن كوانيني</a>' +
+          '<a href="/privacy">سياسة الخصوصية</a>' +
         '</nav>' +
         '<div class="foot-col foot-contact"><h4>تواصل معنا</h4>' +
           '<a href="tel:' + PHONE + '" class="fc-phone">' + PHONE + '</a>' +

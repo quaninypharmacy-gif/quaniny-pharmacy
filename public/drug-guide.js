@@ -135,7 +135,8 @@
     return m.length ? '<h3 class="dg-h">أسماء تانية فى السوق لنفس الدوا (' + m.length + ')</h3><p class="dg-note">من باقي السوق، مش من كتالوج كوانيني. الأسعار تقريبية بتاريخ ' + (s.some(function (x) { return !x.sup; }) ? mkDate : mkDate2) + (s.some(function (x) { return x.sup; }) && s.some(function (x) { return !x.sup; }) ? ' و' + mkDate2 : '') + '.' + (d.sensitive && !d.alts.length ? ' الدوا ده فرق بسيط فيه بيأثر على العلاج، ماتغيّرش النوع من غير الدكتور.' : '') + '</p><ul class="dg-alts">' + s.map(function (a) { return altRow(d, a); }).join('') + '</ul>' + (m.length > s.length ? '<button type="button" class="btn btn-outline" data-mkmore>اعرض الـ ' + m.length + ' اسم</button>' : '') : '';
   }
   function jump() { return lines.length ? '<a href="#dgrx">شوف حساب الروشتة (' + lines.length + ')</a>' : ''; }
-  function pick(i, quiet) { cur = i; showAll = showMk = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }
+  function pick(i, quiet) { cur = i; if (window.track) track('guide_item', { source: DB[i].sup ? 'distributor' : DB[i].market ? 'market' : 'ours', photo: DB[i].img ? 1 : 0 }); // العدد والنوع بس، من غير اسم الصنف
+     showAll = showMk = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }
 
   function lineHtml(l, k) {
     var d = DB[l.i], b = boxesOf(l, d), course = l.perDay > 0 && l.days > 0 && d.n, w = best(l, d), solid = d.n && !/^(مل|جم)$/.test(d.unit);
