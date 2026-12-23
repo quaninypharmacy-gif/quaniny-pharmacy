@@ -37,7 +37,7 @@
     return loading || (loading = fetch('/drug-guide/data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       DB = j.rows.map(function (r, i) {
         var t = r[1] + ' ' + r[2] + ' ' + r[3];
-        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], use: j.uses[r[8]] || '', ai: r[9], t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[2]) };
+        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', use: j.uses[r[8]] || '', ai: r[9], t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[2]) };
       });
       DB.forEach(function (d) { d.alts = d.ai.map(function (k) { return DB[k]; }); d.mk = []; });
       loadMarket();
@@ -60,7 +60,7 @@
       var base = DB.length, sup = name !== 'market', touched = {}, all = [];
       if (sup) mkDate2 = dmy(j.date); else mkDate = dmy(j.date);
       var one = function (r, k) {
-        var t = r[0] + ' ' + r[1] + ' ' + r[2], id = sup ? 's-' + r[9] : 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, sup: sup, slug: id, cid: id, rx: !!(r[6] & 2), care: !!(r[6] & 4), st: sup ? 0 : r[9] || 0, old: !r[3], g: r[7], ar: r[0], en: sup ? r[1] : '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[0]), alts: r[8].map(function (x) { return DB[x]; }), mk: [] };
+        var t = r[0] + ' ' + r[1] + ' ' + r[2], id = sup ? 's-' + r[9] : 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, sup: sup, slug: id, cid: id, rx: !!(r[6] & 2), care: !!(r[6] & 4), st: sup ? 0 : r[9] || 0, old: !r[3], g: r[7], ar: r[0], en: sup ? r[1] : '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[0]), alts: r[8].map(function (x) { return DB[x]; }), mk: [], img: !j.img || !r[10] ? '' : j.img[0] + (sup ? r[9] : r[10]) + j.img[1] };
         if (r[7] >= 0 && !d.st && !d.old) { (by[r[7]] = by[r[7]] || []).push(d); touched[r[7]] = 1; }
         all.push(d);
       };
@@ -112,11 +112,11 @@
   function draw() {
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = d.alts, shown = showAll ? alts : alts.slice(0, 6);
-    panel.innerHTML = '<div class="dg-card"><h2 tabindex="-1" id="dgname"' + ltr(d) + '>' + esc(d.ar) + '</h2><p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
+    panel.innerHTML = '<div class="dg-card">' + (d.img ? '<img class="dg-img" src="' + esc(d.img) + '" width="300" height="300" alt="' + esc(d.ar) + '" decoding="async">' : '') + '<h2 tabindex="-1" id="dgname"' + ltr(d) + '>' + esc(d.ar) + '</h2><p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
       (d.st === 4 || d.old ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) ? '<span>' + per(d) + '</span>' : '') + '</div>') +
       (d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (d.alts.length || d.mk.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">الصنف ده من باقي السوق، مش من كتالوج كوانيني. ' + (d.old ? 'السعر اللي عندنا ليه قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. اسأل الصيدلي يأكدلك السعر والتوفر.</p>' : '') +
       (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
-      '<div class="dg-act">' + buyHtml(d) + (d.st || d.old ? '' : '<button type="button" class="btn btn-outline" data-add="' + d.i + '">ضيف لحساب الروشتة</button>') + '</div><p class="dg-jump">' + jump() + '</p></div>' +
+      '<div class="dg-act">' + buyHtml(d) + (d.st || d.old ? '' : '<button type="button" class="btn btn-outline" data-add="' + d.i + '">ضيف لحساب الروشتة</button>') + '</div>' + (d.img && d.market ? '<p class="dg-note dg-imgnote">الصورة للتوضيح، وشكل العلبة ممكن يختلف.</p>' : '') + '<p class="dg-jump">' + jump() + '</p></div>' +
       (alts.length ? '<h3 class="dg-h">' + (d.market ? 'أصناف كوانيني' : 'بدائل') + ' بنفس المادة والتركيز والشكل (' + alts.length + ')</h3>' +
         (d.sensitive ? '<p class="dg-warn">الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.</p>' : '<p class="dg-note">مترتبة من الأرخص بسعر الوحدة. اسأل الصيدلي أو الدكتور قبل التبديل.</p>') +
         '<ul class="dg-alts">' + shown.map(function (a) { return altRow(d, a); }).join('') + '</ul>' +
@@ -185,6 +185,10 @@
       var n = af && rx.querySelector('li[data-k="' + ak + '"] [data-f="' + af + '"]'); if (n) n.focus();
     }, 0);
   });
+  panel.addEventListener('error', function (e) { // صورة ماوصلتش ← تختفي هي وجملتها
+    if (e.target.className !== 'dg-img') return;
+    var n = panel.querySelector('.dg-imgnote'); if (n) n.remove(); e.target.remove();
+  }, true);
   var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(search, 150); });
   q.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
   drawRx();
