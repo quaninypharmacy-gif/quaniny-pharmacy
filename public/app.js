@@ -236,7 +236,6 @@ function chrome(active) {
         '<nav class="foot-col" aria-label="روابط سريعة"><h4>روابط سريعة</h4>' +
           '<a href="/">الرئيسية</a>' +
           '<a href="/products">المنتجات</a>' +
-          '<a href="https://medawix.com/">دليل الأدوية Medawix</a>' + // 🆕 24/12/2026
           '<a href="/branches">فروعنا</a>' +
           '<a href="/ask">اسأل الصيدلي</a>' +
           '<a href="/about">عن كوانيني</a>' +

@@ -34,8 +34,8 @@ test('فصل الدومينين: كل دومين بيقدّم صفحاته بس'
   for (const p of ['/', '/about', '/contact', '/privacy', '/medawix/data.json', '/drug-guide.js', '/app.js', '/medawix.css', '/robots.txt', '/sitemap.xml', '/assets/medawix/og.jpg', '/api/medawix-report', '/medawix.js']) assert.equal(hit(rd, M, p), undefined, p);
   assert.equal(hit(rw, M, '/').destination, '/medawix'); assert.equal(hit(rw, M, '/privacy').destination, '/medawix/privacy');
   assert.equal(hit(rw, Q, '/').destination, '/index.html'); assert.equal(hit(rw, Q, '/privacy').destination, '/privacy.html');
-  assert.equal(hit(rd, Q, '/medawix').destination, 'https://medawix.com/'); assert.equal(hit(rd, M, '/medawix').destination, '/'); assert.equal(hit(rd, Q, '/medawix/data.json'), undefined);
-  assert.equal(hit(rd, Q, '/drug-guide').destination, '/medawix'); assert.match(hit(rd, 'www.medawix.com', '/about').destination, /^https:\/\/medawix\.com/);
+  assert.equal(hit(rd, Q, '/medawix').destination, '/products'); assert.equal(hit(rd, M, '/medawix').destination, '/'); assert.equal(hit(rd, Q, '/medawix/data.json'), undefined);
+  assert.equal(hit(rd, Q, '/drug-guide').destination, '/products'); assert.match(hit(rd, 'www.medawix.com', '/about').destination, /^https:\/\/medawix\.com/);
 });
 test('البدايل: السعر المحدّث الأول ثم التقريبي، وجوه كل قسم من الأرخص بسعر الوحدة', async () => {
   const m = { exports: {} }; new Function('module', (await import('node:fs')).readFileSync(new URL('../public/drug-guide.js', import.meta.url), 'utf8'))(m);

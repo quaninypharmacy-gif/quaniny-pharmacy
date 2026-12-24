@@ -4,11 +4,13 @@ import { items, getItem, ingredientOf, alternativesOf, identOf, meta } from '../
 import { imgOf } from '../../../lib/catalog/images.mjs';
 import { page, htmlResponse, esc, card, thumb, orderButton, stockFlag, breadcrumb, price, priceDate, ORG, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
 import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/content.mjs';
+import { extras, getExtra } from '../../../lib/catalog/extra.mjs';
+import { extraPage } from '../../../lib/catalog/extra-page.mjs';
 import { videoBlock, videoLd } from '../../../lib/catalog/video.mjs';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
-export function generateStaticParams() { return items.map((it) => ({ slug: it.slug })); }
+export function generateStaticParams() { return [...items, ...extras].map((it) => ({ slug: it.slug })); }
 
 const FORM_AR = { tab: 'أقراص', cap: 'كبسولات', syrup: 'شراب', susp: 'معلق', amp: 'أمبول', vial: 'فيال', cream: 'كريم', gel: 'جل',
   oint: 'مرهم', drop: 'نقط', drops: 'نقط', spray: 'بخاخ', supp: 'لبوس', sachet: 'أكياس', lotion: 'لوشن', sol: 'محلول', solution: 'محلول', powder: 'بودرة' };
@@ -28,6 +30,7 @@ const shortEnName = (s) => { let t = String(s || '').trim().split(/\s+/);
 export async function GET(_req, { params }) {
   const { slug } = await params;
   const it = getItem(slug);
+  if (!it && getExtra(slug)) return htmlResponse(extraPage(getExtra(slug)));
   if (!it) return new Response('Not found', { status: 404 });
   const ing = ingredientOf(it);
   const alts = alternativesOf(it);

@@ -36,9 +36,11 @@ export default {
       { source: '/medawix/:page(about|contact|privacy)', has: host(MW_HOST), destination: '/:page', permanent: true },
       // أي صفحة من موقع الصيدلية (سلة، منتجات، تأمين، api…) مش موجودة على medawix.com، ماعدا بلاغات Medawix
       { source: '/:path((?!api/medawix-report$|medawix/|assets/|_next/|(?:about|contact|privacy)$|[^/]+\\.(?:css|js|txt|xml|ico)$).+)', has: host(MW_HOST), destination: '/', permanent: false },
-      // مؤقت (307) عن قصد: لو رجعنا فى القرار، تحويل دائم متخزن فى المتصفحات هيعمل حلقة. يتحول دائم بعد ما الموقع يستقر.
-      { source: '/medawix', has: host('(?:www\\.)?quaniny\\.com'), destination: `${MW}/`, permanent: false },
-      { source: '/medawix/:page(about|contact|privacy)', has: host('(?:www\\.)?quaniny\\.com'), destination: `${MW}/:page`, permanent: false },
+      // 🆕 24/12/2026 قرار الصيدلي: مفيش تحويل من كوانيني لـ Medawix. الروابط القديمة تروح على المنتجات. مؤقت (307) عن قصد: القرار اتغير مرتين فى يوم.
+      // ملفات البيانات (/medawix/*.json) سايبينها عشان صفحة قديمة مفتوحة ماتقفش.
+      { source: '/medawix', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
+      { source: '/medawix/:page(about|contact|privacy)', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
+      { source: '/drug-guide', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
       ...pages.map(({ file, clean }) => ({ source: file, destination: clean, permanent: true })),
       // 🆕 10/11/2026: /products بقت فهرس كل الأصناف (route handler) — صفحتا العناية القديمتين اتشالوا
       // وروابط الكتالوج القديمة /medicine/* بتتحوّل لنفس الصنف تحت /products (قرار الصيدلي).
