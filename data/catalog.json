@@ -2002,7 +2002,7 @@
    "strength": "220MG/5ML",
    "category": "Intestinal Antiseptic",
    "usage": "مطهر معوي وعلاج الإسهال",
-   "price": 24,
+   "price": 35,
    "rx": false
   },
   {
@@ -3850,7 +3850,7 @@
    "strength": "30G",
    "category": "Skin Healing/Emollient",
    "usage": "ترطيب الجلد وعلاج التشققات",
-   "price": 207,
+   "price": 225,
    "rx": false
   },
   {
@@ -5502,7 +5502,7 @@
    "strength": "100ML",
    "category": "Skin Soothing",
    "usage": "تخفيف التهابات وحكة الجلد",
-   "price": 49,
+   "price": 69,
    "rx": false
   },
   {
@@ -5614,7 +5614,7 @@
    "strength": "1200MG",
    "category": "Mineral Supplement",
    "usage": "مكمل غذائي لدعم العظام والعضلات",
-   "price": 177,
+   "price": 195,
    "rx": false
   },
   {
@@ -8526,7 +8526,7 @@
    "strength": "",
    "category": "Cold and Flu",
    "usage": "علاج أعراض البرد والإنفلونزا",
-   "price": 63,
+   "price": 69,
    "rx": false
   },
   {
@@ -9632,7 +9632,7 @@
    "strength": "500MG",
    "category": "Vitamin",
    "usage": "تقوية المناعة",
-   "price": 35,
+   "price": 40,
    "rx": false
   },
   {
@@ -15638,7 +15638,7 @@
    "strength": "",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي لدعم صحة المرأة",
-   "price": 300,
+   "price": 360,
    "rx": false
   },
   {
@@ -16422,7 +16422,7 @@
    "strength": "500mg",
    "category": "Antibiotic",
    "usage": "يستخدم لعلاج مجموعة واسعة من الالتهابات البكتيرية مثل التهابات الجهاز التنفسي، والتهابات الجلد والأنسجة الرخوة، والتهابات المسالك البولية، والتهابات الأذن…",
-   "price": 71,
+   "price": 94,
    "rx": false
   },
   {
@@ -16870,7 +16870,7 @@
    "strength": "125ML",
    "category": "Cough Cold Preparation",
    "usage": "مذيب وطارد للبلغم وموسع للشعب الهوائية",
-   "price": 24,
+   "price": 28,
    "rx": false
   },
   {
@@ -19712,7 +19712,7 @@
    "strength": "1G",
    "category": "Antilipemic",
    "usage": "يحتوي على إيكوسابنت إيثيل ويُستخدم حسب وصف الطبيب.",
-   "price": 276,
+   "price": 303,
    "rx": false
   },
   {
@@ -23562,7 +23562,7 @@
    "strength": "",
    "category": "Antacid",
    "usage": "علاج الحموضة وحرقة المعدة",
-   "price": 76,
+   "price": 240,
    "rx": false
   },
   {
@@ -26614,7 +26614,7 @@
    "strength": "",
    "category": "Neuroprotective",
    "usage": "علاج التهاب الأعصاب السكري",
-   "price": 147,
+   "price": 200,
    "rx": false
   },
   {
@@ -26726,7 +26726,7 @@
    "strength": "",
    "category": "Nutritional Supplement",
    "usage": "مكمل لدعم صحة الأعصاب",
-   "price": 450,
+   "price": 580,
    "rx": false
   },
   {
@@ -28224,7 +28224,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "دعم صحة القلب والأوعية الدموية",
-   "price": 240,
+   "price": 390,
    "rx": false
   },
   {
@@ -28910,7 +28910,7 @@
    "strength": "120MG",
    "category": "Anti-obesity",
    "usage": "المساعدة في إنقاص الوزن",
-   "price": 207,
+   "price": 240,
    "rx": false
   },
   {
@@ -29092,7 +29092,7 @@
    "strength": "150ML",
    "category": "Supplement",
    "usage": "دعم صحة العظام والأسنان",
-   "price": 120,
+   "price": 150,
    "rx": false
   },
   {
@@ -29106,7 +29106,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "دعم صحة العظام والأسنان",
-   "price": 180,
+   "price": 210,
    "rx": false
   },
   {
@@ -29400,7 +29400,7 @@
    "strength": "",
    "category": "Analgesic",
    "usage": "تسكين آلام المفاصل",
-   "price": 67,
+   "price": 96,
    "rx": false
   },
   {
@@ -30716,7 +30716,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "دعم المناعة والحديد",
-   "price": 405,
+   "price": 485,
    "rx": false
   },
   {
@@ -30730,7 +30730,7 @@
    "strength": "100MG",
    "category": "Supplement",
    "usage": "دعم المناعة وتحسين امتصاص الحديد",
-   "price": 205,
+   "price": 230,
    "rx": false
   },
   {
@@ -33068,7 +33068,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "مكمل غذائي عام",
-   "price": 135,
+   "price": 195,
    "rx": false
   },
   {
@@ -34258,7 +34258,7 @@
    "strength": "",
    "category": "Nasal Decongestant",
    "usage": "علاج التهاب الجيوب الأنفية",
-   "price": 160,
+   "price": 210,
    "rx": false
   },
   {
@@ -36204,7 +36204,7 @@
    "strength": "40MG",
    "category": "Nootropic",
    "usage": "تحسين الذاكرة والدورة الدموية",
-   "price": 120,
+   "price": 174,
    "rx": false
   },
   {
@@ -37184,7 +37184,7 @@
    "strength": "300 IU/mL",
    "category": "Antidiabetic",
    "usage": "علاج مرض السكري",
-   "price": 1416,
+   "price": 1658,
    "rx": false
   },
   {
@@ -37926,7 +37926,7 @@
    "strength": "",
    "category": "Weight Loss",
    "usage": "المساعدة في إنقاص الوزن",
-   "price": 270,
+   "price": 345,
    "rx": false
   },
   {
@@ -38962,7 +38962,7 @@
    "strength": "125ML",
    "category": "Bronchodilator + Expectorant",
    "usage": "طارد للبلغم وموسع للشعب الهوائية",
-   "price": 30,
+   "price": 35,
    "rx": false
   },
   {
@@ -47208,7 +47208,7 @@
    "strength": "200ml",
    "category": "Oral Rehydration Solution",
    "usage": "يستخدم لتعويض السوائل والكهارل المفقودة ومنع الجفاف الناتج عن الإسهال والقيء والتعرق الشديد.",
-   "price": 75,
+   "price": 85,
    "rx": false
   },
   {
@@ -50358,7 +50358,7 @@
    "strength": "",
    "category": "Vitamin & Mineral Supplement",
    "usage": "مكمل غذائي لدعم صحة العظام والأسنان والوقاية من هشاشة العظام وتعويض نقص الكالسيوم والمغنيسيوم وفيتامين د.",
-   "price": 165,
+   "price": 180,
    "rx": false
   },
   {
@@ -54530,7 +54530,7 @@
    "strength": "60ml",
    "category": "Oral Antiseptic",
    "usage": "يُستخدم لتطهير الفم والحلق، وتخفيف آلام وتقرحات الفم والتهابات اللثة واللوزتين.",
-   "price": 79.5,
+   "price": 85,
    "rx": false
   },
   {
