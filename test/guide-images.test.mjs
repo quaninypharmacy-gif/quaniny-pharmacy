@@ -5,6 +5,18 @@ import { marketItems } from '../lib/catalog/market.mjs';
 import { moreItems } from '../lib/catalog/market-more.mjs';
 
 const get = async (n) => (await import(`../app/medawix/${n}.json/route.js`)).GET().json();
+test('صور المراجعة الإضافية تخص نفس الاسم الكامل ولا تكرر كود صورة تانية', async () => {
+  const { extra } = await get('market');
+  const names = new Set(marketItems.map(m => m.en));
+  const used = new Set([...Object.values(conf.market), ...conf.more].map(Number));
+  assert.equal(extra.base, conf.base);
+  for (const [name, code] of Object.entries(extra.reviewed)) {
+    assert.ok(names.has(name) && !conf.market[name], name);
+    assert.ok(Number.isSafeInteger(code) && code > 0 && !used.has(code), name);
+    used.add(code);
+  }
+  assert.ok(!extra.reviewed['SIMILAC GOLD 1 MILK 400 GM']); // الصورة المرشحة رقم 2
+});
 test('صور الدليل: كل اسم وكود موجود فى الدليل، والأكواد أرقام بس', () => {
   const names = new Set(marketItems.map((m) => m.en)), codes = new Set(moreItems.map((m) => m.code));
   assert.ok(Object.keys(conf.market).length > 3500); assert.ok(conf.more.length > 3000);
