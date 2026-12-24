@@ -24,6 +24,8 @@ export default {
   async redirects() {
     // زي cleanUrls: أي طلب بـ .html يتحوّل 308 للرابط النضيف
     return [
+      // 🆕 24/12/2026 دومين medawix.com (وwww) بيفتح صفحة Medawix. مؤقت 307 عمدًا: لو البراند بقى موقع لوحده، المتصفحات ماتبقاش حافظة التحويل.
+      { source: '/:path*', has: [{ type: 'host', value: '(?:www\\.)?medawix\\.com' }], destination: 'https://quaniny.com/medawix', permanent: false },
       ...pages.map(({ file, clean }) => ({ source: file, destination: clean, permanent: true })),
       // 🆕 10/11/2026: /products بقت فهرس كل الأصناف (route handler) — صفحتا العناية القديمتين اتشالوا
       // وروابط الكتالوج القديمة /medicine/* بتتحوّل لنفس الصنف تحت /products (قرار الصيدلي).

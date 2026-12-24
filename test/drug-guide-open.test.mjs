@@ -21,3 +21,9 @@ test('Medawix: الاسم فى الصفحة، والرابط القديم بيح
   const r = await (await import('../next.config.mjs')).default.redirects();
   for (const [a, b] of [['/drug-guide', '/medawix'], ['/drug-guide/:path*', '/medawix/:path*']]) assert.ok(r.some((x) => x.source === a && x.destination === b && x.permanent), a);
 });
+test('medawix.com وwww بيحوّلوا مؤقتًا على الصفحة، وquaniny.com مابيتأثرش', async () => {
+  const r = (await (await import('../next.config.mjs')).default.redirects())[0], h = new RegExp(`^${r.has[0].value}$`);
+  assert.equal(r.destination, 'https://quaniny.com/medawix'); assert.equal(r.permanent, false);
+  for (const x of ['medawix.com', 'www.medawix.com']) assert.match(x, h);
+  for (const x of ['quaniny.com', 'www.quaniny.com', 'medawixxcom', 'quaninypharmacy.vercel.app']) assert.doesNotMatch(x, h);
+});
