@@ -1,4 +1,4 @@
-/* دليل الأدوية /drug-guide: البحث + البدائل + حساب الروشتة.
+/* Medawix (دليل الأدوية) /medawix: البحث + البدائل + حساب الروشتة.
    الروشتة فى ذاكرة الصفحة بس: مابتتبعتش ومابتتحفظش، وبتتمسح لما الصفحة تتقفل.
    الجرعة بيكتبها الزائر من روشتته — إحنا مابنقترحش جرعة ولا مدة. */
 (function (root) {
@@ -34,7 +34,7 @@
   function loose(s) { return norm(s).replace(/(\S)ا(?=\S)/g, '$1').replace(/(.)\1+/g, '$1'); }
 
   function load() {
-    return loading || (loading = fetch('/drug-guide/data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    return loading || (loading = fetch('/medawix/data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       DB = j.rows.map(function (r, i) {
         var t = r[1] + ' ' + r[2] + ' ' + r[3];
         return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', use: j.uses[r[8]] || '', ai: r[9], t: norm(t), l: loose(t), first: norm(r[1]) + '|' + norm(r[2]) };
@@ -56,7 +56,7 @@
     if (cur >= 0) draw(); else openHash();
   }
   function addFile(name, done, fail) {
-    fetch('/drug-guide/' + name + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    fetch('/medawix/' + name + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var base = DB.length, sup = name !== 'market', touched = {}, all = [];
       if (sup) mkDate2 = dmy(j.date); else mkDate = dmy(j.date);
       var one = function (r, k) {
@@ -129,7 +129,7 @@
     return d.st === 4 ? '' : '<a class="btn btn-solid" href="' + esc(waGuide('عايز أسأل عن ' + (d.st ? 'بديل ' : 'سعر وتوفر ') + d.ar, d.slug)) + '" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>';
   }
   // رسالة الدليل: من غير «مكتوب إنه غير متوفر» بتاعة waAsk، لأن حالة صنف السوق مش معروفة
-  function waGuide(m, slug) { return 'https://wa.me/201036181518?text=' + encodeURIComponent('السلام عليكم، ' + m + (slug ? '\nhttps://quaniny.com/drug-guide#' + slug : '')); }
+  function waGuide(m, slug) { return 'https://wa.me/201036181518?text=' + encodeURIComponent('السلام عليكم، ' + m + (slug ? '\nhttps://quaniny.com/medawix#' + slug : '')); }
   function marketHtml(d) {
     var m = d.mk.filter(function (x) { return x !== d; }), s = showMk ? m : m.slice(0, 5);
     return m.length ? '<h3 class="dg-h">أسماء تانية فى السوق لنفس الدوا (' + m.length + ')</h3><p class="dg-note">من باقي السوق، مش من كتالوج كوانيني. الأسعار تقريبية بتاريخ ' + (s.some(function (x) { return !x.sup; }) ? mkDate : mkDate2) + (s.some(function (x) { return x.sup; }) && s.some(function (x) { return !x.sup; }) ? ' و' + mkDate2 : '') + '.' + (d.sensitive && !d.alts.length ? ' الدوا ده فرق بسيط فيه بيأثر على العلاج، ماتغيّرش النوع من غير الدكتور.' : '') + '</p><ul class="dg-alts">' + s.map(function (a) { return altRow(d, a); }).join('') + '</ul>' + (m.length > s.length ? '<button type="button" class="btn btn-outline" data-mkmore>اعرض الـ ' + m.length + ' اسم</button>' : '') : '';
@@ -193,7 +193,7 @@
   var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(search, 150); });
   q.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
   drawRx();
-  // /drug-guide#slug — لينك صنف (من عندنا أو x-… من السوق، والأخير بيتفتح لما ملف السوق يوصل)
+  // /medawix#slug — لينك صنف (من عندنا أو x-… من السوق، والأخير بيتفتح لما ملف السوق يوصل)
   function openHash() {
     var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var d = h && DB && DB.filter(function (x) { return x.slug === h; })[0]; if (d) pick(d.i, true);

@@ -19,7 +19,7 @@ test('البديل بنفس المفتاح بس، والمش دوا أو الل�
 test('سعر الموزع القديم مش معروض', () => { const b = moreItems.find((m) => /^BISOLOCK 10MG 20/.test(m.en)); assert.ok(b.old); const n = moreItems.filter((m) => m.old).length; assert.ok(n > 10 && n < 120, String(n)); assert.ok(moreItems.every((m) => !m.ar.startsWith('%'))); });
 test('مش بتتطلب من /api/order، وأرقام المجموعات واحدة فى الملفين', async () => {
   for (const m of moreItems.slice(0, 500)) assert.equal(catalogPrice(`s-${m.code}`), null);
-  const a = await (await import('../app/drug-guide/market.json/route.js')).GET().json(), r = (await import('../app/drug-guide/market-more.json/route.js')).GET(), b = await r.json();
+  const a = await (await import('../app/medawix/market.json/route.js')).GET().json(), r = (await import('../app/medawix/market-more.json/route.js')).GET(), b = await r.json();
   assert.equal(r.headers.get('x-robots-tag'), 'noindex'); assert.equal(b.rows.length, moreItems.length);
   const key = new Map(a.rows.map((x, i) => [x[7], marketItems[i].key]).filter((x) => x[0] >= 0)); let same = 0;
   b.rows.forEach((x, i) => { if (key.has(x[7])) { same++; assert.equal(key.get(x[7]), moreItems[i].key); } }); assert.ok(same > 100, String(same));

@@ -32,6 +32,9 @@ export default {
       { source: '/product', destination: '/products', permanent: true },
       { source: '/medicine', destination: '/products', permanent: true },
       { source: '/medicine/:path*', destination: '/products/:path*', permanent: true },
+      // 🆕 24/12/2026 الدليل بقى Medawix. :path* عشان صفحة قديمة مفتوحة تفضل تجيب ملفات البيانات.
+      { source: '/drug-guide', destination: '/medawix', permanent: true },
+      { source: '/drug-guide/:path*', destination: '/medawix/:path*', permanent: true },
     ];
   },
   async rewrites() {

@@ -1,4 +1,5 @@
-// 🆕 23/12/2026 /drug-guide — دليل الأدوية المجاني (SPEC-drug-guide.md فى ريبو Quaniny، المرحلة 1): بحث + بدائل بسعر الوحدة + حساب الروشتة.
+// 🆕 24/12/2026 اسم الدليل بقى Medawix ميداويكس ورابطه /medawix (قرار الصيدلي)، و/drug-guide بيحوّل عليه من next.config.mjs.
+// 🆕 23/12/2026 دليل الأدوية المجاني (SPEC-drug-guide.md فى ريبو Quaniny، المرحلة 1): بحث + بدائل بسعر الوحدة + حساب الروشتة.
 // اتفتحت للناس وجوجل 23/12/2026 بموافقة الصيدلي («انشر دليل الأدوية بباقي السوق») واتفصلت عنها السلة 23/12/2026 (الدليل معلومات، والسلة فى /products). إخفاء السوق: QUANINY_MARKET=0.
 import { items, meta } from '../../lib/catalog/data.mjs';
 import { MARKET, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
@@ -7,10 +8,10 @@ import { page, htmlResponse, priceDate, breadcrumb, DISCLAIMER } from '../../lib
 
 export const dynamic = 'force-static';
 export function GET() {
-  const path = '/drug-guide', count = items.length, off = marketItems.filter((m) => m.status).length;
+  const path = '/medawix', count = items.length, off = marketItems.filter((m) => m.status).length;
   const icon = (n) => `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${n}"></use></svg>`;
   const body = `<div class="pagehead"><div class="wrap"><div class="page-emblem">${icon('pill')}</div>
-<h1>دليل الأدوية</h1><p>ابحث عن الدوا، قارن أسعار بدايله، واحسب تمن الروشتة. مجانًا ومن غير تسجيل.</p></div></div>
+<div class="eyebrow">من صيدلية كوانيني</div><h1 class="mw-name"><span dir="ltr" lang="en">Meda<i>wix</i></span> <small>ميداويكس</small></h1><p><b>دوا بكام؟</b> دليل أدوية مصر المجاني: السعر، والبدايل، وتمن الروشتة. من غير تسجيل.</p></div></div>
 <section class="dg"><div class="wrap">
 <div class="dg-search"><label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <input id="dgq" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: أوجمنتين أو Augmentin">
@@ -21,7 +22,7 @@ export function GET() {
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>`;
   return htmlResponse(page({ path, active: '/products', body,
-    title: 'دليل الأدوية: الأسعار والبدائل وحساب الروشتة | صيدلية كوانيني',
-    description: 'ابحث عن أي دوا واعرف سعره وبدائله بنفس المادة والتركيز، واحسب تمن الروشتة. دليل مجاني من صيدلية كوانيني.',
-    jsonld: [breadcrumb([['الرئيسية', '/'], ['دليل الأدوية', path]])], scripts: '<script src="/drug-guide.js" defer></script>' }));
+    title: 'دوا بكام؟ دليل أسعار الأدوية والبدائل | Medawix ميداويكس',
+    description: 'ابحث عن أي دوا واعرف سعره وبدائله بنفس المادة والتركيز، واحسب تمن الروشتة. Medawix دليل مجاني من صيدلية كوانيني.',
+    jsonld: [breadcrumb([['الرئيسية', '/'], ['Medawix ميداويكس', path]])], scripts: '<script src="/drug-guide.js" defer></script>' }));
 }

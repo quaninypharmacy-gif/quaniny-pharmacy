@@ -4,7 +4,7 @@ import conf from '../data/guide-images.json' with { type: 'json' };
 import { marketItems } from '../lib/catalog/market.mjs';
 import { moreItems } from '../lib/catalog/market-more.mjs';
 
-const get = async (n) => (await import(`../app/drug-guide/${n}.json/route.js`)).GET().json();
+const get = async (n) => (await import(`../app/medawix/${n}.json/route.js`)).GET().json();
 test('صور الدليل: كل اسم وكود موجود فى الدليل، والأكواد أرقام بس', () => {
   const names = new Set(marketItems.map((m) => m.en)), codes = new Set(moreItems.map((m) => m.code));
   assert.ok(Object.keys(conf.market).length > 3500); assert.ok(conf.more.length > 3000);
