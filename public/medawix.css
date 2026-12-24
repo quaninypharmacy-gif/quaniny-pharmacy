@@ -1,0 +1,26 @@
+/* 🆕 24/12/2026 هيكل medawix.com (فوق style/design/catalog.css). الألوان من لوجو الصيدلي */
+.mw{--mw-teal:#00786a}
+.mw-head{padding:10px 0;background:#fff;border-bottom:1px solid var(--line)}
+.mw-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.mw-brand{display:block;line-height:0}.mw-brand img{width:172px;height:auto;aspect-ratio:856/226}
+.mw-head nav{display:flex;gap:4px}
+.mw-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;color:var(--ink-soft);text-decoration:none}
+.mw-head nav a:hover{background:var(--surface-2)}.mw-head nav a[aria-current]{color:var(--purple-deep);background:var(--surface-2)}
+.mw .pagehead.mw-hero{padding:26px 0 24px}
+.mw .pagehead.mw-hero h1{margin:0 0 6px}.mw .pagehead.mw-hero p{margin:0 auto}
+.mw .dg{padding-top:28px}
+.mw-src{max-width:720px;margin:var(--s2) auto var(--s5);font-size:var(--fs-sm);color:var(--ink-soft)}
+.mw-src summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none}.mw-src summary::-webkit-details-marker{display:none}
+.mw-src summary u{color:var(--purple);font-weight:700}.mw-src ul{margin:0;padding-inline-start:20px}
+.mw-more{border-top:1px solid var(--line)}
+.dg-sub{margin:var(--s4) 0 0;font-size:var(--fs-base);color:var(--purple-deep)}
+.dg-when{display:block;font-size:var(--fs-sm);color:var(--ink-soft)}
+.mw-rep summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;font-size:var(--fs-sm);color:var(--ink-soft)}
+.mw-form{display:grid;gap:14px;max-width:520px;margin:8px 0 12px}.mw-form label{display:grid;gap:6px;font-weight:700;font-size:var(--fs-sm)}
+.mw-form textarea,.mw-form input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:1px solid #cdc5dc;border-radius:12px;font:inherit;font-weight:400;font-size:16px;background:#fff;color:var(--ink)}
+.mw-form .btn{justify-self:start;border:0}.mw-form .mw-hp{position:absolute;inset-inline-start:-9999px}.mw-form .mw-msg:empty{display:none}.mw-msg{margin:0;font-weight:700}
+.mw-miss{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(64,32,95,.16);padding:14px 16px}.mw-miss .med-none{margin:0 0 10px;padding:0;border:0;box-shadow:none;background:none}
+.mw-foot{padding:24px 0 28px;color:rgba(255,255,255,.85)}
+.mw-foot nav{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:center}.mw-foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.mw-foot a{color:#fff}.mw-foot p{margin:8px auto 0;text-align:center;max-width:640px}.mw-foot p a{text-decoration:underline}
+@media(max-width:560px){.mw-head{padding:8px 0 4px}.mw-head .wrap{justify-content:center}.mw-brand img{width:158px}.mw-head nav a{font-size:14px;padding:0 10px}.mw .pagehead.mw-hero{padding:18px 0 16px}}

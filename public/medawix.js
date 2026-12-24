@@ -1,0 +1,24 @@
+/* 🆕 24/12/2026 فورم البلاغ/الرسالة فى medawix.com ← /api/medawix-report ← تليجرام الصيدلي. من غير رقم ولا واتساب على الموقع (قراره). */
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // o = {kind, item, slug, label, hint, button}
+  window.mwForm = function (o) {
+    return '<form class="mw-form" data-report data-kind="' + esc(o.kind) + '" data-item="' + esc(o.item) + '" data-slug="' + esc(o.slug) + '">' +
+      '<label>' + esc(o.label) + '<textarea name="text" rows="3" maxlength="600" required placeholder="' + esc(o.hint) + '">' + esc(o.value) + '</textarea></label>' +
+      '<label>إيميل أو رقم لو عايز رد (اختياري)<input name="reply" maxlength="80" autocomplete="off"></label>' +
+      '<label class="mw-hp" aria-hidden="true">سيبها فاضية<input name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<button class="btn btn-solid">' + esc(o.button || 'ابعت') + '</button><p class="mw-msg" role="status"></p></form>';
+  };
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f.matches || !f.matches('form[data-report]')) return;
+    e.preventDefault();
+    var b = f.querySelector('button'), m = f.querySelector('.mw-msg'), g = function (n) { return f.elements[n].value.trim(); };
+    if (g('text').length < 2) { m.textContent = 'اكتب الرسالة الأول.'; return; }
+    b.disabled = true; m.textContent = 'بيتبعت…';
+    fetch('/api/medawix-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: f.dataset.kind, item: f.dataset.item, slug: f.dataset.slug, text: g('text'), reply: g('reply'), website: g('website') }) })
+      .then(function (r) { if (!r.ok) throw r.status; f.innerHTML = '<p class="mw-msg" role="status">وصلت، شكرًا ليك. الصيدلي هيراجعها.</p>'; if (window.track) track('medawix_report', { kind: f.dataset.kind }); })
+      .catch(function (s) { b.disabled = false; m.textContent = s === 429 ? 'بعت رسايل كتير فى وقت قصير. جرّب بعد 10 دقايق.' : 'ماوصلتش. اللي كتبته لسه موجود، جرّب تاني.'; });
+  });
+  var c = document.getElementById('mwcontact');
+  if (c) c.innerHTML = window.mwForm({ kind: 'contact', label: 'رسالتك', hint: 'سعر غلط، صنف ناقص، أو اقتراح' });
+})();

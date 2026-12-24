@@ -6,10 +6,10 @@ var PHONE = '01036181518', WA = '201036181518';
    عن الروشتة أو الصور. دي بيانات صحية — إرسالها مخالف لسياسة
    جوجل نفسها وغلط أخلاقيًا. بنقيس **إن الفعل حصل**، مش مين عمله.
 
-   🆕 23/12/2026 اتشغّل (property «quaninypharmacy»). بيشتغل على quaniny.com بس — التجربة والمعاينة ساكتين.
+   🆕 23/12/2026 اتشغّل (property «quaninypharmacy»). بيشتغل على quaniny.com وmedawix.com بس — التجربة والمعاينة ساكتين.
    العنوان بيتبعت من غير ? و# (غير utm/gclid): فيهم رقم صنف الدليل ووضع الروشتة. وEnhanced measurement
    فى جوجل لازم تفضل **مقفولة**: بتبعت لينكات واتساب وفيها اسم الدوا. للإيقاف: فضّي الـ ID. */
-var GA_ID = /^(www\.)?quaniny\.com$/.test(location.hostname) ? 'G-SWME72C9TJ' : '';
+var GA_ID = /^(www\.)?(quaniny|medawix)\.com$/.test(location.hostname) ? 'G-SWME72C9TJ' : '';
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
@@ -236,7 +236,7 @@ function chrome(active) {
         '<nav class="foot-col" aria-label="روابط سريعة"><h4>روابط سريعة</h4>' +
           '<a href="/">الرئيسية</a>' +
           '<a href="/products">المنتجات</a>' +
-          '<a href="/medawix">دليل الأدوية Medawix</a>' + // 🆕 24/12/2026
+          '<a href="https://medawix.com/">دليل الأدوية Medawix</a>' + // 🆕 24/12/2026
           '<a href="/branches">فروعنا</a>' +
           '<a href="/ask">اسأل الصيدلي</a>' +
           '<a href="/about">عن كوانيني</a>' +

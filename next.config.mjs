@@ -18,14 +18,27 @@ function htmlFiles(dir) {
 const cleanOf = (file) => file.replace(/\/index\.html$/, '') .replace(/\.html$/, '') || '/';
 const pages = htmlFiles(PUBLIC).map((file) => ({ file, clean: cleanOf(file) }));
 
+// medawix.localhost = التجربة على الجهاز
+const MW = 'https://medawix.com', MW_HOST = 'medawix\\.(?:com|localhost)';
+const host = (value) => [{ type: 'host', value }];
+const mwRewrites = [['/', ''], ['/about', '/about'], ['/contact', '/contact'], ['/privacy', '/privacy'], ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml']]
+  .map(([source, to]) => ({ source, has: host(MW_HOST), destination: '/medawix' + to }));
+
 /** @type {import('next').NextConfig} */
 export default {
   trailingSlash: false,
   async redirects() {
     // زي cleanUrls: أي طلب بـ .html يتحوّل 308 للرابط النضيف
     return [
-      // 🆕 24/12/2026 دومين medawix.com (وwww) بيفتح صفحة Medawix. مؤقت 307 عمدًا: لو البراند بقى موقع لوحده، المتصفحات ماتبقاش حافظة التحويل.
-      { source: '/:path*', has: [{ type: 'host', value: '(?:www\\.)?medawix\\.com' }], destination: 'https://quaniny.com/medawix', permanent: false },
+      // 🆕 24/12/2026 medawix.com موقع لوحده من نفس الريبو. الترتيب مهم: قواعد Medawix الأول.
+      { source: '/:path*', has: host('www\\.medawix\\.com'), destination: `${MW}/:path*`, permanent: true },
+      { source: '/medawix', has: host(MW_HOST), destination: '/', permanent: true },
+      { source: '/medawix/:page(about|contact|privacy)', has: host(MW_HOST), destination: '/:page', permanent: true },
+      // أي صفحة من موقع الصيدلية (سلة، منتجات، تأمين، api…) مش موجودة على medawix.com، ماعدا بلاغات Medawix
+      { source: '/:path((?!api/medawix-report$|medawix/|assets/|_next/|(?:about|contact|privacy)$|[^/]+\\.(?:css|js|txt|xml|ico)$).+)', has: host(MW_HOST), destination: '/', permanent: false },
+      // مؤقت (307) عن قصد: لو رجعنا فى القرار، تحويل دائم متخزن فى المتصفحات هيعمل حلقة. يتحول دائم بعد ما الموقع يستقر.
+      { source: '/medawix', has: host('(?:www\\.)?quaniny\\.com'), destination: `${MW}/`, permanent: false },
+      { source: '/medawix/:page(about|contact|privacy)', has: host('(?:www\\.)?quaniny\\.com'), destination: `${MW}/:page`, permanent: false },
       ...pages.map(({ file, clean }) => ({ source: file, destination: clean, permanent: true })),
       // 🆕 10/11/2026: /products بقت فهرس كل الأصناف (route handler) — صفحتا العناية القديمتين اتشالوا
       // وروابط الكتالوج القديمة /medicine/* بتتحوّل لنفس الصنف تحت /products (قرار الصيدلي).
@@ -40,6 +53,6 @@ export default {
     ];
   },
   async rewrites() {
-    return { beforeFiles: pages.map(({ file, clean }) => ({ source: clean, destination: file })) };
+    return { beforeFiles: [...mwRewrites, ...pages.map(({ file, clean }) => ({ source: clean, destination: file, missing: host(MW_HOST) }))] };
   },
 };
