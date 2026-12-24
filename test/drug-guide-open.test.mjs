@@ -2,6 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 // 23/12/2026: الدليل اتفتح بموافقة الصيدلي. الصفحة لجوجل، وملفات البيانات noindex
 const get = async (f) => (await import(f)).GET();
+test('نص الأسئلة والبيانات المنظمة واحد ومحرك البحث قبل الدليل', async () => {
+  const html = await (await get('../app/medawix/route.js')).text();
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const faq = schema['@graph'].find(o => o['@type'] === 'FAQPage').mainEntity;
+  assert.deepEqual(faq.map(o => [o.name, o.acceptedAnswer.text]),
+    [...html.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)].map(m => m.slice(1)));
+  assert.match(html, /medawix-search\.js" defer.*drug-guide\.js" defer/);
+});
 test('الدليل مفتوح للناس وجوجل من غير شريط تجربة', async () => {
   const r = await get('../app/medawix/route.js'), h = await r.text();
   assert.equal(r.status, 200); assert.match(h, /name="robots" content="index,follow"/); assert.doesNotMatch(h, /نسخة تجربة|للمعلومة فقط/);
@@ -31,7 +39,7 @@ test('medawix.com موقع لوحده: صفحاته بهويته ومن غير �
 test('فصل الدومينين: كل دومين بيقدّم صفحاته بس', async () => {
   const c = await cfg(), rd = await c.redirects(), rw = (await c.rewrites()).beforeFiles, M = 'medawix.com', Q = 'quaniny.com';
   for (const p of ['/cart', '/products/x-1', '/delivery', '/api/order', '/insurance/dms']) { assert.equal(hit(rd, M, p)?.destination, '/', p); assert.equal(hit(rd, Q, p), undefined, p); }
-  for (const p of ['/', '/about', '/contact', '/privacy', '/medawix/data.json', '/drug-guide.js', '/app.js', '/medawix.css', '/robots.txt', '/sitemap.xml', '/assets/medawix/og.jpg', '/api/medawix-report', '/medawix.js']) assert.equal(hit(rd, M, p), undefined, p);
+  for (const p of ['/', '/about', '/contact', '/privacy', '/medawix/data.json', '/drug-guide.js', '/medawix-search.js', '/app.js', '/medawix.css', '/robots.txt', '/sitemap.xml', '/assets/medawix/og.jpg', '/api/medawix-report', '/medawix.js']) assert.equal(hit(rd, M, p), undefined, p);
   assert.equal(hit(rw, M, '/').destination, '/medawix'); assert.equal(hit(rw, M, '/privacy').destination, '/medawix/privacy');
   assert.equal(hit(rw, Q, '/').destination, '/index.html'); assert.equal(hit(rw, Q, '/privacy').destination, '/privacy.html');
   assert.equal(hit(rd, Q, '/medawix').destination, '/products'); assert.equal(hit(rd, M, '/medawix').destination, '/'); assert.equal(hit(rd, Q, '/medawix/data.json'), undefined);

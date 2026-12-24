@@ -10,33 +10,49 @@ export const dynamic = 'force-static';
 const N = (n) => n.toLocaleString('en-US');
 export function GET() {
   const off = marketItems.filter((m) => m.status).length, all = items.length + (MARKET ? marketItems.length + moreItems.length : 0);
-  const body = `<div class="pagehead mw-hero"><div class="wrap"><h1>دوا بكام؟</h1><p>السعر، والبدايل، وتمن الروشتة. دليل أدوية مصر المجاني، ومن غير تسجيل.</p></div></div>
-<section class="dg"><div class="wrap">
-<div class="dg-search"><label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
-<input id="dgq" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: أوجمنتين أو Augmentin">
-<div id="dgres" class="med-results" aria-live="polite"></div></div>
-<details class="mw-src"><summary><span>${N(all)} صنف. <u>الأسعار جاية منين؟</u></span></summary><ul>
+  const faq = [
+    ['إزاي أعرف سعر الدوا؟', 'اكتب اسم الدوا بالعربي أو الإنجليزي، أو اكتب المادة الفعالة. اختار الاسم والتركيز المكتوبين على العلبة عشان تشوف السعر وتاريخه.'],
+    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف. اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة.'],
+    ['البدايل مترتبة إزاي؟', 'بنعرض الأصناف اللي بنفس المادة الفعالة والتركيز والشكل الدوائي. الأسعار المحدّثة الأول، وبعدها التقريبية. جوه كل مجموعة بنرتّب من الأرخص للأغلى بسعر الوحدة، زي سعر القرص. مفيش شركة بتدفع عشان تطلع فوق.'],
+    ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
+    ['أعمل إيه لو لقيت سعر غلط؟', 'افتح الصنف واضغط «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجع المعلومة قبل ما تتعدل.'],
+  ];
+  const body = `<div class="mw-home"><div class="wrap mw-intro">
+<div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
+<h1>دوا <span>بكام؟</span></h1>
+<p>اعرف سعر الدوا، قارن البدايل، واحسب تمن الروشتة مجانًا.</p></div>
+<img class="mw-art" alt="" src="/assets/medawix/guide.svg" width="460" height="340">
+<div class="dg-search" role="search" data-market="${MARKET ? 1 : 0}">
+<label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
+<div class="mw-field"><input id="dgq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="مثال: بانادول أو Panadol" aria-controls="dgres">
+<button type="button" id="mw-find" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>بحث</span></button></div>
+<div id="dgres" class="med-results" aria-live="polite"></div>
+<p class="mw-tip">الاسم مش واضح؟ جرّب حروف متقطعة زي <button type="button" dir="ltr" data-try="a g m n 457">a g m n 457</button></p></div>
+<details class="mw-src"><summary><span>ابحث في <bdi>${N(all)}</bdi> صنف</span><u>مصادر الأسعار وتواريخها</u></summary><ul>
 <li>${N(items.length)} صنف بأسعار ${priceDate(meta.price_updated_at)}، من كتالوج صيدلية كوانيني.</li>${MARKET ? `
 <li>${N(marketItems.length)} صنف بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، من ${source}. منهم ${N(off)} ملغي أو غير متوفر، موجودين للمعرفة بس.</li>
 <li>${N(moreItems.length)} دوا ومنتج عناية ومستلزمات بأسعار تقريبية بتاريخ ${priceDate(moreDate)}، من قوايم موزعين أدوية.</li>` : ''}</ul></details>
+</div></div>
+<section class="dg"><div class="wrap">
+<noscript>فعّل JavaScript في المتصفح عشان تقدر تبحث وتحسب تمن الروشتة.</noscript>
 <div class="dg-cols"><div id="dgitem" class="dg-item"></div>
-<aside id="dgrx" class="dg-rx" aria-label="حساب الروشتة"></aside></div>
+<aside id="dgrx" tabindex="-1" class="dg-rx mw-empty" aria-label="حساب الروشتة">
+<h2><svg class="mw-rx-icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard"/></svg>حساب الروشتة</h2>
+<p>اختار الدوا واضغط «ضيف لحساب الروشتة» عشان تعرف الإجمالي.</p>
+<p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس. مابنحفظش الروشتة.</p>
+<button class="btn btn-outline" type="button" data-find>ابحث عن دوا</button></aside></div>
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>
-<section class="mw-more"><div class="wrap prose">
-<h2>إزاي تستعمل Medawix</h2>
-<p>اكتب اسم الدوا بالعربي أو الإنجليزي، أو اكتب المادة الفعالة. اختار الصنف، وهتلاقي سعره وتاريخ السعر، والأصناف اللي بنفس المادة والتركيز والشكل.</p>
-<p>لو معاك روشتة فيها أكتر من دوا، دوس «ضيف لحساب الروشتة» على كل صنف، واكتب الجرعة زي ما الدكتور كاتبها. هيطلعلك عدد العلب والتمن.</p>
-<h2>البدايل مترتبة إزاي؟</h2>
-<p>الأصناف اللي سعرها محدّث الأول، وبعدها اللي سعرها تقريبي. وجوه كل قسم من الأرخص للأغلى بسعر الوحدة، يعني سعر القرص مش سعر العلبة. ومفيش شركة بتدفع عشان تطلع فوق.</p>
-<h2>ينفع أبدّل الدوا بنفسي؟</h2>
-<p>لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه فى صفحتها.</p>
-<h2>لقيت سعر غلط؟</h2>
-<p>افتح الصنف ودوس «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجعها قبل ما تتعدل.</p>
+<section class="mw-more"><div class="wrap">
+<h2>أسئلة شائعة</h2>
+<div>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
 </div></section>`;
   return htmlResponse(mwPage({ path: '/', body,
-    title: 'دوا بكام؟ أسعار الأدوية والبدايل فى مصر | Medawix ميداويكس',
-    description: `اعرف سعر أي دوا فى مصر وبدايله بنفس المادة والتركيز من الأرخص للأغلى، واحسب تمن الروشتة. ${N(all)} صنف، مجانًا ومن غير تسجيل.`,
-    jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
-    scripts: '<script src="/drug-guide.js" defer></script>' }));
+    title: 'أسعار الأدوية وبدائلها في مصر وحساب الروشتة | Medawix ميداويكس',
+    description: `ابحث في ${N(all)} صنف بالاسم أو المادة الفعالة. اعرف سعر الدواء وتاريخه، وقارن البدائل بسعر الوحدة واحسب تكلفة الروشتة مجانًا من غير تسجيل.`,
+    jsonld: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
+      { '@type': 'FAQPage', inLanguage: 'ar-EG', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+    ] },
+    scripts: '<script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>' }));
 }

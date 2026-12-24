@@ -3,6 +3,8 @@
 import { sorted } from '../../../lib/catalog/data.mjs';
 import { imgBase, marketImg } from '../../../lib/catalog/guide-images.mjs';
 import { MARKET, groupNo, marketItems, oursFor, priceDate, source } from '../../../lib/catalog/market.mjs';
+import reviewed from '../../../data/medawix-reviewed-images.json' with { type: 'json' };
+import images from '../../../data/guide-images.json' with { type: 'json' };
 
 export const dynamic = 'force-static';
 export function GET() {
@@ -15,5 +17,7 @@ export function GET() {
     if (img) row.push(img);
     return row;
   });
-  return new Response(JSON.stringify({ date: priceDate, source, img: imgBase, rows }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
+  // 25/12/2026 صور اتراجعت بالعين، باسم العبوة الكامل. الأولوية دايمًا للصورة الجاهزة بالإطار.
+  const extra = process.env.QUANINY_GUIDE_IMAGES === '0' ? null : { base: images.base, reviewed };
+  return new Response(JSON.stringify({ date: priceDate, source, img: imgBase, extra, rows }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
 }
