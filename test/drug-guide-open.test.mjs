@@ -30,11 +30,18 @@ test('medawix.com موقع لوحده: صفحاته بهويته ومن غير �
   const { existsSync } = await import('node:fs'), { mwPaths } = await import('../lib/medawix/html.mjs');
   for (const p of mwPaths) { const h = await (await get(`../app/medawix${p === '/' ? '' : p}/route.js`)).text();
     assert.ok(h.includes(`rel="canonical" href="https://medawix.com${p}"`), p); assert.match(h, /<title>[^<]*Medawix ميداويكس|<title>[^<]*Medawix/); assert.equal(h.match(/<h1/g).length, 1, p);
-    assert.doesNotMatch(h, /chrome\(|\/cart|catalog\.js|href="\/(products|delivery|insurance)/, p); assert.doesNotMatch(h, /wa\.me|01036181518|<footer[^]*كوانيني/, p); if (p === '/about' || p === '/privacy') assert.match(h, /صيدلية كوانيني/, 'المالك مكتوب');
+    assert.doesNotMatch(h, /chrome\(|\/cart|catalog\.js|href="\/(products|delivery|insurance)/, p);
+    assert.doesNotMatch(h, /wa[.]me|01036181518|كوانين[يى]|quaniny[.]com|شبين القناطر/i, p);
+    if (p === '/privacy') assert.match(h, /href="\/contact"/);
+    if (p === '/' || p === '/about') assert.match(h, /كتالوج صيدلية محلية/);
     for (const [x] of h.matchAll(/\/assets\/medawix\/[\w.-]+/g)) assert.ok(existsSync(new URL('../public' + x, import.meta.url)), x); }
   const sm = await (await get('../app/medawix/sitemap.xml/route.js')).text(); assert.equal(sm.match(/<loc>https:\/\/medawix\.com\//g).length, mwPaths.length);
   assert.match(await (await get('../app/medawix/robots.txt/route.js')).text(), /Sitemap: https:\/\/medawix\.com\/sitemap\.xml/);
   assert.doesNotMatch(await (await get('../app/products-sitemap.xml/route.js')).text(), /medawix/);
+});
+test('تفاصيل الصنف من غير ترويج لصيدلية أو رابط متجر', async () => {
+  const js = (await import('node:fs')).readFileSync(new URL('../public/drug-guide.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(js, /quaniny[.]com|صيدلية كوانين[يى]|href="\/products/i);
 });
 test('فصل الدومينين: كل دومين بيقدّم صفحاته بس', async () => {
   const c = await cfg(), rd = await c.redirects(), rw = (await c.rewrites()).beforeFiles, M = 'medawix.com', Q = 'quaniny.com';

@@ -185,8 +185,7 @@
         (fresh.length ? '<h4 class="dg-sub">أسعار محدّثة</h4>' + rows(fresh) : '') +
         (old.length ? '<h4 class="dg-sub">أسعار تقريبية</h4><p class="dg-note">السعر فى السوق دلوقتي ممكن يكون أعلى. اعتمد على المطبوع على العلبة.</p>' + rows(old) : '') +
         (hidden > 0 ? '<button type="button" class="btn btn-outline" data-more>اعرض الـ ' + alts.length + ' بديل</button>' : '')
-        : d.care ? '' : MK === 'loading' ? '<p class="dg-note">بنجهّز البدايل…</p>' : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. اسأل الصيدلي أو الدكتور.</p>') +
-      (d.market ? '' : '<p class="dg-note"><a href="https://quaniny.com/products/' + esc(d.slug) + '" rel="noopener">صفحة الصنف على موقع صيدلية كوانيني</a></p>');
+        : d.care ? '' : MK === 'loading' ? '<p class="dg-note">بنجهّز البدايل…</p>' : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. اسأل الصيدلي أو الدكتور.</p>');
   }
   function jump() { return lines.length ? '<a href="#dgrx">شوف حساب الروشتة (' + lines.length + ')</a>' : ''; }
   function pick(i, quiet) { cur = i; if (window.track) track('guide_item', { source: DB[i].sup ? 'distributor' : DB[i].market ? 'market' : 'ours', photo: DB[i].img ? 1 : 0 }); // العدد والنوع بس، من غير اسم الصنف
