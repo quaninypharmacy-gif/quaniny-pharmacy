@@ -155,7 +155,5 @@
 .dg .btn.added{background:var(--green)}.dg-out{align-self:center;font-weight:700;color:var(--danger)}
 .dg-link{text-align:center;margin:0 0 var(--s5)}.dg-link a{display:inline-flex;align-items:center;min-height:44px}
 .dg-st{font-style:normal;font-weight:700;color:#9a3412}
-/* 🆕 24/12/2026 اسم Medawix: كلمة مكتوبة بخط الموقع وألوانه، من غير صورة */
-.mw-name span{display:inline-block;font-weight:800;letter-spacing:-.01em}
-.mw-name i{font-style:normal;color:var(--green)}
-.mw-name small{display:inline-block;font-size:.6em;font-weight:700;color:var(--ink-soft);margin-inline-start:var(--s1,4px)}
+/* 🆕 24/12/2026 لوجو Medawix (من الصيدلي). مقاس ثابت = مفيش اهتزاز */
+.pagehead .mw-name{margin:0 0 var(--s3);line-height:0}.mw-name img{width:clamp(168px,18vw,204px);height:auto;aspect-ratio:520/498;margin:0 auto;display:block}

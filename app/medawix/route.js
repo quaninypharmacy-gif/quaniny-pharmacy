@@ -9,9 +9,7 @@ import { page, htmlResponse, priceDate, breadcrumb, DISCLAIMER } from '../../lib
 export const dynamic = 'force-static';
 export function GET() {
   const path = '/medawix', count = items.length, off = marketItems.filter((m) => m.status).length;
-  const icon = (n) => `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${n}"></use></svg>`;
-  const body = `<div class="pagehead"><div class="wrap"><div class="page-emblem">${icon('pill')}</div>
-<div class="eyebrow">من صيدلية كوانيني</div><h1 class="mw-name"><span dir="ltr" lang="en">Meda<i>wix</i></span> <small>ميداويكس</small></h1><p><b>دوا بكام؟</b> دليل أدوية مصر المجاني: السعر، والبدايل، وتمن الروشتة. من غير تسجيل.</p></div></div>
+  const body = `<div class="pagehead"><div class="wrap"><h1 class="mw-name"><img src="/assets/medawix/logo.webp" alt="Medawix ميداويكس" width="520" height="498" fetchpriority="high"></h1><div class="eyebrow">من صيدلية كوانيني</div><p><b>دوا بكام؟</b> دليل أدوية مصر المجاني: السعر، والبدايل، وتمن الروشتة. من غير تسجيل.</p></div></div>
 <section class="dg"><div class="wrap">
 <div class="dg-search"><label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <input id="dgq" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: أوجمنتين أو Augmentin">
@@ -24,5 +22,6 @@ export function GET() {
   return htmlResponse(page({ path, active: '/products', body,
     title: 'دوا بكام؟ دليل أسعار الأدوية والبدائل | Medawix ميداويكس',
     description: 'ابحث عن أي دوا واعرف سعره وبدائله بنفس المادة والتركيز، واحسب تمن الروشتة. Medawix دليل مجاني من صيدلية كوانيني.',
-    jsonld: [breadcrumb([['الرئيسية', '/'], ['Medawix ميداويكس', path]])], scripts: '<script src="/drug-guide.js" defer></script>' }));
+    jsonld: [breadcrumb([['الرئيسية', '/'], ['Medawix ميداويكس', path]])], scripts: '<script src="/drug-guide.js" defer></script>',
+    brand: { name: 'Medawix ميداويكس', icon: '/assets/medawix/favicon-48.png', touch: '/assets/medawix/apple-touch-180.png', og: '/assets/medawix/og.jpg' } }));
 }

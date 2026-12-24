@@ -27,3 +27,9 @@ test('medawix.com وwww بيحوّلوا مؤقتًا على الصفحة، وqu
   for (const x of ['medawix.com', 'www.medawix.com']) assert.match(x, h);
   for (const x of ['quaniny.com', 'www.quaniny.com', 'medawixxcom', 'quaninypharmacy.vercel.app']) assert.doesNotMatch(x, h);
 });
+test('هوية Medawix على صفحتها بس، وصورها موجودة، وباقي الموقع بلوجو كوانيني', async () => {
+  const { existsSync } = await import('node:fs'), h = await (await get('../app/medawix/route.js')).text(), { page } = await import('../lib/catalog/html.mjs');
+  const f = [...h.matchAll(/\/assets\/medawix\/[\w.-]+/g)].map((x) => x[0]); assert.equal(new Set(f).size, 4);
+  for (const x of f) assert.ok(existsSync(new URL('../public' + x, import.meta.url)), x);
+  assert.match(h, /<h1[^>]*><img[^>]*alt="Medawix ميداويكس"/); assert.doesNotMatch(page({ path: '/x', title: 'x', description: 'x', body: '' }), /medawix/i);
+});
