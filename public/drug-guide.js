@@ -306,7 +306,7 @@
       '<p class="dg-warning" role="status"' + (issue(l) ? '' : ' hidden') + '>' + issue(l) + '</p>' +
       '<div class="dg-lr"' + (issue(l) ? ' hidden' : '') + '><div class="dg-step" role="group" aria-label="عدد العلب"><button type="button" data-step="-1" aria-label="علبة أقل"' + (course || b <= 1 ? ' disabled' : '') + '>−</button><output>' + boxes(b) + '</output><button type="button" data-step="1" aria-label="علبة زيادة"' + (course || b >= 99 ? ' disabled' : '') + '>+</button></div><strong>' + money(b * d.price) + '</strong></div>' +
       '<p class="dg-note">سعر العلبة ' + money(d.price) + ' بتاريخ ' + dateOf(d) + (d.market ? '، للتقدير بس' : '') + '.</p>' +
-      (solid ? '<div class="dg-dose"><label>كام ' + esc(d.unit) + ' فى اليوم<input type="number" inputmode="decimal" min="0" max="50" step="0.5" data-f="perDay" value="' + (l.perDay || '') + '"></label><label>كام يوم<input type="number" inputmode="numeric" min="0" max="365" step="1" data-f="days" value="' + (l.days || '') + '"></label></div>' : '') +
+      (solid ? '<div class="dg-dose"><label>كام ' + esc(d.unit) + ' فى اليوم<input type="number" inputmode="decimal" min="0" max="50" step="0.5" data-f="perDay" value="' + (l.perDay || '') + '"></label><label>كام يوم<input type="number" inputmode="numeric" min="0" max="365" step="1" data-f="days" value="' + (l.days || '') + '"></label><button type="button" class="mw-month" data-month="' + k + '" aria-pressed="' + (l.days === 30) + '">شهر<small>30 يوم</small></button></div>' : '') +
       (!issue(l) && w ? '<p class="dg-save">' + esc(w.alt.ar) + (w.boxes > 1 ? ' (' + boxes(w.boxes) + ')' : '') + ' بـ ' + money(w.cost) + '، أوفر ' + money(w.save) + ' <button type="button" data-swap="' + k + '" data-to="' + w.alt.i + '">احسب بيه</button></p>' : '') + '</li>';
   }
   // 25/12/2026 الحالة الفاضية بتترسم من السيرفر عشان الصفحة ماتنطش مع تحميل السكربت.
@@ -317,10 +317,26 @@
     if (wait && MK !== 'partial') return '<p class="dg-note">بنحسب الإجمالي…</p>';
     var total = 0, low = 0;
     known.forEach(function (l) { var d = item(l), c = boxesOf(l, d) * d.price, w = best(l, d); total += c; low += w ? w.cost : c; });
-    return '<div class="dg-total"><span>الإجمالي' + (out ? ' (' + known.length + ' من ' + lines.length + ')' : '') + '</span><strong>' + (known.length ? money(total) : 'مش معروف') + '</strong></div>' +
+    var monthly = !out && known.length && known.every(function (l) { return unitsNeeded(l, item(l)) && l.days === 30; });
+    return '<div class="dg-total"><span>' + (monthly ? 'تكلفة الشهر' : 'الإجمالي') + (out ? ' (' + known.length + ' من ' + lines.length + ')' : '') + '</span><strong>' + (known.length ? money(total) : 'مش معروف') + '</strong></div>' +
       (out ? '<p class="dg-note">' + (out === 1 ? 'صنف واحد' : out === 2 ? 'صنفين' : out + ' أصناف') + ' من غير سعر، ومش داخلين فى الإجمالي.</p>' : '') +
       (low < total - 0.005 ? '<div class="dg-low"><span>بأرخص البدايل</span><strong>' + money(low) + '</strong></div><p class="dg-note">من الأصناف اللي سعرها محدّث بس. التبديل بموافقة الصيدلي أو الدكتور.</p>' : '');
   }
+  // 🆕 26/12/2026 المشاركة (medawix-share.js): نفس أرقام الإجمالي بالظبط، ومن غير الكمية اليومية. null = الحساب لسه مش كامل
+  function rxData() {
+    if (!root.mwShare || !DB || !lines.length) return null;
+    if (MK !== 'ready' && lines.some(function (l) { return !item(l); })) return null;
+    var known = lines.filter(function (l) { return item(l) && !noPrice(item(l)); }), total = 0, courses = 0;
+    if (!known.length || known.some(issue)) return null;
+    var rows = known.map(function (l) {
+      var d = item(l), b = boxesOf(l, d), sum = Math.round(b * d.price * 100) / 100, days = unitsNeeded(l, d) ? l.days : 0;
+      total += sum; if (days === 30) courses++;
+      return { ar: d.ar, en: d.en || '', ltr: !!ltr(d), boxes: b, price: d.price, sum: sum, days: days, approx: !!d.market, date: dateOf(d).split('/').reverse().map(function (x) { return x.padStart(2, '0'); }).join('-') };
+    });
+    return { rows: rows, total: Math.round(total * 100) / 100, month: courses === known.length && known.length === lines.length,
+      out: lines.filter(function (l) { return known.indexOf(l) < 0; }).map(function (l) { var d = item(l); return d ? d.ar : l.slug.replace(/^[xs]-/, '').replace(/-/g, ' '); }) };
+  }
+  function shareState() { var off = !rxData(); rx.querySelectorAll('[data-share]').forEach(function (b) { b.disabled = off; }); }
   function save() { root.mwRx.write(lines); }
   var waiting = false;
   function keepFocus(fn) { // إعادة الرسم ماتطيرش المؤشر من خانة الجرعة
@@ -335,7 +351,9 @@
     if (!lines.length) { rx.innerHTML = emptyRx; return; }
     rx.innerHTML = '<h2><svg class="mw-rx-icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard"/></svg>روشتتي (' + lines.length + ')</h2><ul class="dg-lines">' + lines.map(lineHtml).join('') + '</ul>' +
       '<div class="dg-summary" aria-live="polite">' + summary() + '</div>' +
+      (root.mwShare ? '<div class="mw-share"><button type="button" class="btn btn-solid" data-share="wa">ابعت على واتساب</button><button type="button" class="btn btn-outline" data-share="pdf">ملف PDF</button><p class="dg-note" role="status" data-share-note>فيها الأصناف والأسعار بس، من غير اسم المريض.</p></div>' : '') +
       '<button type="button" class="btn btn-outline" data-clear>امسح الروشتة</button>';
+    if (root.mwShare) shareState();
   }
   // 🆕 25/12/2026 فى صفحة الحاسبة النتيجة بتدخل القايمة على طول؛ مرة واحدة لكل صنف، والعدد من الزرار
   function addToRx(d) {
@@ -395,6 +413,19 @@
       clearTimeout(b.resetText);
       b.resetText = setTimeout(function () { b.textContent = 'ضيف لحساب الروشتة'; }, 2000);
     }
+    else if (g('data-month') != null) { // 30 يوم للصنف ده، والكمية اليومية بيكتبها الزائر من روشتته
+      var mk = +g('data-month'), ml = lines[mk]; ml.days = ml.days === 30 ? 0 : 30; if (!ml.days) ml.perDay = 0; ml.bad = false;
+      save(); drawRx();
+      var target = rx.querySelector('[data-k="' + mk + '"] ' + (ml.days && !ml.perDay ? '[data-f="perDay"]' : '[data-month]')); if (target) target.focus({ preventScroll: true });
+    }
+    else if (g('data-share') != null) {
+      var sd = rxData(), sn = rx.querySelector('[data-share-note]'); if (!sd) return;
+      if (window.track) track('rx_share', { method: g('data-share') }); // الطريقة بس، من غير أسماء ولا أسعار
+      if (g('data-share') === 'wa') { root.mwShare.whatsapp(sd); return; }
+      b.disabled = true; sn.textContent = 'بنجهّز الملف…';
+      root.mwShare.sendPdf(sd).then(function (r) { sn.textContent = r === 'saved' ? 'الملف اتحفظ في التنزيلات. تقدر تبعته من هناك.' : r === 'shared' ? 'تمام، الملف اتشارك.' : 'مااتبعتش. تقدر تجرّب تاني.'; },
+        function () { sn.textContent = 'الملف ماتعملش على المتصفح ده. استعمل زرار واتساب.'; }).then(shareState);
+    }
     else if (g('data-del') != null) { lines.splice(+g('data-del'), 1); save(); drawRx(); q.focus({ preventScroll: true }); }
     else if (g('data-swap') != null) {
       var l = lines[+g('data-swap')], w = best(l, item(l)); if (!w) return;
@@ -427,6 +458,8 @@
     if (old) old.remove();
     if (saving) row.appendChild(saving);
     rx.querySelector('.dg-summary').innerHTML = summary(); save();
+    var month = row.querySelector('[data-month]'); if (month) month.setAttribute('aria-pressed', String(line.days === 30));
+    if (root.mwShare) shareState();
   }
   if (rx) { rx.addEventListener('input', updateCourse); rx.addEventListener('change', updateCourse); }
   // قايمة محفوظة: أصناف السوق أسعارها فى ملفات لوحدها، فبتتحمّل على طول لو فى القايمة صنف منها
