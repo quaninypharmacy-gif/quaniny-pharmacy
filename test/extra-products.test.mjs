@@ -14,9 +14,18 @@ import { GET as mapGet } from '../app/products-sitemap.xml/route.js';
 
 test('كل صنف فى مكان واحد: صفحة، أو بحث بس، أو مكرر مع صنفنا', () => {
   assert.equal(extras.length + duplicates.length + rest.length, marketItems.length + moreItems.length);
-  assert.ok(extras.length > 3800 && extras.length < 6000, String(extras.length));
+  assert.ok(extras.length > 6500 && extras.length < 8500, String(extras.length));
   assert.equal(new Set(extras.map((x) => x.slug)).size, extras.length);
-  for (const x of extras) { assert.equal(getItem(x.slug), null, x.slug); assert.ok(x.img && x.ingredient && x.price && !x.status, x.slug); assert.match(x.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/); }
+  for (const x of extras) { assert.equal(getItem(x.slug), null, x.slug); assert.ok(x.img && (x.ingredient || x.care) && x.price && !x.status, x.slug); assert.match(x.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/); }
+});
+// 25/12/2026 «مش دوا» فى قايمة المورد جواها أدوية ومكملات: من غير مادة فعالة مايدخلش غير اللي متراجع فى data/care-extra.json
+test('العناية من غير مادة فعالة: المتراجع بس، ومفيش دوا ولا مكمل ولا لبن أطفال', () => {
+  const list = JSON.parse(readFileSync(new URL('../data/care-extra.json', import.meta.url))), ok = new Set([...list.codes, ...list.names]), c = extras.filter((x) => !x.ingredient);
+  assert.ok(c.length > 1700, String(c.length));
+  for (const x of c) { assert.ok(ok.has(x.code ? String(x.code) : x.en), x.en); assert.equal(x.controlled, false, x.en); assert.equal(x.ours.length, 0, x.en);
+    if (!/^(Corega|Victadint)|cream|shampoo|mask/i.test(x.en)) assert.doesNotMatch(x.en, /\b(tabs?|tablets?|caps?|capsules?|syrup|infusion|softgels?|sachets?)\b|aprovel|propofol|voluven|juvederm|aptamil|bebelac|s-26|\bnan \d/i, x.en); }
+  const h = extraPage(c[0]); assert.doesNotMatch(h.replace(/<script[\s\S]*?<\/script>/g, ''), /المكونات|undefined|>null/); assert.match(h, /السعر والصورة/);
+  for (const n of ['APROVEL 300MG 28 TAB.', 'PROPOFOL 2% MCT 50 ML']) assert.ok(rest.some((m) => m.en === n), n);
 });
 test('المكرر: نفس الصنف بكتابة تانية بيتشال، والشكل أو التركيز المختلف لأ', () => {
   assert.equal(sameAsOurs('ADOL 500MG 24 CAPLETS', 32)?.name_en, 'Adol 500 mg 24 cap');
