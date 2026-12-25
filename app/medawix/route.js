@@ -1,7 +1,7 @@
 // 🆕 24/12/2026 الصفحة الرئيسية لـ medawix.com (next.config.mjs بيوصّل medawix.com/ لهنا). quaniny.com/medawix و/drug-guide بيحوّلوا عليها.
 // بحث + بدايل + حساب الروشتة (SPEC-drug-guide.md فى ريبو Quaniny). من غير سلة (قرار 23/12). ومن غير أي تفضيل لأصناف كوانيني (24/12). إخفاء السوق: QUANINY_MARKET=0.
 import { items, meta } from '../../lib/catalog/data.mjs';
-import { MARKET, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
+import { MARKET, freshDate, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
 import { moreItems, moreDate } from '../../lib/catalog/market-more.mjs';
 import { priceDate, DISCLAIMER } from '../../lib/catalog/html.mjs';
 import { MW, mwPage, htmlResponse } from '../../lib/medawix/html.mjs';
@@ -30,7 +30,7 @@ export function GET() {
 <p class="mw-tip">الاسم مش واضح؟ جرّب حروف متقطعة زي <button type="button" dir="ltr" data-try="a g m n 457">a g m n 457</button></p></div>
 <details class="mw-src"><summary><span>ابحث في <bdi>${N(all)}</bdi> صنف</span><u>مصادر الأسعار وتواريخها</u></summary><ul>
 <li>${N(items.length)} صنف بأسعار ${priceDate(meta.price_updated_at)}، من كتالوج صيدلية محلية.</li>${MARKET ? `
-<li>${N(marketItems.length)} صنف بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، من ${source}. منهم ${N(off)} ملغي أو غير متوفر، موجودين للمعرفة بس.</li>
+<li>${N(marketItems.length)} صنف بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، من ${source} (${N(marketItems.filter((m) => m.date === freshDate).length)} منهم سعرهم متحدّث بتاريخ ${priceDate(freshDate)}). منهم ${N(off)} ملغي أو غير متوفر، موجودين للمعرفة بس.</li>
 <li>${N(moreItems.length)} دوا ومنتج عناية ومستلزمات بأسعار تقريبية بتاريخ ${priceDate(moreDate)}، من قوايم موزعين أدوية.</li>` : ''}</ul></details>
 </div></div>
 <section class="dg"><div class="wrap">

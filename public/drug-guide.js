@@ -91,8 +91,11 @@
   function addFile(name, j, done) {
       var base = DB.length, sup = name !== 'market', touched = {}, all = [];
       if (sup) mkDate2 = dmy(j.date); else mkDate = dmy(j.date);
+      var fresh = {}, freshDay = j.fresh ? dmy(j.fresh.date) : ''; // 25/12/2026 أصناف سعرها أحدث من تاريخ الملف
+      if (j.fresh) j.fresh.at.forEach(function (n) { fresh[n] = 1; });
       var one = function (r, k) {
         var id = sup ? 's-' + r[9] : 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, sup: sup, slug: id, cid: id, rx: !!(r[6] & 2), care: !!(r[6] & 4), st: sup ? 0 : r[9] || 0, old: !r[3], g: r[7], ar: r[0], en: sup ? r[1] : '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', find: sup ? '' : r[1], alts: r[8].map(function (x) { return DB[x]; }), mk: [], img: !j.img || !r[10] ? '' : j.img[0] + (sup && r[10] === 1 ? r[9] : r[10]) + j.img[1] };
+        if (fresh[k]) d.day = freshDay;
         if (!d.img && j.extra && Object.prototype.hasOwnProperty.call(j.extra.reviewed, d.ar)) {
           d.img = j.extra.base + '/' + j.extra.reviewed[d.ar] + j.img[1];
           d.frame = true;
@@ -118,7 +121,7 @@
       };
       step(0);
   }
-  function dateOf(d) { return d.sup ? mkDate2 : d.market ? mkDate : ourDate; }
+  function dateOf(d) { return d.day || (d.sup ? mkDate2 : d.market ? mkDate : ourDate); }
   function ltr(d) { return d.market && !d.sup ? ' dir="ltr"' : ''; } // أصناف Drug Eye عنوانها إنجليزي
   function rowPrice(x) { return x.st === 4 || x.old ? '' : money(x.price); }
   function thumb(x) {
