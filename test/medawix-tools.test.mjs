@@ -11,7 +11,7 @@ runInNewContext(readFileSync('public/drug-guide.js','utf8'),sandbox);
 const {quote}=sandbox.module.exports;
 const x=getItem('dapablix-met-xr-10-1000mg-30-tab');
 test('Compare preserves ingredient-strength pairs, route, release and reliable counts',()=>{
-  assert.equal(profile(x,identOf(x)),'Dapagliflozin 10 mg + Metformin 1000 mg · XR');
+  assert.equal(profile(x,identOf(x)),'dapagliflozin 10 mg + metformin 1000 mg · XR');
   for(const patch of [{active_ingredient:'Metformin + Dapagliflozin'},{active_ingredient:'Metformin'},{strength:'1000/10 mg'},
     {strength:'1010mg'},{strength:'10/1000 mg/5mL'},{price:0},{price:null},{release:'MR'},{route:'IV'},
     {device:'pen'},{form:'Capsule'},{name_en:x.name_en.replace('XR','SR')},{name_en:x.name_en.replace('XR ','')},

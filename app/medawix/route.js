@@ -2,11 +2,11 @@
 // بحث + بدايل + حساب الروشتة (SPEC-drug-guide.md فى ريبو Quaniny). من غير سلة (قرار 23/12). ومن غير أي تفضيل لأصناف كوانيني (24/12). إخفاء السوق: QUANINY_MARKET=0.
 import {readFileSync} from 'node:fs';
 import {observations} from '../../lib/medawix/price-history.mjs';
-import {comparisons} from '../../lib/medawix/compare.mjs';
-import { items, meta, identOf, alternativesOf } from '../../lib/catalog/data.mjs';
+import {comparisonCount} from '../../lib/medawix/comparison-index.mjs';
+import { items, meta } from '../../lib/catalog/data.mjs';
 import { MARKET, freshDate, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
 import { moreItems, moreDate } from '../../lib/catalog/market-more.mjs';
-import { priceDate, DISCLAIMER, esc } from '../../lib/catalog/html.mjs';
+import { priceDate, DISCLAIMER } from '../../lib/catalog/html.mjs';
 import { MW, mwPage, htmlResponse, searchField } from '../../lib/medawix/html.mjs';
 
 export const dynamic = 'force-static';
@@ -18,17 +18,18 @@ export function GET() {
     ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف، وافتح «روشتتي». اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة.'],
     ['البدايل مترتبة إزاي؟', 'بنعرض الأصناف اللي بنفس المادة الفعالة والتركيز والشكل الدوائي. الأسعار المحدّثة الأول، وبعدها التقريبية. جوه كل مجموعة بنرتّب من الأرخص للأغلى بسعر الوحدة، زي سعر القرص. مفيش شركة بتدفع عشان تطلع فوق.'],
     ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
-    ['إزاي أقارن تكلفة العبوات؟', 'افتح الصنف واضغط «قارن التكلفة». المقارنة متاحة لمجموعات محددة بس، وبتحسب سعر القرص وتكلفة العلب الكاملة لعدد تختاره. القرار العلاجي للدكتور والصيدلي.'],
+    ['إزاي أقارن تكلفة العبوات؟', 'افتح الصنف واضغط «قارن التكلفة». المقارنة للعبوات اللي بياناتها كافية، وبتحسب سعر الوحدة وتكلفة العلب الكاملة لعدد تختاره. القرار العلاجي للدكتور والصيدلي.'],
     ['إزاي أراقب سعر دوا؟', 'اضغط على القلب جنب الصنف. من المفضلة اختار «راقب الدواء» وحدد نوع التحديث. المتابعة على نفس المتصفح عند فتح الموقع.'],
     ['أعمل إيه لو لقيت سعر غلط؟', 'افتح الصنف واضغط «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجع المعلومة قبل ما تتعدل.'],
   ];
   // 26/12/2026 سجل مختصر مع الصفحة. مفيش طلب باسم الصنف أو رقم العبوة عند فتح التفاصيل.
   const history=observations(JSON.parse(readFileSync('data/medawix-insights.json','utf8')))
     .map(x=>[x.slug,x.from,x.day,x.previous,x.current]);
-  const compare=comparisons(items,identOf,alternativesOf);
-  const choices=items.filter(d=>compare[d.id]).sort((a,b)=>a.name_en.localeCompare(b.name_en));
   const tools=`<div class="mw-shortcuts">
-    ${choices.length?'<details><summary>قارن التكلفة · '+choices.length+' عبوة</summary><p>اختار عبوة وافتح «قارن التكلفة» في تفاصيلها. بنعرض الأصناف المستوفية لشروط المقارنة فقط.</p><div>'+choices.map(d=>'<a dir="ltr" href="/#'+encodeURIComponent(d.slug)+'">'+esc(d.name_en)+'</a>').join('')+'</div></details>':''}
+    <details id="mw-directory"><summary>قارن التكلفة · ${N(comparisonCount)} عبوة</summary>
+    <label for="mw-filter">ابحث بالاسم أو المادة بين العبوات القابلة للمقارنة</label>
+    <input id="mw-filter" type="search" autocomplete="off" placeholder="اكتب اسم الصنف أو المادة">
+    <p role="status"></p><div id="mw-options"></div><button type="button" id="mw-next" hidden>عرض المزيد</button></details>
     <a href="/favorites">راقب الدواء من المفضلة</a></div>`;
   const body = `<div class="mw-home"><div class="wrap mw-intro">
 <div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
