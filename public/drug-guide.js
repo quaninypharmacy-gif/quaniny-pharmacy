@@ -102,7 +102,7 @@
         }
         if (r[7] >= 0 && !d.st && !d.old) { (by[r[7]] = by[r[7]] || []).push(d); touched[r[7]] = 1; }
         all.push(d);
-      }, put = function (d) { DB.push(d); var e = d.en, a = d.ar; if (!d.sup) { d.en = a; d.ar = d.find; } ENG.add(d); d.en = e; d.ar = a; }; // صنف Drug Eye: عنوانه إنجليزي، والعربي للبحث بس
+      }, put = function (d) { DB.push(d); var e = d.en, a = d.ar; if (!d.sup) { d.en = a; d.ar = d.find; d.aliasOnly = true; } ENG.add(d); d.en = e; d.ar = a; }; // صنف Drug Eye: عنوانه إنجليزي، والعربي للبحث بس
       var step = function (k) {
         j.rows.slice(k, k + 600).forEach(function (r, n) { one(r, k + n); });
         if (k + 600 < j.rows.length) return setTimeout(step, 0, k + 600);
@@ -169,8 +169,15 @@
       if (r.near) hit.some(function (x) { if (names.indexOf(x.head) < 0) names.push(x.head); return names.length > 5; });
       hit = hit.slice(0, 40);
       var restore = rememberFocus(res, q);
+      function option(x, k) {
+        var suggested = r.hits[k].suggestion;
+        var label = k && suggested && !r.hits[k - 1].suggestion ? '</ul><p class="med-none">اقتراحات لأسماء قريبة في الكتابة فقط. راجع الاسم والتركيز.</p><ul>' : '';
+        // أثناء كتابة جزء من الاسم ما نحطش قائمة بدائل بين العبوات المطابقة.
+        if (!k) return topHit(x, suggested || r.hits[k].tier > 0 || !P.words.length ? [] : altsOf(x));
+        return label + '<li><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, suggested ? 0 : altsOf(x, true).length) + '<em>' + rowPrice(x) + '</em></button></li>';
+      }
       res.innerHTML = hit.length ? (r.near ? '<div class="mw-near"><p>أقرب أسماء للي كتبته. راجعها على الروشتة قبل الصرف.</p>' + (names.length > 1 ? '<div class="mw-chips">' + names.map(function (n) { return '<button type="button" dir="ltr" data-try="' + esc((n + ' ' + P.nums.join(' ')).trim()) + '">' + esc(word(n)) + '</button>'; }).join('') + '</div>' : '') + '</div>' : '') +
-        '<ul>' + hit.map(function (x, k) { return k ? '<li><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, altsOf(x, true).length) + '<em>' + rowPrice(x) + '</em></button></li>' : topHit(x, altsOf(x)); }).join('') + '</ul>' + (found > hit.length ? '<p class="med-none">ظاهر ' + hit.length + ' من ' + found.toLocaleString('en-US') + ' نتيجة. اكتب الاسم أدق أو ضيف التركيز.</p>' : '') : MK === 'loading' ? '<p class="med-none">بنكمّل البحث…</p>' : '<div class="mw-miss"><p class="med-none">الصنف ده مش فى الدليل دلوقتي. جرّب الاسم بالإنجليزي أو المادة الفعالة، أو ابعتلنا اسمه نضيفه.</p>' + mwForm({ kind: 'missing', label: 'اسم الصنف وتركيزه', hint: 'مثال: الاسم، 500 مجم، 20 قرص', value: v }) + '</div>';
+        '<ul>' + hit.map(option).join('') + '</ul>' + (found > hit.length ? '<p class="med-none">ظاهر ' + hit.length + ' من ' + found.toLocaleString('en-US') + ' نتيجة. اكتب الاسم أدق أو ضيف التركيز.</p>' : '') : MK === 'loading' ? '<p class="med-none">بنكمّل البحث…</p>' : '<div class="mw-miss"><p class="med-none">الصنف ده مش فى الدليل دلوقتي. جرّب الاسم بالإنجليزي أو المادة الفعالة، أو ابعتلنا اسمه نضيفه.</p>' + mwForm({ kind: 'missing', label: 'اسم الصنف وتركيزه', hint: 'مثال: الاسم، 500 مجم، 20 قرص', value: v }) + '</div>';
       if (MK === 'partial') {
         if (!hit.length) res.innerHTML = '';
         res.insertAdjacentHTML('afterbegin','<div class="med-none">جزء من الدليل ماحمّلش. النتائج ناقصة. <button type="button" data-retry>جرّب تاني</button></div>');
