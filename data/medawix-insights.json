@@ -1,0 +1,206 @@
+[
+  {
+    "source_url": "https://medawix.com/medawix/data.json",
+    "period_start": "2026-12-24",
+    "period_end": "2026-12-25",
+    "published_at": "2026-12-25",
+    "updated_at": "2026-12-25",
+    "verified_at": "2026-12-25",
+    "measure": "guide_pack_price",
+    "unit": "EGP",
+    "changes": [
+      {
+        "slug": "acti-colla-c-30-sach",
+        "label": "أكتي كولا سي 30 كيس",
+        "pack": "Acti Colla C 30 sachet",
+        "previous": 666,
+        "current": 765,
+        "effective_at": null
+      },
+      {
+        "slug": "allerdep-60ml-nasal-spray",
+        "label": "أليرديب 60 مل بخاخ للأنف",
+        "pack": "Allerdep 60 mL nasal spray",
+        "previous": 300,
+        "current": 350,
+        "effective_at": null
+      },
+      {
+        "slug": "diflucan-50mg-7-cap",
+        "label": "ديفلوكان 50 مجم 7 كبسولة",
+        "pack": "Diflucan 50 mg 7 cap",
+        "previous": 28,
+        "current": 179,
+        "effective_at": null
+      },
+      {
+        "slug": "eau-de-mer-isotonic-100ml-nasal-spray",
+        "label": "ايو دو مير ايزوتونيك 30 % سبراي للانف 100 مل",
+        "pack": "Eau De Mer Isotonic 100 mL nasal spray",
+        "previous": 220,
+        "current": 350,
+        "effective_at": null
+      },
+      {
+        "slug": "epicomb-15g-cream",
+        "label": "ايبيكومب كريم موضعي 15 جرام",
+        "pack": "EPICOMB 15 g Cream",
+        "previous": 22,
+        "current": 42,
+        "effective_at": null
+      },
+      {
+        "slug": "eye-daily-vit-30-cap",
+        "label": "اي دايلي فيت 30 كبسولة",
+        "pack": "Eye Daily Vit 30 cap",
+        "previous": 150,
+        "current": 200,
+        "effective_at": null
+      },
+      {
+        "slug": "foldex-50-ml-cream",
+        "label": "فولدكس 50 مل كريم",
+        "pack": "FOLDEX 50 mL Cream",
+        "previous": 190,
+        "current": 220,
+        "effective_at": null
+      },
+      {
+        "slug": "jeno-compound-cap",
+        "label": "جينو كومباوند 20 كبسولة",
+        "pack": "Jeno Compound, 20 capsules",
+        "previous": 237,
+        "current": 296,
+        "effective_at": null
+      },
+      {
+        "slug": "lamotrine-50mg-30-tab",
+        "label": "لاموترين 50 مجم 30 قرص",
+        "pack": "Lamotrine 50 mg 30 tab",
+        "previous": 60,
+        "current": 78,
+        "effective_at": null
+      },
+      {
+        "slug": "limitless-chromax-cut-30-sachet",
+        "label": "ليمتلس كروماكس كت 30 كيس",
+        "pack": "Limitless Chromax Cut 30 sachet",
+        "previous": 375,
+        "current": 410,
+        "effective_at": null
+      },
+      {
+        "slug": "limitless-man-multigummies-90-gummies",
+        "label": "ليمتلس مان مالتي جاميز 90 قطعة",
+        "pack": "LIMITLESS MAN MULTIGUMMIES 90 GUMMIES",
+        "previous": 320,
+        "current": 345,
+        "effective_at": null
+      },
+      {
+        "slug": "marimer-isotonic-100ml-spray",
+        "label": "ماريمير بخاخ أنف إيزوتونيك 100 مل",
+        "pack": "MARIMER ISOTONIC 100 mL Spray",
+        "previous": 270,
+        "current": 385,
+        "effective_at": null
+      },
+      {
+        "slug": "neo-move-on-freeze-200ml-spray",
+        "label": "نيو موف أون فريز 200 مل بخاخ",
+        "pack": "Neo Move On Freeze 200 mL spray",
+        "previous": 395,
+        "current": 410,
+        "effective_at": null
+      },
+      {
+        "slug": "o-z-100g-cream",
+        "label": "أو زيد كريم موضعي 100 جم",
+        "pack": "O.Z 100 g Cream",
+        "previous": 80,
+        "current": 100,
+        "effective_at": null
+      },
+      {
+        "slug": "scaro-plus-50g-cream",
+        "label": "سكارو بلس 50 جرام كريم",
+        "pack": "Scaro Plus 50 g cream",
+        "previous": 42,
+        "current": 330,
+        "effective_at": null
+      },
+      {
+        "slug": "stamigen-30-cap",
+        "label": "ستاميجين 30 كبسولة",
+        "pack": "Stamigen 30 cap",
+        "previous": 599,
+        "current": 695,
+        "effective_at": null
+      },
+      {
+        "slug": "tenormin-50mg-28-tab",
+        "label": "تينورمين 50 مجم 28 قرص",
+        "pack": "Tenormin 50 mg 28 tab",
+        "previous": 29,
+        "current": 42,
+        "effective_at": null
+      },
+      {
+        "slug": "trencedia-550mg-10-tab",
+        "label": "ترينسيديا 550 مجم 10 قرص",
+        "pack": "Trencedia 550 mg 10 tab",
+        "previous": 92,
+        "current": 163,
+        "effective_at": null
+      },
+      {
+        "slug": "kidzona-omega-30ml-oral-drops",
+        "label": "كيدزونا اومجا ثري 30 مل نقط بالفم",
+        "pack": "Kidzona Omega 30 mL oral drops",
+        "previous": 155,
+        "current": 175,
+        "effective_at": null
+      },
+      {
+        "slug": "bactoblis-10-sachet",
+        "label": "باكتوبليس 10 كيس",
+        "pack": "Bactoblis 10 sachet",
+        "previous": 320,
+        "current": 350,
+        "effective_at": null
+      },
+      {
+        "slug": "jointguard-ultra-30-cap",
+        "label": "جوينت جارد الترا 30 كبسولة",
+        "pack": "Jointguard Ultra 30 cap",
+        "previous": 650,
+        "current": 680,
+        "effective_at": null
+      },
+      {
+        "slug": "rheumamax-caps-200-mg-10-caps",
+        "label": "روماماكس 200 مجم كبسولة",
+        "pack": "RHEUMAMAX Caps 200 mg 10 caps",
+        "previous": 36,
+        "current": 52,
+        "effective_at": null
+      },
+      {
+        "slug": "prevaglip-5-mg-30-tab",
+        "label": "بريفاجليب ٥ مجم، ٣٠ قرص",
+        "pack": "Prevaglip 5 mg, 30 tablets",
+        "previous": 267,
+        "current": 270,
+        "effective_at": null
+      },
+      {
+        "slug": "oramax-mouth-spray-30-ml",
+        "label": "أوراماكس بخاخ للفم، ٣٠ مل",
+        "pack": "Oramax Mouth Spray, 30 mL",
+        "previous": 65,
+        "current": 69.5,
+        "effective_at": null
+      }
+    ]
+  }
+]

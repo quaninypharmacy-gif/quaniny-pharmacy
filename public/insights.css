@@ -1,0 +1,44 @@
+.insights{max-width:1024px;padding-block:36px 64px;line-height:1.7;color:var(--ink);font-variant-numeric:tabular-nums}
+.insights [hidden]{display:none!important}
+.insights .mi-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.mi-title span,.insights a,.mi-metrics strong{color:var(--mw-teal);font-weight:800}
+.insights h1,.insights h2,.insights summary{font-family:Cairo,sans-serif;color:var(--purple-deep);font-weight:800}
+.insights h1{font-size:clamp(26px,4vw,38px);margin:0}
+.insights h2{font-size:23px;margin:32px 0 0}
+.insights p{font-size:15px;margin:6px 0;color:var(--ink-soft)}
+.mi-metrics,.mi-tools{display:flex;gap:12px;margin:20px 0}
+.mi-metrics>div{flex:1;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:white}
+.mi-metrics>div:first-child{background:var(--purple-deep);color:white;flex:1.4}
+.mi-metrics>div:first-child strong{color:white}
+.mi-metrics strong{display:block;font:bold 32px/1.4 Cairo,sans-serif}
+.mi-tools input,.mi-tools select{border:1px solid var(--line);border-radius:10px;background:white;color:inherit;min-width:0;padding:10px 12px;font:inherit;font-size:15px}
+.mi-tools input{flex:1}
+.insights table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+.insights th,.insights td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:right}
+.insights thead{background:var(--surface-2)}
+.insights th small{display:block;font-size:13px;color:var(--ink-soft);font-weight:400;text-align:right}
+.insights td:nth-child(3){font-weight:bold}
+.insights td:nth-child(4){color:var(--mw-teal);white-space:nowrap}
+.insights tr[data-kind=up] td:nth-child(4){color:#9a4017}
+.insights .mi-source{margin-top:20px;font-size:14px}
+.insights details{border-bottom:1px solid var(--line);padding:14px 0}
+.insights summary{cursor:pointer;font-size:17px}
+@media(max-width:760px){
+.insights{padding-block:18px 32px}
+.insights .mi-title p{font-size:13px}
+.mi-metrics,.mi-tools{gap:6px;margin:12px 0}
+.mi-metrics>div{padding:10px 5px;font-size:12px;text-align:center;border-radius:12px}
+.mi-metrics strong{font-size:23px}
+.mi-tools{flex-wrap:wrap}
+.mi-tools input{flex-basis:160px}
+.mi-tools select{padding:8px;font-size:14px}
+.insights table,.insights tbody{display:block}
+.insights thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.insights tr{display:grid;grid-template-columns:1fr 1fr 2fr;border-bottom:1px solid var(--line);padding:14px 0;gap:6px}
+.insights th,.insights td{padding:0;border:0;font-size:14px}
+.insights th,.insights td:last-child{grid-column:1/-1}
+.insights td:before{content:attr(data-label);display:block;font-size:12px;color:var(--ink-soft);font-weight:400}
+.insights td:last-child{font-size:12px;color:var(--ink-soft)}
+.insights td:last-child:before{content:"تاريخ الرصد ";display:inline}
+.insights summary{font-size:16px}
+}
