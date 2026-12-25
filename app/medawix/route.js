@@ -1,5 +1,7 @@
 // 🆕 24/12/2026 الصفحة الرئيسية لـ medawix.com (next.config.mjs بيوصّل medawix.com/ لهنا). quaniny.com/medawix و/drug-guide بيحوّلوا عليها.
 // بحث + بدايل + حساب الروشتة (SPEC-drug-guide.md فى ريبو Quaniny). من غير سلة (قرار 23/12). ومن غير أي تفضيل لأصناف كوانيني (24/12). إخفاء السوق: QUANINY_MARKET=0.
+import {readFileSync} from 'node:fs';
+import {observations} from '../../lib/medawix/price-history.mjs';
 import { items, meta } from '../../lib/catalog/data.mjs';
 import { MARKET, freshDate, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
 import { moreItems, moreDate } from '../../lib/catalog/market-more.mjs';
@@ -17,6 +19,9 @@ export function GET() {
     ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
     ['أعمل إيه لو لقيت سعر غلط؟', 'افتح الصنف واضغط «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجع المعلومة قبل ما تتعدل.'],
   ];
+  // 26/12/2026 سجل مختصر مع الصفحة. مفيش طلب باسم الصنف أو رقم العبوة عند فتح التفاصيل.
+  const history=observations(JSON.parse(readFileSync('data/medawix-insights.json','utf8')))
+    .map(x=>[x.slug,x.from,x.day,x.previous,x.current]);
   const body = `<div class="mw-home"><div class="wrap mw-intro">
 <div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
 <h1>دوا <span>بكام؟</span></h1>
@@ -49,5 +54,5 @@ export function GET() {
       { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
       { '@type': 'FAQPage', inLanguage: 'ar-EG', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
     ] },
-    scripts: '<script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>' }));
+    scripts: '<script type="application/json" id="mw-observations">'+JSON.stringify(history).replace(/</g,'\\u003c')+'</script><script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>' }));
 }
