@@ -4,7 +4,7 @@ import { items, meta } from '../../lib/catalog/data.mjs';
 import { MARKET, freshDate, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
 import { moreItems, moreDate } from '../../lib/catalog/market-more.mjs';
 import { priceDate, DISCLAIMER } from '../../lib/catalog/html.mjs';
-import { MW, mwPage, htmlResponse } from '../../lib/medawix/html.mjs';
+import { MW, mwPage, htmlResponse, searchField } from '../../lib/medawix/html.mjs';
 
 export const dynamic = 'force-static';
 const N = (n) => n.toLocaleString('en-US');
@@ -12,7 +12,7 @@ export function GET() {
   const off = marketItems.filter((m) => m.status).length, all = items.length + (MARKET ? marketItems.length + moreItems.length : 0);
   const faq = [
     ['إزاي أعرف سعر الدوا؟', 'اكتب اسم الدوا بالعربي أو الإنجليزي، أو اكتب المادة الفعالة. اختار الاسم والتركيز المكتوبين على العلبة عشان تشوف السعر وتاريخه.'],
-    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف. اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة.'],
+    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف، وافتح «روشتتي». اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة.'],
     ['البدايل مترتبة إزاي؟', 'بنعرض الأصناف اللي بنفس المادة الفعالة والتركيز والشكل الدوائي. الأسعار المحدّثة الأول، وبعدها التقريبية. جوه كل مجموعة بنرتّب من الأرخص للأغلى بسعر الوحدة، زي سعر القرص. مفيش شركة بتدفع عشان تطلع فوق.'],
     ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
     ['أعمل إيه لو لقيت سعر غلط؟', 'افتح الصنف واضغط «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجع المعلومة قبل ما تتعدل.'],
@@ -35,12 +35,8 @@ export function GET() {
 </div></div>
 <section class="dg"><div class="wrap">
 <noscript>فعّل JavaScript في المتصفح عشان تقدر تبحث وتحسب تمن الروشتة.</noscript>
-<div class="dg-cols"><div id="dgitem" class="dg-item"></div>
-<aside id="dgrx" tabindex="-1" class="dg-rx mw-empty" aria-label="حساب الروشتة">
-<h2><svg class="mw-rx-icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard"/></svg>حساب الروشتة</h2>
-<p>اختار الدوا واضغط «ضيف لحساب الروشتة» عشان تعرف الإجمالي.</p>
-<p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس. مابنحفظش الروشتة.</p>
-<button class="btn btn-outline" type="button" data-find>ابحث عن دوا</button></aside></div>
+<div class="mw-one"><div id="dgitem" class="dg-item"></div>
+</div>
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>
 <section class="mw-more"><div class="wrap">

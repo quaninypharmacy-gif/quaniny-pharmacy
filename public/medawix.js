@@ -22,3 +22,25 @@
   var c = document.getElementById('mwcontact');
   if (c) c.innerHTML = window.mwForm({ kind: 'contact', label: 'رسالتك', hint: 'سعر غلط، صنف ناقص، أو اقتراح' });
 })();
+/* 25/12/2026 معرّف العبوة والكميات في جلسة التبويب فقط، من غير أسعار مخزنة أو بيانات مريض. */
+(function () {
+  function count(n) { var el=document.getElementById('rx-count'); if(el) el.textContent=n; }
+  function read() {
+    try {
+      var rows=JSON.parse(sessionStorage.getItem('mwRx1') || '[]');
+      return Array.isArray(rows) ? rows.filter(function(r) {
+        return r && typeof r.slug==='string' && Number.isInteger(r.boxes) && r.boxes>0 && r.boxes<=99 &&
+          Number.isFinite(r.days) && Number.isFinite(r.perDay);
+      }) : [];
+    } catch(e) { return []; }
+  }
+  window.mwRx={read:read,write:function(rows){
+    count(rows.length);
+    try {
+      if (rows.length) sessionStorage.setItem('mwRx1',JSON.stringify(rows)); else sessionStorage.removeItem('mwRx1');
+      return true;
+    } catch(e) { return false; }
+  }};
+  count(read().length);
+  window.addEventListener('pageshow',function(e){if(e.persisted)count(read().length);});
+})();
