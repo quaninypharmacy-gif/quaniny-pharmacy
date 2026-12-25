@@ -135,7 +135,8 @@
               var end = Math.min(start + 600, rows.length);
               for (var i = start; i < end; i++) {
                 var row = rows[i];
-                search.add({ i: i, r: row, en: tidy(extra ? row[0] : row[2]), ar: tidy(extra ? row[1] : row[1] || row[6]),
+                search.add({ i: i, r: row, slug: extra ? '' : row[0], extra: +extra, source: extra ? 0 : row[5],
+                  aliasOnly: extra ? !!(row[4] & 2) : !row[1], en: tidy(extra ? row[0] : row[2]), ar: tidy(extra ? row[1] : row[1] || row[6]),
                   ing: extra ? row[2] : row[3], st: extra ? row[4] >> 2 : 0 });
               }
               if (end === rows.length) resolve({ engine: search, rows: rows }); else setTimeout(batch, 0, end);
@@ -186,36 +187,32 @@
     var href = rx ? '/delivery?mode=rx&drug=' + encodeURIComponent(r[0])
       : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، عايز أسأل عن ' + r[0] + '. موجود عندكم أو فيه بديل؟');
     return '<li><a href="' + esc(href) + '"' + (rx ? '' : ' target="_blank" rel="noopener"') + '><b>' + (ar ? esc(ar) : '<bdi dir="ltr">' + esc(r[0]) + '</bdi>') + '</b><span>' +
-      (st ? st + ' · ' : r[3] ? 'حوالي ' + esc(r[3]) + ' جنيه · ' : '') + '<bdi dir="ltr">' + esc(ar ? r[0] : r[2].slice(0, 60)) + '</bdi></span><em>' + (rx ? 'بروشتة' : 'اسأل عنه') + '</em></a></li>';
+      'صنف سوق · ' + (st ? st + ' · ' : r[3] ? 'حوالي ' + esc(r[3]) + ' جنيه · ' : '') + '<bdi dir="ltr">' + esc(ar ? r[0] : r[2].slice(0, 60)) + '</bdi></span><em>' + (rx ? 'بروشتة' : 'اسأل عنه') + '</em></a></li>';
   }
   function ranked(index, v, max, extra) {
     if (!engine) return { rows: pick(index, v, max), near: false };
-    var query = tidy(q.value), parsed = engine.parse(query);
-    if (/^\s*[a-z]\d+\b/i.test(query)) {
-      var specific = index.rows.map(function (r) {
-        var name = norm((extra ? [r[0], r[1]] : [r[1], r[2], r[6]]).join(' '));
-        return { r: r, n: ' ' + name + ' ', l: ' ' + loose(name) + ' ' };
-      });
-      return { rows: pick(specific, v, max), near: false };
+    var matching = index.engine.search(tidy(q.value)).hits;
+    // الدمج قبل الحد مع الاحتفاظ بحالة كل مصدر ورابطه.
+    return { hits: matching };
+  }
+  function display(hits) {
+    var active = document.activeElement, href = active && box.contains && box.contains(active) && active.getAttribute('href');
+    var shown = hits.slice(0, 32), suggested = false, parts = [];
+    shown.forEach(function (h) {
+      if (h.suggestion && !suggested) {
+        parts.push('<li class="med-near">اقتراحات لأسماء قريبة في الكتابة فقط. راجع الاسم والتركيز.</li>');
+        suggested = true;
+      }
+      parts.push(h.x.extra ? moreRow(h.x.r) : itemRow(h.x.r));
+    });
+    box.innerHTML = shown.length ? '<ul>' + parts.join('') + '</ul>' + (hits.length > shown.length ?
+      '<p class="med-none">ظاهر أول 32 نتيجة. ضيف التركيز أو حجم العبوة عشان تحدد الصنف.</p>' : '') : '';
+    if (box.querySelectorAll) box.querySelectorAll('[data-result-id]').forEach(updateStock);
+    if (href) {
+      var same = Array.from(box.querySelectorAll('li a')).find(function (a) { return a.getAttribute('href') === href; });
+      (same || q).focus({ preventScroll:true });
+      if (same) same.scrollIntoView({block:'nearest'});
     }
-    var result = index.engine.search(query);
-    // القيم العددية الكاملة بس، عشان 50 مايبقاش 500. الأرقام الملزوقة بالاسم زي B12 وحدة واحدة.
-    var vitamin = /\b([a-z])(\d+)\b/i.exec(query);
-    var matching = result.hits.filter(function (h) {
-      if (vitamin && !(new RegExp('\\b' + vitamin[1] + '\\s*' + vitamin[2] + '\\b', 'i')).test(h.x.tx)) return false;
-      return parsed.nums.every(function (num) { return h.x.no.indexOf(num) >= 0; });
-    });
-    // 25/12/2026 نحافظ على بداية الاسم المكتوبة في بحث المتجر قبل أي اقتراح صوتي.
-    var start = parsed.words.join(' ');
-    matching.forEach(function (h) {
-      h.prefix = !!start && (h.x.u.e.indexOf(start) === 0 || h.x.u.a.indexOf(start) === 0);
-    });
-    matching.sort(function (a,b) {
-      return b.prefix - a.prefix || a.c - b.c || (extra ? 0 : a.x.r[5] - b.x.r[5]);
-    });
-    // لو الاسم المطابق سبق الاقتراحات، نفضل موضّحين بداية الأسماء القريبة.
-    var split = result.near ? matching.findIndex(function (h) { return !h.prefix; }) : -1;
-    return { rows: matching.slice(0,max).map(function (h) { return h.x.r; }), near: split === 0, split: split };
   }
   function updateStock(el) {
     var id = el.getAttribute('data-result-id');
@@ -237,19 +234,20 @@
     box.innerHTML = '<p class="med-none">بندوّر…</p>';
     load().then(function (idx) {
       if (!current()) return;
-      var first = ranked(idx, v, 21, false), hits = first.rows;
-      var hint = '<p class="med-near">أقرب أسماء للي كتبته. راجع الاسم والتركيز قبل الاختيار.</p>';
-      var cut = first.split >= 0 ? Math.min(20, first.split) : 20;
-      box.innerHTML = results(hits.slice(0, cut)) + (cut < 20 ? hint + results(hits.slice(cut, 20)) : '') + (hits.length > 20 ? '<p class="med-none">ظاهر أول 20 نتيجة. ضيف التركيز أو حجم العبوة عشان تحدد الصنف.</p>' : '');
-      if (box.querySelectorAll) box.querySelectorAll('[data-result-id]').forEach(updateStock);
-      // نضيف باقي السوق تحت نتايج الكتالوج من غير ما نشيل الرابط اللي عليه التركيز.
+      var first = ranked(idx, v, 33, false), hits = first.rows;
+      if (first.hits) display(first.hits);
+      else box.innerHTML = results(hits.slice(0,32));
       box.insertAdjacentHTML('beforeend', '<div class="med-rest"><p class="med-none">بنكمّل البحث في باقي السوق…</p></div>');
       var tail = box.lastElementChild;
       loadMore().then(function (more) {
         if (!current()) return;
         var second = ranked(more, v, 12, true), rest = second.rows;
-        if (second.near && hits.length && !first.near) rest = [];
-        tail.innerHTML = rest.length ? (second.near && !first.near ? '<p class="med-near">أسماء قريبة. راجع الاسم والتركيز قبل الاختيار.</p>' : '') + '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها</p><ul>' + rest.map(moreRow).join('') + '</ul>'
+        if (first.hits && second.hits) {
+          var merged = first.hits.concat(second.hits).sort(engine.compare);
+          if (merged.length) { display(merged); return; }
+          hits = rest = [];
+        }
+        tail.innerHTML = rest.length ? '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها</p><ul>' + rest.map(moreRow).join('') + '</ul>'
           : hits.length ? '' : '<p class="med-none">مش لاقيين الصنف ده — <a href="/delivery?mode=rx">صوّر الروشتة</a> أو <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">اسألنا على واتساب</a>.</p>';
       }, function () {
         if (current()) tail.innerHTML = retry('النتايج ناقصة. باقي أصناف السوق ماحمّلتش.');
@@ -257,12 +255,13 @@
     }, function () { if (current()) box.innerHTML = retry('الكتالوج ماحمّلش. اتأكد من النت.'); });
   }
   function results(hits) {
-    return hits.length ? '<ul>' + hits.map(function (r) {
+    return hits.length ? '<ul>' + hits.map(itemRow).join('') + '</ul>' : '';
+  }
+  function itemRow(r) {
       var photo = r[8] ? '<img class="med-shot" loading="lazy" decoding="async" alt="" width="56" height="56" src="' + esc(r[8]) + '">' : '<i class="med-blank" aria-hidden="true"></i>';
       var flag = r[5] ? '<small>صنف سوق · اسأل عن التوفر</small>' : r[7] ? '<small data-result-id="' + r[7] + '">اسأل عن التوفر</small>' : '';
       return '<li><a class="med-hit" href="/products/' + r[0] + '">' + photo + '<b>' + (r[1] ? esc(r[1]) : '<bdi dir="ltr">' + esc(r[2]) + '</bdi>') + '</b><span dir="ltr">' + esc(r[1] ? r[2] : String(r[3]).slice(0, 60)) + '</span>' + flag + '<em>' +
         (r[5] ? (r[4] ? 'حوالي ' + esc(r[4]) + ' جنيه' : 'اسأل عن السعر') : esc(r[4]) + ' جنيه') + '</em></a></li>';
-    }).join('') + '</ul>' : '';
   }
   q.addEventListener('input', function () {
     clearResults();
