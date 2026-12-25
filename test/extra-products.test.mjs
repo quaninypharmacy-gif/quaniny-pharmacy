@@ -31,11 +31,11 @@ test('العناية من غير مادة فعالة: المتراجع بس، و
   for (const n of ['APROVEL 300MG 28 TAB.', 'PROPOFOL 2% MCT 50 ML']) assert.ok(rest.some((m) => m.en === n), n);
 });
 // 25/12/2026 قرار الصيدلي: من غير صورة برضه، المرحلة 1 = موجود عند مورد
-test('من غير صورة: القايمة المتراجعة بس، بمادة فعالة، ومن غير لبن أطفال ولا تخدير', () => {
+test('من غير صورة: القايمة المتراجعة بس، بمادة فعالة، ومن غير تخدير ولا أدوية مستشفيات', () => {
   const list = JSON.parse(readFileSync(new URL('../data/nophoto-extra.json', import.meta.url))), ok = new Set([...list.codes, ...list.names]), ask = new Set(list.ask), c = extras.filter((x) => !x.img), k = (x) => (x.code ? String(x.code) : x.en);
   assert.ok(c.length > 2100, String(c.length)); assert.equal(extras.findIndex((x) => !x.img), extras.length - c.length);
   for (const x of c) { assert.ok(ok.has(k(x)), x.en); assert.ok(x.ingredient, x.en); assert.ok(!ask.has(k(x)) || x.old, x.en); assert.ok(x.old || x.date >= '2026-12-23', x.en);
-    assert.doesNotMatch(`${x.en} ${x.ingredient}`, /milk formula|\bnan \d|s-26|propofol|thiopental|halothane|oxytocin|midazolam|rocuronium/i, x.en); }
+    assert.doesNotMatch(`${x.en} ${x.ingredient}`, /\(army\)|propofol|thiopental|halothane|oxytocin|midazolam|rocuronium/i, x.en); }
   for (const x of c.filter((_, i) => i % 30 === 0)) { const h = extraPage(x); assert.match(h, /med-thumb/); assert.doesNotMatch(h, /\/undefined\.webp|\/null\.webp|"image":/, x.slug); if (ask.has(k(x))) assert.doesNotMatch(h.slice(h.indexOf('<aside'), h.indexOf('</aside>')), /حوالي/, x.slug); }
 });
 test('المكرر: نفس الصنف بكتابة تانية بيتشال، والشكل أو التركيز المختلف لأ', () => {
