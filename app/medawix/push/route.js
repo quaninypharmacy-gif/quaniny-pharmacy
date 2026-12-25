@@ -1,4 +1,5 @@
-import {config,subscription,enroll,leave,cairo} from '../../../lib/medawix/push.mjs';
+import {sendNotification} from 'web-push';
+import {config,subscription,enroll,leave,trial,cairo} from '../../../lib/medawix/push.mjs';
 import {update} from '../../../lib/medawix/push-store.mjs';
 export const dynamic='force-dynamic';
 const reply=(status,body={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
@@ -16,6 +17,19 @@ export async function POST(req) {
   try{
     if(data?.op==='off' && typeof data.token==='string'){
       await update(s=>leave(s,data.token));return reply(200,{ok:true});
+    }
+    if(data?.op==='trial'){
+      const target=await update(s=>trial(s,data.token,cairo()));
+      if(!target)return reply(429);
+      try{
+        await sendNotification(target,'{"kind":"trial"}',{vapidDetails:config(),TTL:120,timeout:7000,urgency:'high',topic:'mw-trial'});
+        return reply(200,{ok:true});
+      }catch(e){
+        if(e.statusCode===404 || e.statusCode===410){
+          await update(s=>leave(s,data.token));return reply(410);
+        }
+        return reply(502);
+      }
     }
     const sub=subscription(data?.subscription);
     if(data?.op!=='on'||!sub)return reply(400);

@@ -3,18 +3,21 @@
   'use strict';
   var box=document.getElementById('mw-push'), btn=document.getElementById('mw-subscribe'), msg=document.getElementById('mw-push-state');
   if(!box || !window.isSecureContext || !('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window))return;
+  var trial=document.getElementById('mw-trial');
   var storage='mwPushCancel1',key='',reg=null,busy=false;
   function token(){try{return localStorage.getItem(storage);}catch(e){return '';}}
   function display(){
     box.hidden=!token() && (!key || !window.mwFav.list().length);
     btn.disabled=busy;
+    trial.hidden=!token();
+    trial.disabled=busy;
     btn.textContent=busy?'لحظة…':token()?'إلغاء إشعار الخلفية العام':'فعّل إشعار الخلفية العام';
     btn.setAttribute('aria-pressed',String(!!token()));
   }
   async function send(body){
     var r=await fetch('/medawix/push',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
       referrerPolicy:'no-referrer',body:JSON.stringify(body)});
-    if(!r.ok)throw Error();
+    if(!r.ok)throw Object.assign(Error(),{status:r.status});
     return r.json();
   }
   async function worker(){
@@ -65,6 +68,17 @@
       msg.textContent='تعذّر تفعيل إشعار الخلفية. تقدر تتابع هنا أو تجرب تاني.';
     }finally{busy=false;display();}
   }
+  trial.onclick=async function(){
+    if(!token()||busy)return;
+    busy=true;display();
+    try{
+      await send({op:'trial',token:token()});
+      msg.textContent='خدمة المتصفح استلمت الإشعار التجريبي. لو مظهرش، راجع إعدادات الجهاز.';
+    }catch(e){
+      if(e.status===410){localStorage.removeItem(storage);msg.textContent='الاشتراك انتهى. فعّله من جديد.';}
+      else msg.textContent=e.status===429?'التجربة متاحة مرة في اليوم لكل اشتراك.':'تعذّر إرسال التجربة.';
+    }finally{busy=false;display();}
+  };
   btn.onclick=function(){return token()?cancel():optIn();};
   async function reconcile(){
     display();

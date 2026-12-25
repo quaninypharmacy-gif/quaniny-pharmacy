@@ -22,6 +22,7 @@ export function GET() {
         <p>تحديث عام حتى والموقع مقفول</p>
         <p class="dg-note">إشعار اختياري مرة في اليوم كحد أقصى عند وجود رصد جديد. ممكن التحديث ما يخصّش أصنافك. الأسماء والاختيارات بتفضل على جهازك.</p>
         <button type="button" class="btn btn-outline" id="mw-subscribe">فعّل إشعار الخلفية العام</button>
+        <button type="button" class="btn btn-outline" id="mw-trial" hidden>جرّب إشعار على الجهاز ده</button>
         <p role="status" id="mw-push-state"></p>
       </div>
       <p data-support></p>

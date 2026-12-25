@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateVAPIDKeys,generateRequestDetails} from 'web-push';
 import {randomBytes} from 'node:crypto';
-import {subscription,config,authorized,reserve,empty,leave,enroll,deliver} from '../lib/medawix/push.mjs';
+import {subscription,config,authorized,reserve,empty,leave,trial,enroll,deliver} from '../lib/medawix/push.mjs';
 import {update} from '../lib/medawix/push-store.mjs';
 import {GET as daily} from '../app/medawix/broadcast/route.js';
 import {POST} from '../app/medawix/push/route.js';
@@ -44,4 +44,23 @@ test('private storage uses conditional writes and no write for repeated bulletin
   const s=empty();
   for(let i=0;i<12;i++)assert.equal(enroll(s,device(),'ip',day).status,200);
   assert.equal(enroll(s,device(),'ip',day).status,429);
+});
+test('trial is limited to the consenting device, once per day, and leaves bulletin state untouched',()=>{
+  const state=empty(), a=device(),b=device();
+  const first=enroll(state,a,'first',day),other=enroll(state,b,'second',day);
+  assert.equal(trial(state,randomBytes(32).toString('base64url'),day),null);
+  assert.deepEqual(trial(state,first.token,day),a);
+  assert.equal(trial(state,first.token,day),null);
+  assert.equal(trial(state,enroll(state,a,'first',day).token,day),null);
+  assert.deepEqual(trial(state,other.token,day),b);
+  assert.equal(state.lastDay,'');
+  assert.equal(reserve(state,[['id','down',next]],next).length,2);
+  assert.ok(leave(state,other.token));
+  assert.equal(trial(state,other.token,next),null);
+});
+import {readFileSync} from 'node:fs';
+test('schedule preserves the previous refills job and only adds a single daily broadcast',()=>{
+ const jobs=JSON.parse(readFileSync('vercel.json','utf8')).crons;
+ assert.ok(jobs.some(x=>x.path==='/api/refills' && x.schedule==='0 9 * * *'));
+ assert.deepEqual(jobs.filter(x=>x.path==='/medawix/broadcast'),[{path:'/medawix/broadcast',schedule:'0 7 * * *'}]);
 });
