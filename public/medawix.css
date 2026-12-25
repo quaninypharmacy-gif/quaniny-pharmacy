@@ -35,7 +35,7 @@
 .mw .mw-field input{min-width:0;padding-inline:12px;border:0;outline:none;min-height:50px;font-size:17px}
 #mw-find{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding-inline:24px;border-radius:10px;font:700 17px Cairo,sans-serif;background:var(--purple-deep);border:0;color:white;cursor:pointer}
 #mw-find:hover{background:var(--purple)}
-.mw-home svg,.mw-rx-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mw-home svg,.mw-field svg,.mw-rx-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mw-src summary{gap:14px;flex-wrap:wrap}
 .mw-src summary u{text-underline-offset:4px}
 .mw-src ul{padding-block:10px;line-height:1.85}
@@ -145,3 +145,20 @@
   .mw .med-results em{max-width:72px}
   .mw .mw-tip{font-size:13px}
 }
+/* 🆕 25/12/2026 الحاسبة صفحة لوحدها /calculator، وعدّاد «روشتتي» فى القايمة */
+#rx-count{display:inline-block;min-width:22px;margin-inline-start:6px;padding:0 6px;border-radius:999px;background:var(--mw-teal);color:#fff;font-size:13px;line-height:22px;text-align:center}
+#rx-count.zero{background:#e4dfec;color:var(--ink-soft)}
+.mw-calc{max-width:760px;padding-block:28px 48px}
+.mw .mw-calc .dg-search{margin:18px 0 20px}
+.mw .mw-calc .dg-rx{max-width:none;position:static}
+.mw .mw-calc .mw-empty{background:var(--brand-mint);border-color:#d1e8df}
+.mw-calc .dg-lt a{color:inherit;text-decoration:underline;text-decoration-color:#cdc5dc;text-underline-offset:4px}
+.mw-calc .dg-en{margin:0;font-size:var(--fs-sm);color:var(--ink-soft)}
+.mw-calc .dg-summary{position:sticky;bottom:0;z-index:2;background:#fff;padding-block:8px}
+.mw-calc>.dg-note{margin-top:14px}
+@media(max-width:560px){.mw-calc{padding-block:16px 32px}.mw-calc .mw-title h1{font-size:28px}}
+.mw .med-results li:has(>.mw-plus){position:relative}
+.mw .med-results li:has(>.mw-plus)>button[data-pick]{padding-inline-end:62px}
+.mw .med-results li>.mw-plus{position:absolute;inset-inline-end:8px;top:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #cdc5dc;border-radius:12px;background:#fff;color:var(--mw-teal);font:700 24px/1 Cairo,sans-serif;cursor:pointer}
+.mw .med-results li>.mw-plus.on{background:var(--mw-teal);border-color:var(--mw-teal);color:#fff;font-size:18px}
+.mw .dg-jump{display:block}.mw .dg-jump:empty{display:none}

@@ -8,14 +8,14 @@ export function GET() {
    body:`<div class="wrap mw-calc">
     <div class="mw-title"><span class="eyebrow">حاسبة تكلفة الأدوية</span>
     <h1>احسب <span>روشتتك</span></h1>
-    <p>ضيف الأصناف وحدّد عدد العلب أو اكتب الكمية والمدة من روشتتك. الأرقام للتكلفة فقط.</p></div>
+    <p>اكتب اسم الدوا واختاره، وحدّد عدد العلب أو اكتب الكمية والمدة من روشتتك.</p></div>
     ${searchField(MARKET)}
     <noscript>فعّل JavaScript عشان تقدر تستخدم الحاسبة.</noscript>
-    <div id="dgitem" class="dg-item"></div>
+    <div id="dgitem" hidden></div>
     <section id="dgrx" tabindex="-1" class="dg-rx mw-empty" aria-label="حساب الروشتة">
-      <h2>روشتتك فاضية</h2><p>ابحث فوق عن أول صنف واختار التركيز والعبوة.</p>
+      <h2>روشتتك فاضية</h2><p>ابحث فوق عن أول صنف واختار التركيز والعبوة. الإجمالي هيظهر هنا.</p>
     </section>
-    <p class="dg-note">القائمة بتفضل في التبويب ده. امسحها بعد الحساب لو الجهاز مشترك. الأسعار للتقدير، والسعر الأكيد هو المطبوع على العلبة.</p>
+    <p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس، والقايمة بتتمسح لما تقفل التبويب. الأسعار للتقدير، والسعر الأكيد هو المطبوع على العلبة. مابنقترحش جرعة ولا مدة.</p>
     </div>`,
    scripts:'<script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>'
  }));

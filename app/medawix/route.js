@@ -35,8 +35,7 @@ export function GET() {
 </div></div>
 <section class="dg"><div class="wrap">
 <noscript>فعّل JavaScript في المتصفح عشان تقدر تبحث وتحسب تمن الروشتة.</noscript>
-<div class="mw-one"><div id="dgitem" class="dg-item"></div>
-</div>
+<div id="dgitem" class="dg-item"></div>
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>
 <section class="mw-more"><div class="wrap">

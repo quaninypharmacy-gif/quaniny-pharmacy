@@ -2,7 +2,7 @@
 .insights [hidden]{display:none!important}
 .insights .mi-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .mi-title span,.insights a,.mi-metrics strong{color:var(--mw-teal);font-weight:800}
-.insights h1,.insights h2,.insights summary{font-family:Cairo,sans-serif;color:var(--purple-deep);font-weight:800}
+.insights h1,.insights h2{font-family:Cairo,sans-serif;color:var(--purple-deep);font-weight:800}
 .insights h1{font-size:clamp(26px,4vw,38px);margin:0}
 .insights h2{font-size:23px;margin:32px 0 0}
 .insights p{font-size:15px;margin:6px 0;color:var(--ink-soft)}
@@ -16,13 +16,16 @@
 .insights table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
 .insights th,.insights td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:right}
 .insights thead{background:var(--surface-2)}
+.insights th [dir=ltr]{display:inline-block;overflow-wrap:anywhere}
 .insights th small{display:block;font-size:13px;color:var(--ink-soft);font-weight:400;text-align:right}
 .insights td:nth-child(3){font-weight:bold}
 .insights td:nth-child(4){color:var(--mw-teal);white-space:nowrap}
 .insights tr[data-kind=up] td:nth-child(4){color:#9a4017}
-.insights .mi-source{margin-top:20px;font-size:14px}
-.insights details{border-bottom:1px solid var(--line);padding:14px 0}
-.insights summary{cursor:pointer;font-size:17px}
+.insights .mi-source{margin-top:10px;font-size:15px}
+.insights ul.mi-source{padding-inline-start:20px;color:var(--ink-soft)}
+.insights .mi-source li{margin:6px 0}
+.insights .mi-source a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.insights #mi-more{margin:18px auto 0;display:block}
 @media(max-width:760px){
 .insights{padding-block:18px 32px}
 .insights .mi-title p{font-size:13px}
@@ -39,6 +42,5 @@
 .insights th,.insights td:last-child{grid-column:1/-1}
 .insights td:before{content:attr(data-label);display:block;font-size:12px;color:var(--ink-soft);font-weight:400}
 .insights td:last-child{font-size:12px;color:var(--ink-soft)}
-.insights td:last-child:before{content:"تاريخ الرصد ";display:inline}
-.insights summary{font-size:16px}
+.insights td:last-child:before{content:"التاريخ: ";display:inline}
 }

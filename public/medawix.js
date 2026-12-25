@@ -24,7 +24,7 @@
 })();
 /* 25/12/2026 معرّف العبوة والكميات في جلسة التبويب فقط، من غير أسعار مخزنة أو بيانات مريض. */
 (function () {
-  function count(n) { var el=document.getElementById('rx-count'); if(el) el.textContent=n; }
+  function count(n) { var el=document.getElementById('rx-count'); if(el){ el.textContent=n; el.className=n?'':'zero'; } }
   function read() {
     try {
       var rows=JSON.parse(sessionStorage.getItem('mwRx1') || '[]');
