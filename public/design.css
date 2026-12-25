@@ -70,9 +70,10 @@ header {
 .header-phone {
   direction: ltr;
   font-size: 15px;
+  min-height: 44px;
 }
 .header-wa {
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: 24px;
 }
 .header-wa .icon {
@@ -89,6 +90,8 @@ header {
   background: #f4f0f8;
 }
 .menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--purple-deep);
@@ -1204,11 +1207,24 @@ footer {
   }
   .header-wa {
     padding-inline: 12px;
-    min-height: 36px;
     font-size: 12px;
   }
   .header-wa .lbl {
     display: inline;
+  }
+  /* 25/12/2026 على عرض 320 النص كان بيغطّي جزء من الشعار. يفضل مقروء لقارئ الشاشة. */
+  @media (max-width: 359px) {
+    .header-wa {
+      min-width: 44px;
+      justify-content: center;
+    }
+    .header-wa .lbl {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   .header-wa .icon {
     width: 16px;

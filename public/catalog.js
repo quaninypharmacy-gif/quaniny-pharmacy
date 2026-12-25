@@ -73,25 +73,58 @@
     window.addEventListener('online', loadAv);
   }
 
+  // 25/12/2026: لو استضافة الصور مش متاحة، نفس مكان الصورة يفضل محجوز باسم الصنف والشعار المحلي.
+  function fallbackPhoto(img) {
+    if (!img.matches('.med-photo:not(.med-thumb) > img')) return;
+    var holder = img.parentNode, card = holder.closest('.med-card');
+    var name = card ? card.querySelector('.prod-name') : document.querySelector('h1');
+    var en = card ? card.querySelector('.prod-brand') : document.querySelector('h1 + p[dir="ltr"]');
+    holder.classList.add('med-thumb');
+    holder.innerHTML = '<img src="/logo.webp" alt="" width="40" height="40"><span class="mt-ar"></span>';
+    holder.lastElementChild.textContent = name ? name.textContent : img.alt;
+    if (en) {
+      var subtitle = document.createElement('span');
+      subtitle.className = 'mt-en'; subtitle.dir = 'ltr'; subtitle.textContent = en.textContent;
+      holder.appendChild(subtitle);
+    }
+  }
+  document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') fallbackPhoto(e.target); }, true);
+  document.querySelectorAll('.med-photo > img').forEach(function (img) {
+    if (img.complete && !img.naturalWidth) fallbackPhoto(img);
+  });
   var q = document.getElementById('medq'), box = document.getElementById('medres');
   if (!q || !box) return;
-  var idx = null, loading = null, more = null, moreLoading = null;
+  var loading = null, moreLoading = null, revision = 0, t;
 
   // تطبيع عربي/إنجليزي: الهمزات، التاء المربوطة، الألف المقصورة، التشكيل، والحروف اللي بتتكتب بأكتر من شكل —
   // عشان «بانادول» و«بنادول» و«Panadol» يوصلوا لنفس الصنف
   function norm(s) {
-    return String(s || '').toLowerCase()
+    // 25/12/2026: الرقم جزء من اسم الصنف. ٤٥٧ = 457، و50 ماينفعش يطابق 500 أو 0.50.
+    var text = String(s || '').toLowerCase()
+      .replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; })
+      .replace(/([1-9]\d{0,2})[,٬](?=\d{3}(?!\d))/g, '$1')
+      .replace(/(\d)[٫,،](?=\d)/g, '$1.')
       .replace(/[ً-ْـ]/g, '')
-      .replace(/[أإآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
-      .replace(/[^a-z0-9ء-ي]+/g, ' ').trim();
+      .replace(/[أإآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+    return (text.match(/[a-zء-ي]+|\d+(?:\.\d+)?/g) || []).join(' ');
   }
   // المد جوه الكلمة بيتشال («بانادول» = «بنادول»)، والحرف المكرر واحد
-  function loose(s) { return norm(s).replace(/(\S)ا(?=\S)/g, '$1').replace(/(.)\1+/g, '$1'); }
+  function loose(s) { return s.replace(/(\S)ا(?=\S)/g, '$1').replace(/([a-zء-ي])\1+/g, '$1'); }
 
+  function indexFile(url, extra) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      return rows.map(function (r) {
+        var s = norm((extra ? [r[0], r[1], r[2]] : [r[1], r[2], r[3], r[6]]).join(' '));
+        return { r: r, n: ' ' + s + ' ', l: ' ' + loose(s) + ' ' };
+      });
+    });
+  }
   function load() {
-    if (loading) return loading;
-    loading = fetch('/products/search-index.json').then(function (r) { return r.json(); }).then(function (rows) {
-      idx = rows.map(function (r) { var t = [r[1], r[2], r[3], r[6]].join(' '); return { r: r, n: norm(t), l: loose(t) }; });
+    if (!loading) loading = indexFile('/products/search-index.json', false).catch(function (err) {
+      loading = null; throw err;
     });
     return loading;
   }
@@ -99,17 +132,23 @@
 
   // 🆕 24/12/2026 باقي السوق (من غير صفحات): الملف بيتجاب بس لو النتايج أقل من 5
   function loadMore() {
-    if (!moreLoading) moreLoading = fetch('/products/search-more.json').then(function (r) { return r.json(); }).then(function (rows) {
-      more = rows.map(function (r) { var t = [r[0], r[1], r[2]].join(' '); return { r: r, n: norm(t), l: loose(t) }; });
-    }).catch(function () { more = []; });
+    if (!moreLoading) moreLoading = indexFile('/products/search-more.json', true).catch(function (err) {
+      moreLoading = null; throw err;
+    });
     return moreLoading;
   }
   function pick(list, v, max) {
-    var words = norm(v).split(' ').filter(Boolean), lw = loose(v).split(' ').filter(Boolean), hits = [];
-    if (!words.length) return hits;
+    function terms(s) {
+      // B12 لازم يفضل اسم واحد، مش أي صنف اسمه فيه b وعلبته 12 قرص.
+      return s.match(/\b[a-z] \d+(?:\.\d+)?|\S+/g).map(function (w) {
+        return /\d/.test(w) ? ' ' + w + ' ' : w;
+      });
+    }
+    var words = terms(v), lw = terms(loose(v)), hits = [];
+    var fuzzy = loose(v).length >= 2;
     for (var i = 0; i < list.length && hits.length < max; i++) {
       var x = list[i];
-      if (words.every(function (w) { return x.n.indexOf(w) >= 0; }) || lw.every(function (w) { return x.l.indexOf(w) >= 0; })) hits.push(x.r);
+      if (words.every(function (w) { return x.n.indexOf(w) >= 0; }) || (fuzzy && lw.every(function (w) { return x.l.indexOf(w) >= 0; }))) hits.push(x.r);
     }
     return hits;
   }
@@ -121,26 +160,70 @@
     return '<li><a href="' + esc(href) + '"' + (rx ? '' : ' target="_blank" rel="noopener"') + '><b>' + (ar ? esc(ar) : '<bdi dir="ltr">' + esc(r[0]) + '</bdi>') + '</b><span>' +
       (st ? st + ' · ' : r[3] ? 'حوالي ' + esc(r[3]) + ' جنيه · ' : '') + '<bdi dir="ltr">' + esc(ar ? r[0] : r[2].slice(0, 60)) + '</bdi></span><em>' + (rx ? 'بروشتة' : 'اسأل عنه') + '</em></a></li>';
   }
-  function run() {
-    var v = q.value.trim();
-    if (v.length < 2) { box.innerHTML = ''; return; }
-    load().then(function () {
-      var hits = pick(idx, v, 20);
-      show(hits, null);
-      if (hits.length < 5) loadMore().then(function () { if (q.value.trim() === v) show(hits, pick(more, v, 20 - hits.length)); });
-    });
+  function clearResults() {
+    clearTimeout(t); revision++; box.innerHTML = '';
   }
-  // rest = null: لسه بندوّر فى باقي السوق
-  function show(hits, rest) {
-    var html = hits.length ? '<ul>' + hits.map(function (r) {
+  function retry(message) {
+    return '<p class="med-none">' + message + ' <button type="button" data-retry>جرّب تاني</button></p>';
+  }
+  function run() {
+    clearResults();
+    var id = revision, v = norm(q.value);
+    if (v.length < 2) { box.innerHTML = '<p class="med-none">اكتب حرفين على الأقل عشان تبدأ البحث.</p>'; return; }
+    function current() { return revision === id && norm(q.value) === v; }
+    box.innerHTML = '<p class="med-none">بندوّر…</p>';
+    load().then(function (idx) {
+      if (!current()) return;
+      var hits = pick(idx, v, 21);
+      box.innerHTML = results(hits.slice(0, 20)) + (hits.length > 20 ? '<p class="med-none">ظاهر أول 20 نتيجة. ضيف التركيز أو حجم العبوة عشان تحدد الصنف.</p>' : '');
+      if (hits.length >= 5) return;
+      // نضيف باقي السوق تحت نتايج الكتالوج من غير ما نشيل الرابط اللي عليه التركيز.
+      box.insertAdjacentHTML('beforeend', '<div class="med-rest"><p class="med-none">بنكمّل البحث في باقي السوق…</p></div>');
+      var tail = box.lastElementChild;
+      loadMore().then(function (more) {
+        if (!current()) return;
+        var rest = pick(more, v, 20 - hits.length);
+        tail.innerHTML = rest.length ? '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها:</p><ul>' + rest.map(moreRow).join('') + '</ul>'
+          : hits.length ? '' : '<p class="med-none">مش لاقيين الصنف ده — <a href="/delivery?mode=rx">صوّر الروشتة</a> أو <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">اسألنا على واتساب</a>.</p>';
+      }, function () {
+        if (current()) tail.innerHTML = retry('النتايج ناقصة. باقي أصناف السوق ماحمّلتش.');
+      });
+    }, function () { if (current()) box.innerHTML = retry('الكتالوج ماحمّلش. اتأكد من النت.'); });
+  }
+  function results(hits) {
+    return hits.length ? '<ul>' + hits.map(function (r) {
       return '<li><a href="/products/' + r[0] + '"><b>' + (r[1] ? esc(r[1]) : '<bdi dir="ltr">' + esc(r[2]) + '</bdi>') + '</b><span dir="ltr">' + esc(r[1] ? r[2] : String(r[3]).slice(0, 60)) + '</span><em>' +
         (r[5] ? (r[4] ? 'حوالي ' + esc(r[4]) + ' جنيه' : 'اسأل عن السعر') : esc(r[4]) + ' جنيه') + '</em></a></li>';
     }).join('') + '</ul>' : '';
-    if (rest && rest.length) html += '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها:</p><ul>' + rest.map(moreRow).join('') + '</ul>';
-    if (!html) html = rest ? '<p class="med-none">مش لاقيين الصنف ده — <a href="/delivery?mode=rx">صوّر الروشتة</a> أو <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">اسألنا على واتساب</a>.</p>' : '<p class="med-none">بندوّر…</p>';
-    box.innerHTML = html;
   }
-  var t;
-  q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 150); });
-  q.addEventListener('focus', load, { once: true });
+  q.addEventListener('input', function () {
+    clearResults();
+    if (q.value.trim().length >= 2) {
+      if (window.innerWidth < 641 && q.getBoundingClientRect().top > 90) q.scrollIntoView({ block: 'start' });
+      t = setTimeout(run, 80);
+    }
+  });
+  var find = document.getElementById('med-find');
+  if (find) find.addEventListener('click', function () { q.focus(); run(); });
+  q.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
+  // نستخدم القيمة اللي رجّعها المتصفح عند الرجوع من الصنف، من غير حفظ البحث في الرابط أو التخزين المحلي.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) return;
+    setTimeout(function () {
+      if (q.value.trim().length >= 2 && !box.firstChild && !revision) run();
+    }, 0);
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target.matches('[data-retry]')) { q.focus(); run(); }
+  });
+  q.closest('.med-search').addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    if (e.key === 'Escape' && box.firstChild) { e.preventDefault(); clearResults(); q.focus(); return; }
+    if (e.target === q && e.key === 'Enter') { e.preventDefault(); run(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var links = Array.from(box.querySelectorAll('li a')), i = links.indexOf(e.target);
+    if (!links.length || (i < 0 && e.target !== q)) return;
+    e.preventDefault();
+    (e.key === 'ArrowDown' ? links[Math.min(i + 1, links.length - 1)] : links[i - 1] || q).focus();
+  });
 })();

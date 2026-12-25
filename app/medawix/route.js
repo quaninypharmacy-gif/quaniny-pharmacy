@@ -29,7 +29,7 @@ export function GET() {
 <div id="dgres" class="med-results" aria-live="polite"></div>
 <p class="mw-tip">الاسم مش واضح؟ جرّب حروف متقطعة زي <button type="button" dir="ltr" data-try="a g m n 457">a g m n 457</button></p></div>
 <details class="mw-src"><summary><span>ابحث في <bdi>${N(all)}</bdi> صنف</span><u>مصادر الأسعار وتواريخها</u></summary><ul>
-<li>${N(items.length)} صنف بأسعار ${priceDate(meta.price_updated_at)}، من كتالوج صيدلية كوانيني.</li>${MARKET ? `
+<li>${N(items.length)} صنف بأسعار ${priceDate(meta.price_updated_at)}، من كتالوج صيدلية محلية.</li>${MARKET ? `
 <li>${N(marketItems.length)} صنف بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، من ${source} (${N(marketItems.filter((m) => m.date === freshDate).length)} منهم سعرهم متحدّث بتاريخ ${priceDate(freshDate)}). منهم ${N(off)} ملغي أو غير متوفر، موجودين للمعرفة بس.</li>
 <li>${N(moreItems.length)} دوا ومنتج عناية ومستلزمات بأسعار تقريبية بتاريخ ${priceDate(moreDate)}، من قوايم موزعين أدوية.</li>` : ''}</ul></details>
 </div></div>
