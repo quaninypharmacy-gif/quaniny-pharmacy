@@ -266,7 +266,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "دعم صحة المفاصل",
-   "price": 666,
+   "price": 765,
    "rx": false
   },
   {
@@ -994,7 +994,7 @@
    "strength": "60ML",
    "category": "Nasal Decongestant",
    "usage": "تخفيف احتقان الأنف والحساسية",
-   "price": 300,
+   "price": 350,
    "rx": false
   },
   {
@@ -3738,7 +3738,7 @@
    "strength": "400G",
    "category": "Infant Formula",
    "usage": "غذاء وحليب للرضع لعلاج المغص",
-   "price": 349,
+   "price": 394,
    "rx": false
   },
   {
@@ -11802,7 +11802,7 @@
    "strength": "50MG",
    "category": "Antifungal",
    "usage": "علاج الفطريات",
-   "price": 28,
+   "price": 179,
    "rx": false
   },
   {
@@ -12992,7 +12992,7 @@
    "strength": "100ML",
    "category": "Nasal care",
    "usage": "تنظيف الأنف",
-   "price": 220,
+   "price": 350,
    "rx": false
   },
   {
@@ -13916,7 +13916,7 @@
    "strength": "15G",
    "category": "Topical Corticosteroid and Antimicrobial",
    "usage": "علاج الالتهابات الجلدية المصحوبة بعدوى",
-   "price": 22,
+   "price": 42,
    "rx": false
   },
   {
@@ -15078,7 +15078,7 @@
    "strength": "",
    "category": "Dietary Supplement for Eyes",
    "usage": "مكمل غذائي لدعم صحة العين والنظر",
-   "price": 150,
+   "price": 200,
    "rx": false
   },
   {
@@ -16506,7 +16506,7 @@
    "strength": "50ML",
    "category": "Depigmenting Agent",
    "usage": "يستخدم لتفتيح البقع الداكنة والتصبغات في المناطق الحساسة وثنايا الجلد، مثل تحت الإبطين وبين الفخذين، وكذلك الكلف والنمش والتصبغات الناتجة عن حب الشباب أو بعد…",
-   "price": 190,
+   "price": 220,
    "rx": false
   },
   {
@@ -20594,7 +20594,7 @@
    "strength": "",
    "category": "Nutritional Supplement",
    "usage": "مكمل فيتامينات ب ومضاد أكسدة",
-   "price": 237,
+   "price": 296,
    "rx": false
   },
   {
@@ -21532,7 +21532,7 @@
    "strength": "50MG",
    "category": "Anticonvulsant",
    "usage": "علاج الصرع واضطراب ثنائي القطب",
-   "price": 60,
+   "price": 78,
    "rx": false
   },
   {
@@ -22358,7 +22358,7 @@
    "strength": "",
    "category": "Weight Loss",
    "usage": "المساعدة في سد الشهية وحرق الدهون",
-   "price": 375,
+   "price": 410,
    "rx": false
   },
   {
@@ -22498,7 +22498,7 @@
    "strength": "",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي للرجال",
-   "price": 320,
+   "price": 345,
    "rx": false
   },
   {
@@ -23828,7 +23828,7 @@
    "strength": "100ML",
    "category": "Nasal Decongestant",
    "usage": "تنظيف وترطيب الأنف",
-   "price": 270,
+   "price": 385,
    "rx": false
   },
   {
@@ -26544,7 +26544,7 @@
    "strength": "200ML",
    "category": "Topical Analgesic",
    "usage": "تسكين آلام العضلات والمفاصل",
-   "price": 395,
+   "price": 410,
    "rx": false
   },
   {
@@ -27846,7 +27846,7 @@
    "strength": "100G",
    "category": "Skin Protectant",
    "usage": "حماية وتلطيف الجلد",
-   "price": 80,
+   "price": 100,
    "rx": false
   },
   {
@@ -33376,7 +33376,7 @@
    "strength": "50G",
    "category": "Scar Treatment",
    "usage": "علاج وتقليل آثار الندبات وتفتيح البشرة",
-   "price": 42,
+   "price": 330,
    "rx": false
   },
   {
@@ -34804,7 +34804,7 @@
    "strength": "",
    "category": "Supplement",
    "usage": "تنشيط الجسم ومكمل غذائي",
-   "price": 599,
+   "price": 695,
    "rx": false
   },
   {
@@ -36456,7 +36456,7 @@
    "strength": "50MG",
    "category": "Beta Blocker",
    "usage": "علاج ارتفاع ضغط الدم",
-   "price": 29,
+   "price": 42,
    "rx": false
   },
   {
@@ -37324,7 +37324,7 @@
    "strength": "550MG",
    "category": "Antibiotic",
    "usage": "علاج إسهال المسافرين والاعتلال الدماغي الكبدي",
-   "price": 92,
+   "price": 163,
    "rx": false
   },
   {
@@ -42798,7 +42798,7 @@
    "strength": "30ml",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يعمل على دعم النمو العقلي والتركيز وصحة العين والمناعة لدى الأطفال.",
-   "price": 155,
+   "price": 175,
    "rx": false
   },
   {
@@ -48510,7 +48510,7 @@
    "strength": "",
    "category": "Probiotic",
    "usage": "مكمل غذائي يحتوي على بكتيريا نافعة وفيتامين د3 لدعم مناعة الجهاز التنفسي العلوي والجسم.",
-   "price": 320,
+   "price": 350,
    "rx": false
   },
   {
@@ -48608,7 +48608,7 @@
    "strength": "",
    "category": "Dietary Supplement",
    "usage": "دعم صحة المفاصل والغضاريف وتقليل التيبس والتهاب المفاصل وتحسين مرونة الحركة.",
-   "price": 650,
+   "price": 680,
    "rx": false
   },
   {
@@ -51268,7 +51268,7 @@
    "strength": "200mg",
    "category": "Analgesic / Anti-inflammatory",
    "usage": "يُستخدم لتخفيف الآلام والالتهابات المصاحبة لالتهاب المفاصل الروماتويدي، الفصال العظمي، والتهاب الفقار اللاصق.",
-   "price": 36,
+   "price": 52,
    "rx": false
   },
   {
@@ -54012,7 +54012,7 @@
    "strength": "5 mg",
    "category": "Antidiabetic (DPP-4 inhibitor)",
    "usage": "يُستخدم مع الحمية والرياضة لتحسين التحكم في سكر الدم لدى البالغين المصابين بداء السكري من النوع الثاني.",
-   "price": 267,
+   "price": 270,
    "rx": false
   },
   {
@@ -55384,7 +55384,7 @@
    "strength": "30 ml",
    "category": "",
    "usage": "",
-   "price": 65,
+   "price": 69.5,
    "rx": false
   },
   {
