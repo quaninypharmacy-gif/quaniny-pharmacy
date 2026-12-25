@@ -9534,7 +9534,7 @@
    "strength": "",
    "category": "Nutritional Supplement",
    "usage": "علاج التهابات المسالك البولية",
-   "price": 130,
+   "price": 180,
    "rx": false
   },
   {
@@ -14658,7 +14658,7 @@
    "strength": "10MG",
    "category": "Antihyperlipidemic",
    "usage": "علاج ارتفاع الكوليسترول",
-   "price": 54,
+   "price": 132,
    "rx": false
   },
   {
@@ -19628,7 +19628,7 @@
    "strength": "",
    "category": "Oral Rehydration",
    "usage": "علاج ومنع الجفاف الناتج عن الإسهال والقيء",
-   "price": 50,
+   "price": 40,
    "rx": false
   },
   {
@@ -20916,7 +20916,7 @@
    "strength": "30MG",
    "category": "NSAID",
    "usage": "تسكين آلام العضلات والمفاصل",
-   "price": 85,
+   "price": 98,
    "rx": false
   },
   {
@@ -22666,7 +22666,7 @@
    "strength": "",
    "category": "Prostatic Hyperplasia",
    "usage": "دعم صحة البروستاتا وتخفيف تضخمها الحميد",
-   "price": 410,
+   "price": 475,
    "rx": false
   },
   {
@@ -24990,7 +24990,7 @@
    "strength": "1%",
    "category": "Vasopressor",
    "usage": "علاج انخفاض ضغط الدم",
-   "price": 50,
+   "price": 67,
    "rx": false
   },
   {
@@ -29834,7 +29834,7 @@
    "strength": "60ML",
    "category": "Antiseptic",
    "usage": "مطهر للفم والحلق",
-   "price": 70,
+   "price": 79,
    "rx": false
   },
   {
@@ -30576,7 +30576,7 @@
    "strength": "100G",
    "category": "Topical Analgesic",
    "usage": "تسكين آلام العضلات",
-   "price": 149,
+   "price": 249,
    "rx": false
   },
   {
@@ -30926,7 +30926,7 @@
    "strength": "120ML",
    "category": "Skin Protectant",
    "usage": "تلطيف حكة وحساسية الجلد",
-   "price": 70,
+   "price": 80,
    "rx": false
   },
   {
@@ -32746,7 +32746,7 @@
    "strength": "120ML",
    "category": "Expectorant",
    "usage": "طرد البلغم وتهدئة السعال",
-   "price": 55,
+   "price": 75,
    "rx": false
   },
   {
@@ -35728,7 +35728,7 @@
    "strength": "10ML",
    "category": "Artificial Tears",
    "usage": "علاج جفاف العين الشديد",
-   "price": 360,
+   "price": 420,
    "rx": false
   },
   {
@@ -37464,7 +37464,7 @@
    "strength": "200MG",
    "category": "Antispasmodic",
    "usage": "علاج تشنجات القولون",
-   "price": 76.5,
+   "price": 123,
    "rx": false
   },
   {
@@ -38934,7 +38934,7 @@
    "strength": "",
    "category": "Bronchodilator + Corticosteroid",
    "usage": "علاج الربو وتوسيع الشعب الهوائية",
-   "price": 80,
+   "price": 94,
    "rx": false
   },
   {
@@ -38948,7 +38948,7 @@
    "strength": "100MCG/DOSE",
    "category": "Bronchodilator",
    "usage": "توسيع الشعب الهوائية وعلاج الربو",
-   "price": 72,
+   "price": 86,
    "rx": false
   },
   {
@@ -40012,7 +40012,7 @@
    "strength": "30G",
    "category": "Anti-acne",
    "usage": "للبشرة المعرضة لحب الشباب",
-   "price": 65,
+   "price": 85,
    "rx": false
   },
   {
@@ -41832,7 +41832,7 @@
    "strength": "100 mg",
    "category": "PDE5 inhibitor",
    "usage": "يستخدم لعلاج ضعف الانتصاب لدى الرجال.",
-   "price": 69,
+   "price": 63,
    "rx": false
   },
   {
@@ -48146,7 +48146,7 @@
    "strength": "500mg",
    "category": "Analgesic / Antipyretic",
    "usage": "مسكن للآلام الخفيفة إلى المتوسطة وخافض للحرارة، يُستخدم لتخفيف الصداع، وآلام الأسنان والعضلات، والأعراض المصاحبة لنزلات البرد والإنفلونزا.",
-   "price": 24,
+   "price": 28,
    "rx": false
   },
   {
@@ -49616,7 +49616,7 @@
    "strength": "5mg",
    "category": "Neuropathic Pain Agent",
    "usage": "يُستخدم لعلاج آلام الأعصاب الطرفية الناتجة عن اعتلال الأعصاب السكري وألم الأعصاب التابع للهربس.",
-   "price": 396,
+   "price": 138,
    "rx": false
   },
   {
@@ -50946,7 +50946,7 @@
    "strength": "",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يُستخدم لدعم صحة العين وقوة الإبصار وحمايتها من الإجهاد التأكسدي.",
-   "price": 297,
+   "price": 330,
    "rx": false
   },
   {
@@ -51324,7 +51324,7 @@
    "strength": "400mg",
    "category": "Analgesic / Anti-inflammatory",
    "usage": "مسكن للألم وخافض للحرارة ومضاد للالتهاب، يُستخدم لتخفيف ألم الأسنان، الصداع، آلام المفاصل والعضلات، وآلام الدورة الشهرية.",
-   "price": 48,
+   "price": 46,
    "rx": false
   },
   {
