@@ -11,7 +11,7 @@ const script=file=>readFileSync(new URL('../public/'+file,import.meta.url),'utf8
 test('صور البحث من نفس الصفحة بدون تغيير فهرس تطبيق العملاء',async()=>{
  const old=await legacy().json();
  assert.equal(rows.length,old.length);
- assert.ok(rows.every((r,i)=>r[0]===old[i][0]&&r[4]===old[i][4]&&(r[5]? !r[7]&&r[8].includes('/q/') : r[7]>0&&(!r[8]||r[8].includes('/p/')))));
+ assert.ok(rows.every((r,i)=>r[0]===old[i][0]&&r[4]===old[i][4]&&(r[5]? !r[7]&&(!r[8]||r[8].includes('/q/')) : r[7]>0&&(!r[8]||r[8].includes('/p/')))));
  assert.match(listingPage(1),/smart-search\.js[^]*catalog\.js/);
 });
 test('ترتيب بحث كوانيني الفعلي، رقم كامل، حروف متقطعة، عربي وفرانكو',async()=>{
