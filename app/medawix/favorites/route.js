@@ -18,9 +18,15 @@ export function GET() {
       <div class="mw-actions"><button type="button" data-refresh hidden>حدّث الرصد</button>
       <button type="button" data-seen hidden>قرأت التحديثات</button>
       <button type="button" data-notify hidden>فعّل إشعارات الجهاز</button></div>
+      <div id="mw-push" hidden>
+        <p>تحديث عام حتى والموقع مقفول</p>
+        <p class="dg-note">إشعار اختياري مرة في اليوم كحد أقصى عند وجود رصد جديد. ممكن التحديث ما يخصّش أصنافك. الأسماء والاختيارات بتفضل على جهازك.</p>
+        <button type="button" class="btn btn-outline" id="mw-subscribe">فعّل إشعار الخلفية العام</button>
+        <p role="status" id="mw-push-state"></p>
+      </div>
       <p data-support></p>
       <details><summary>التنبيهات بتشتغل إزاي؟</summary>
-        <p>بنراجع الرصد عند فتح الموقع أو الرجوع له. المتابعة من اليوم التالي بتوقيت القاهرة. إشعار الجهاز اختياري من المتصفحات الداعمة مرة يوميًا بحد أقصى عند وجود جديد، من غير اسم الدوا. مفيش إشعارات والموقع مقفول.</p>
+        <p>بنراجع الرصد عند فتح الموقع أو الرجوع له. المتابعة من اليوم التالي بتوقيت القاهرة. إشعار الجهاز اختياري من المتصفحات الداعمة مرة يوميًا بحد أقصى عند وجود جديد، من غير اسم الدوا. إشعار الخلفية العام له اختيار منفصل. على آيفون وآيباد من إصدار 16.4 ضيف الموقع للشاشة الرئيسية وافتحه منها. دعم الإشعار بيعتمد على المتصفح وإعدادات الجهاز.</p>
         <p>السعر من قائمة موزّع لنفس العبوة. النقص والوصول رصد في صيدلية واحدة. تنبيه عودة التوافر عند موزّع مش متاح حاليًا لعدم وجود رصد موثّق.</p>
         <p>إزالة الصنف من المفضلة بتوقف مراقبته. <a href="/privacy">الخصوصية</a></p>
       </details>
@@ -28,6 +34,6 @@ export function GET() {
     <section id="dgfav" aria-label="الأصناف المحفوظة"><div class="mw-fav0"><h2>لسه مفيش أصناف محفوظة</h2><p>ابحث فوق عن الصنف واضغط على القلب جنبه.</p></div></section>
     <p class="dg-note">محفوظة على المتصفح ده بس، ومش هتظهر على جهاز تاني. لو الجهاز مشترك، امسحها بعد ما تخلص.</p>
     </div>`,
-    scripts: '<script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>',
+    scripts: '<script src="/medawix-background.js" defer></script><script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>',
   }));
 }

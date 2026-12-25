@@ -71,7 +71,7 @@
     var now=today();
     var status=box.querySelector('[role=status]'), toggle=box.querySelector('[data-notify]');
     toggle.hidden=!count || !supported();
-    toggle.textContent=enabled()?'أوقف إشعارات الجهاز':'فعّل إشعارات الجهاز';
+    toggle.textContent=enabled()?'أوقف إشعارات الزيارة':'فعّل إشعارات الزيارة';
     toggle.setAttribute('aria-pressed',String(enabled()));
     box.querySelector('[data-seen]').hidden=!hits.length;
     box.querySelector('[data-refresh]').hidden=!fav.list().length;
@@ -164,7 +164,7 @@
           return '<label><input type="checkbox" value="'+k+'">'+kinds[k]+'</label>';
         }).join('')+'</fieldset><p data-previous></p><button type="button" data-stop hidden>إيقاف مراقبة الصنف</button></details></section>';
     },paint:paint,
-    changed:function(){if(read(key))save(config());sync();}
+    changed:function(){if(read(key))save(config());sync();window.dispatchEvent(new Event('mw-favorites'));}
   };
   window.addEventListener('storage',function(e){if(!e.key||[key,alerts,'mwFav1'].includes(e.key))sync();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
