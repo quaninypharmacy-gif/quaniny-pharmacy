@@ -178,3 +178,6 @@
 .mw .dg-jump{display:block}.mw .dg-jump:empty{display:none}
 @media(max-width:560px){.mw-head nav{gap:0}.mw .mw-brand img{width:116px}.mw .mw-head nav a{padding:0 6px}.mw .mw-head nav a.mw-favlink{width:40px;padding:0}#rx-count{margin-inline-start:4px}}
 @media(min-width:821px){.mw .dg-card:has(>.mw-heart){padding-inline-end:56px}}
+/* 26/12/2026 البلاغات وحالة حفظ المفضلة */
+.mw-form select{display:block;width:100%;max-width:100%;font:inherit;min-height:46px;background:white;border:1px solid #bfaaca;border-radius:10px;padding:6px;color:var(--ink)}
+.mw #mw-fav-note:not([hidden]){position:fixed;bottom:16px;inset-inline:12px;margin:auto;max-width:32rem;z-index:90;background:#fff3da;color:#57270d;border-radius:12px;padding:12px}

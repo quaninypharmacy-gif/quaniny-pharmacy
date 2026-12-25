@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { observations } from '../lib/medawix/price-history.mjs';
 import { insights } from '../lib/medawix/insights.mjs';
 import { GET } from '../app/medawix/insights/route.js';
 import { GET as guide } from '../app/medawix/data.json/route.js';
@@ -37,6 +38,19 @@ test('الصفحة من غير بيانات داخلية ولا أقسام فا�
   assert.doesNotMatch(html, /branch_id|supplier|\.db|stock|كوانيني|quaniny|ابن سينا|ibn ?sina|pharma ?overseas|فارما أوفرسيز|\/cart/i);
   assert.match(html, /https:\/\/medawix\.com\/insights/);
   assert.doesNotMatch(html, /undefined|NaN|<details/);
-  assert.equal((html.match(/<tr data-kind/g) || []).length, data.reduce((n, b) => n + b.changes.length, 0));
+  assert.equal((html.match(/<tr data-kind/g) || []).length, data.filter(b=>b.method==='snapshots').flatMap(b=>b.changes).filter(c=>c.slug).length);
   assert.doesNotMatch(insights([]), /<table/);
+});
+test('المقارنة مربوطة بنفس المصدر والكود والتركيز والشكل والعبوة ومفيش تكرار',()=>{
+ const before={source:'A',sku:'1',strength:'500 mg',form:'tab',pack:'10 tablets'};
+ const price={previous:20,current:15,slug:'demo-10',group:'drug',pack:'Example 500 mg 10 tablets',before,after:{...before}};
+ const batch={...data[0],period_start:'2026-12-21',changes:[price]};
+ const result=(p)=>observations([{...batch,changes:[p]}]);
+ for(const key of Object.keys(before))assert.equal(result({...price,after:{...before,[key]:'changed'}}).length,0);
+ for(const previous of [0,null,undefined,-1,15])assert.equal(result({...price,previous}).length,0);
+ assert.equal(result({...price,after:null}).length,0);
+ assert.equal(observations([batch,batch]).length,1);
+ assert.equal(observations([{...batch,method:'dated'}]).length,0);
+ const out=insights([batch]); assert.match(out,/data-kind="down"/); assert.match(out,/mi-direction/);
+ assert.doesNotMatch(out,/undefined|NaN|Infinity|سعر رسمي/);
 });

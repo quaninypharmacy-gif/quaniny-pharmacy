@@ -56,3 +56,6 @@
 .insights.mi-moves td:last-child{grid-column:auto;font-size:14px;color:inherit}
 .insights.mi-moves td:last-child:before{content:attr(data-label);display:block}
 }
+.insights .mi-age:not([hidden]){color:#783b0b;background:#fff5da;border-radius:10px;padding:10px 14px}
+.mi-tools{flex-wrap:wrap}
+@media(max-width:600px){.insights .mi-tools input{flex:1 0 100%}.insights .mi-tools select{flex:1;padding-inline:6px}}
