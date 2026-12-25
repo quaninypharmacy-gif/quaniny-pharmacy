@@ -49,7 +49,7 @@
       ours.forEach(function (d) { d.alts = d.ai.map(function (k) { return ours[k]; }); d.mk = []; });
       return new Promise(function (ok) { (function part(k) { // التجهيز على دفعات عشان الكتابة ماتهنجش
         ours.slice(k, k + 600).forEach(ENG.add); if (k + 600 < ours.length) return setTimeout(part, 0, k + 600);
-        DB = ours; ok(); loadMarket();
+        DB = ours; ok();
       })(0); });
     }).catch(function (e) { loading = null; throw e; }));
   }
@@ -163,6 +163,7 @@
     if (!DB) res.innerHTML = '<p class="med-none">بنجهّز الدليل…</p>';
     load().then(function () {
       if (dismissed || q.value.trim() !== v) return;
+      if (!MK) loadMarket();
       var r = ENG.search(v), hit = r.hits.map(function (h) { return h.x; }), found = hit.length, names = [], P = root.MwSearch.parse(v);
       if (!P.words.length && !P.nums.length) { res.innerHTML = ''; return; }
       if (r.near) hit.some(function (x) { if (names.indexOf(x.head) < 0) names.push(x.head); return names.length > 5; });
@@ -227,25 +228,63 @@
   function pick(i, quiet) { cur = i; if (window.track) track('guide_item', { source: DB[i].sup ? 'distributor' : DB[i].market ? 'market' : 'ours', photo: DB[i].img ? 1 : 0 }); // العدد والنوع بس، من غير اسم الصنف
      showAll = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }
 
+  // 25/12/2026 حالة البحث والروشتة في ذاكرة التبويب فقط. السجل بيشيل رقم ترتيب محلي.
+  var nav = [], currentStep = -1;
+  function showResults(entry) {
+    lastSearch = entry; cur = -1; panel.innerHTML = '';
+    q.value = entry.text; dismissed = false; clearTimeout(t);
+    q.scrollIntoView({ block: 'center' }); up(); search(entry.item);
+  }
+  function openResult(i) {
+    lastSearch = { text: q.value, item: i };
+    if (window.history && history.pushState) {
+      try {
+        var start = nav.push({ query: lastSearch }) - 1;
+        history.replaceState({ guideStep: start }, '', location.pathname + location.search);
+        currentStep = nav.push({ item: i, query: lastSearch }) - 1;
+        history.pushState({ guideStep: currentStep }, '');
+      } catch (_) { currentStep = -1; }
+    }
+    pick(i);
+  }
+  window.addEventListener('popstate', function (e) {
+    var entry = e.state && nav[e.state.guideStep];
+    if (!entry || !DB) return;
+    currentStep = e.state.guideStep;
+    if (entry.item == null) showResults(entry.query);
+    else { lastSearch = entry.query; pick(entry.item); }
+  });
+
+  function issue(l) {
+    if (l.bad || l.perDay < 0 || l.perDay > 50 || (l.perDay * 2) % 1) return 'راجع الكمية اليومية. الحد ٥٠ وبزيادات نصف وحدة.';
+    if (l.days < 0 || l.days > 365 || l.days % 1) return 'اكتب عدد أيام صحيح من ١ إلى ٣٦٥.';
+    if (!!l.days !== !!l.perDay) return 'كمّل الكمية اليومية وعدد الأيام، أو امسح الخانتين لحساب العلب يدويًا.';
+    return '';
+  }
   function lineHtml(l, k) {
     var d = DB[l.i], b = boxesOf(l, d), course = l.perDay > 0 && l.days > 0 && d.n, w = best(l, d), solid = d.n && !/^(مل|جم)$/.test(d.unit);
     return '<li data-k="' + k + '"><div class="dg-lt"><b>' + esc(d.ar) + '</b><button type="button" class="dg-x" data-del="' + k + '" aria-label="شيل ' + esc(d.ar) + '">شيل</button></div>' +
-      '<div class="dg-lr"><div class="dg-step" role="group" aria-label="عدد العلب"><button type="button" data-step="-1" aria-label="علبة أقل"' + (course || b <= 1 ? ' disabled' : '') + '>−</button><output>' + boxes(b) + '</output><button type="button" data-step="1" aria-label="علبة زيادة"' + (course ? ' disabled' : '') + '>+</button></div><strong>' + money(b * d.price) + '</strong></div>' +
+      '<p class="dg-warning" role="status"' + (issue(l) ? '' : ' hidden') + '>' + issue(l) + '</p>' +
+      '<div class="dg-lr"' + (issue(l) ? ' hidden' : '') + '><div class="dg-step" role="group" aria-label="عدد العلب"><button type="button" data-step="-1" aria-label="علبة أقل"' + (course || b <= 1 ? ' disabled' : '') + '>−</button><output>' + boxes(b) + '</output><button type="button" data-step="1" aria-label="علبة زيادة"' + (course ? ' disabled' : '') + '>+</button></div><strong>' + money(b * d.price) + '</strong></div>' +
       (solid ? '<div class="dg-dose"><label>كام ' + esc(d.unit) + ' فى اليوم<input type="number" inputmode="decimal" min="0" max="50" step="0.5" data-f="perDay" value="' + (l.perDay || '') + '"></label><label>كام يوم<input type="number" inputmode="numeric" min="0" max="365" step="1" data-f="days" value="' + (l.days || '') + '"></label></div>' : '') +
       (d.market ? '<p class="dg-note">سعر ' + dateOf(d) + '، للتقدير بس.</p>' : '') +
-      (w ? '<p class="dg-save">' + esc(w.alt.ar) + (w.boxes > 1 ? ' (' + boxes(w.boxes) + ')' : '') + ' بـ ' + money(w.cost) + '، أوفر ' + money(w.save) + ' <button type="button" data-swap="' + k + '" data-to="' + w.alt.i + '">احسب بيه</button></p>' : '') + '</li>';
+      (!issue(l) && w ? '<p class="dg-save">' + esc(w.alt.ar) + (w.boxes > 1 ? ' (' + boxes(w.boxes) + ')' : '') + ' بـ ' + money(w.cost) + '، أوفر ' + money(w.save) + ' <button type="button" data-swap="' + k + '" data-to="' + w.alt.i + '">احسب بيه</button></p>' : '') + '</li>';
   }
   // 25/12/2026 الحالة الفاضية بتترسم من السيرفر عشان الصفحة ماتنطش مع تحميل السكربت.
   var emptyRx = rx.innerHTML;
-  function drawRx() {
-    var jp = panel.querySelector('.dg-jump'); if (jp) jp.innerHTML = jump();
+  function summary() {
+    if (lines.some(issue)) return '<p class="dg-warning">الإجمالي هيظهر بعد مراجعة الخانات.</p>';
     var total = 0, low = 0;
     lines.forEach(function (l) { var d = DB[l.i], c = boxesOf(l, d) * d.price, w = best(l, d); total += c; low += w ? w.cost : c; });
+    return '<div class="dg-total"><span>الإجمالي</span><strong>' + money(total) + '</strong></div>' +
+      (low < total - 0.005 ? '<div class="dg-low"><span>بأرخص البدايل</span><strong>' + money(low) + '</strong></div><p class="dg-note">من الأصناف اللي سعرها محدّث بس. التبديل بموافقة الصيدلي أو الدكتور.</p>' : '');
+  }
+  function drawRx() {
+    var jp = panel.querySelector('.dg-jump'); if (jp) jp.innerHTML = jump();
     rx.classList.toggle('mw-empty', !lines.length);
     if (!lines.length) { rx.innerHTML = emptyRx; return; }
     rx.innerHTML = '<h2><svg class="mw-rx-icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard"/></svg>حساب الروشتة</h2><ul class="dg-lines">' + lines.map(lineHtml).join('') + '</ul>' +
-      '<div class="dg-total"><span>الإجمالي</span><strong>' + money(total) + '</strong></div>' +
-      (low < total - 0.005 ? '<div class="dg-low"><span>بأرخص البدايل</span><strong>' + money(low) + '</strong></div><p class="dg-note">من الأصناف اللي سعرها محدّث بس. التبديل بموافقة الصيدلي أو الدكتور.</p>' : '') +
+      '<div class="dg-summary" aria-live="polite">' + summary() + '</div>' +
       '<button type="button" class="btn btn-outline" data-clear>امسح الروشتة</button>' +
       '<p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس. مابنحفظش الروشتة.</p>' +
       '<button class="btn btn-outline" type="button" data-find>ضيف صنف تاني</button>';
@@ -254,12 +293,12 @@
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
     var g = function (a) { return b.getAttribute(a); };
     if (g('data-pick') != null) {
-      if (res.contains(b)) lastSearch = { text: q.value, item: +g('data-pick') };
-      pick(+g('data-pick'));
+      if (res.contains(b)) openResult(+g('data-pick'));
+      else pick(+g('data-pick'));
     }
     else if (g('data-back') != null && lastSearch) {
-      q.value = lastSearch.text; dismissed = false; clearTimeout(t);
-      q.scrollIntoView({ block: 'center' }); up(); search(lastSearch.item);
+      if (currentStep >= 0 && nav[currentStep].item != null && history.state && history.state.guideStep === currentStep) history.back();
+      else showResults(lastSearch);
     }
     else if (g('data-try') != null) { q.value = g('data-try'); runSearch(); }
     else if (g('data-retry') != null) {
@@ -295,16 +334,29 @@
     else if (g('data-step') != null) { var s = lines[+b.closest('li').getAttribute('data-k')]; s.boxes = Math.max(1, Math.min(99, s.boxes + +g('data-step'))); drawRx(); }
     else if (g('data-clear') != null) { lines = []; drawRx(); }
   });
-  rx.addEventListener('change', function (e) { // change مش input: عشان الخانة ماتتقفلش والزائر بيكتب
-    var f = e.target.getAttribute('data-f'); if (!f) return;
-    var k = +e.target.closest('li').getAttribute('data-k'), v = parseFloat(e.target.value), max = f === 'days' ? 365 : 50;
-    lines[k][f] = v > 0 ? Math.min(max, v) : 0;
-    setTimeout(function () { // بعد ما الـ focus يتنقل للخانة اللي بعدها، نرجّعه بعد إعادة الرسم
-      var a = document.activeElement, af = a && a.getAttribute && a.getAttribute('data-f'), ak = af && a.closest('li').getAttribute('data-k');
-      drawRx();
-      var n = af && rx.querySelector('li[data-k="' + ak + '"] [data-f="' + af + '"]'); if (n) n.focus();
-    }, 0);
-  });
+  function updateCourse(e) {
+    var input = e.target, field = input.getAttribute('data-f');
+    if (!field) return;
+    var row = input.closest('li'), k = +row.getAttribute('data-k'), line = lines[k];
+    line[field] = input.value === '' ? 0 : Number(input.value);
+    line.bad = Array.from(row.querySelectorAll('input')).some(function (el) {
+      var invalid = el.validity.badInput || (el.value !== '' && Number(el.value) <= 0);
+      el.setAttribute('aria-invalid', String(invalid || !el.validity.valid));
+      return invalid;
+    });
+    // حدّث الناتج فقط. ما نمسش خانة الكتابة أو مكان المؤشر أو كيبورد الموبايل.
+    var wrap = document.createElement('ul');
+    wrap.innerHTML = lineHtml(line, k);
+    var warning = row.querySelector('.dg-warning');
+    warning.textContent = issue(line); warning.hidden = !issue(line);
+    row.querySelector('.dg-lr').replaceWith(wrap.querySelector('.dg-lr'));
+    var old = row.querySelector('.dg-save'), saving = wrap.querySelector('.dg-save');
+    if (old) old.remove();
+    if (saving) row.appendChild(saving);
+    rx.querySelector('.dg-summary').innerHTML = summary();
+  }
+  rx.addEventListener('input', updateCourse);
+  rx.addEventListener('change', updateCourse);
   panel.addEventListener('error', function (e) { // صورة ماوصلتش ← تختفي هي وجملتها
     if (!e.target.classList.contains('dg-img')) return;
     var n = panel.querySelector('.dg-imgnote'); if (n) n.remove(); e.target.remove();
@@ -334,13 +386,14 @@
   // على الموبايل الكيبورد بياكل نص الشاشة: أول ما يكتب، خانة البحث تطلع لفوق والنتايج تبان
   function up() { if (window.innerWidth < 700 && q.value.trim().length > 1) { var y = q.getBoundingClientRect().top; if (y > 40) window.scrollBy(0, y - 12); } }
   q.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
-  // البيانات بتتحمّل بعد الصفحة على طول، عشان أول بحث يطلع فورًا (إلا لو الزائر مشغّل توفير البيانات)
-  if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { load().catch(function () {}); }, 200); // مش مع حدث load: خط أو عدّاد بطيء كان بيأخّرها
+  // 25/12/2026 نجهز الفهرس الصغير بس قبل الكتابة. ملفات السوق عند أول بحث أو رابط صنف.
+  if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { load().catch(function () {}); }, 200);
   // medawix.com/#slug — لينك صنف (من عندنا أو x-… من السوق، والأخير بيتفتح لما ملف السوق يوصل)
   function openHash() {
     var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var d = h && DB && DB.filter(function (x) { return x.slug === h; })[0]; if (d) { lastSearch = null; pick(d.i, true); }
   }
-  if (location.hash.length > 1) load().then(openHash).catch(function () {});
-  window.addEventListener('hashchange', function () { if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(openHash).catch(function () {}); });
+  function loadHash() { if (!MK) loadMarket(); openHash(); }
+  if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(loadHash).catch(function () {});
+  window.addEventListener('hashchange', function () { if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(loadHash).catch(function () {}); });
 })(typeof window !== 'undefined' ? window : globalThis);

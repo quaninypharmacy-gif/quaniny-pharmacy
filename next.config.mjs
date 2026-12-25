@@ -55,6 +55,8 @@ export default {
     ];
   },
   async rewrites() {
-    return { beforeFiles: [...mwRewrites, ...pages.map(({ file, clean }) => ({ source: clean, destination: file, missing: host(MW_HOST) }))] };
+    // 25/12/2026 نفس المحرك من مسار محايد في كتالوج الصيدلية.
+    return { beforeFiles: [...mwRewrites, { source: '/smart-search.js', destination: '/medawix-search.js' },
+      ...pages.map(({ file, clean }) => ({ source: clean, destination: file, missing: host(MW_HOST) }))] };
   },
 };

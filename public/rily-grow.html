@@ -252,7 +252,8 @@
     var m; try { m = JSON.parse(b.getAttribute('data-med')); } catch (_) { return; }
     var before = (typeof cartCount === 'function') ? cartCount() : 0;
     setTimeout(function () {
-      if (typeof addToCart === 'function' && typeof cartCount === 'function' && cartCount() === before) addToCart(m.id, m);
+      if (e.defaultPrevented) return;
+      if (typeof addToCart === 'function' && typeof cartCount === 'function' && cartCount() === before && addToCart(m.id, m) === false) return;
       location.href = '/cart';
     }, 650);
   });

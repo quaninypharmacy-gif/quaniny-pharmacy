@@ -67,7 +67,25 @@ function render(){
 }
 render();
 if(window.fetch)avGet(0).then(function(a){var n=avParse(a);if(n){cartAv=n;render();}}).catch(function(){});
-document.getElementById('items').addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b)return;var id=b.getAttribute('data-id'),a=b.getAttribute('data-a'),c=getCart(),q=0;for(var i=0;i<c.length;i++)if(c[i].id===id)q=c[i].q;setQty(id,a==='x'?0:a==='+'?q+1:q-1);render();});
+// 25/12/2026 بنحفظ رقم عشوائي بس. نفس المحاولة بتفضل ثابتة لو الرد ضاع أو الصفحة اتفتحت تاني.
+var pendingAttempt;
+function orderAttempt(){
+ if(pendingAttempt)return pendingAttempt;
+ try{pendingAttempt=localStorage.getItem('qAttempt')}catch(e){}
+ if(!/^[a-f0-9]{32}$/.test(pendingAttempt)){
+  pendingAttempt=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(n){return ('0'+n.toString(16)).slice(-2)}).join('');
+  try{localStorage.setItem('qAttempt',pendingAttempt)}catch(e){}
+ }
+ return pendingAttempt;
+}
+var limits='الطلب الواحد لحد ٤٠ صنف و٩٩ علبة لكل صنف. عدّل السلة عشان تأكد الطلب كامل.';
+document.getElementById('items').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-id]');if(!b||document.getElementById('send').disabled)return;
+ var id=b.getAttribute('data-id'),a=b.getAttribute('data-a'),c=getCart(),q=0;
+ for(var i=0;i<c.length;i++)if(c[i].id===id)q=c[i].q;
+ if(a==='+'&&q>=99){alert(limits);return}
+ setQty(id,a==='x'?0:a==='+'?q+1:q-1);render();
+});
 function showErr(m){var e=document.getElementById('err');e.textContent=m;e.style.display='';}
 document.getElementById('send').addEventListener('click',async function(){
  track('begin_checkout',{currency:'EGP',value:getCart().reduce(function(t,i){var p=P(i.id);return t+(p?p.price*i.q:0)},0)});
@@ -79,13 +97,20 @@ document.getElementById('send').addEventListener('click',async function(){
  var outN=cartOut();
  if(outN.length){showErr('شيل الأصناف الغير متوفرة الأول: '+outN.join('، '));return}
  var c=getCart(),items=[];
+ if(c.length>40||c.some(function(i){return !Number.isInteger(i.q)||i.q<1||i.q>99})){showErr(limits);return}
  // 26/11: id بيتبعت عشان السيرفر يفحص التوافر (الأسماء بس مكانتش تكفي)
  for(var i=0;i<c.length;i++){var p=P(c[i].id);if(p)items.push({id:p.id,name:p.name,qty:c[i].q,price:p.price})}
  if(!items.length){showErr('السلة فاضية.');return}
  btn.disabled=true;btn.textContent='جاري الإرسال...';
  try{
-  var r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:t,address:a,note:nt,items:items,src:(typeof orderSource==='function'?orderSource():null)})});
+  var retry=!!pendingAttempt;
+  try{retry=retry||!!localStorage.getItem('qAttempt')}catch(e){}
+  var r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attempt:orderAttempt(),retry:retry,name:n,phone:t,address:a,note:nt,items:items,src:(typeof orderSource==='function'?orderSource():null)})});
   var d=await r.json().catch(function(){return{}});
+  if(d.error==='cart_limits'||d.error==='check_order'){
+   btn.disabled=false;btn.textContent='تأكيد الطلب';
+   showErr(d.error==='cart_limits'?limits:'اتصل بينا على '+PHONE+' واذكر رقم الطلب '+d.orderNo+' قبل ما تحاول تاني.');return;
+  }
   // 26/11: السيرفر لقى صنف خلص بعد ما الصفحة اتفتحت ← نعلّمه فى السلة بدل رسالة خطأ عامة
   if(r.status===409&&d&&d.error==='out_of_stock'&&Array.isArray(d.out)){
    if(!cartAv)cartAv={out:{},checked:Date.now(),seq:0};
@@ -99,14 +124,22 @@ document.getElementById('send').addEventListener('click',async function(){
    showErr('الأصناف دي مبقتش موجودة على الموقع: '+(d.names||[]).join('، ')+'. شيلها وأكد الطلب تاني، أو اسألنا على واتساب.');return;
   }
   if(!r.ok||!d.ok)throw new Error((d&&d.error)||('http_'+r.status));
-  try{localStorage.removeItem('qcart')}catch(e){}
+  try{
+   if(JSON.stringify(c)===JSON.stringify(getCart()))localStorage.removeItem('qcart');
+   if(localStorage.getItem('qAttempt')===pendingAttempt)localStorage.removeItem('qAttempt');
+  }catch(e){}
   document.getElementById('ph').style.display='none';
-  track('purchase',{transaction_id:d.orderNo,currency:'EGP',value:d.total});
+  try{track('purchase',{transaction_id:d.orderNo,currency:'EGP',value:d.total})}catch(e){}
   document.querySelector('section .wrap').innerHTML='<div class="receipt"><div class="tick">✓</div><h2>تم استلام طلبك</h2><p>فريق الصيدلية هيراجعه ويتصل بيك لتأكيد الموعد.</p><div class="no">'+d.orderNo+'</div><div class="meta">الإجمالي: <b>'+(d.estimated?'حوالي ':'')+d.total+' جنيه</b></div>'+(d.estimated?'<p>السعر النهائي والتوفر هنأكدهم معاك فى المكالمة.</p>':'')+'<span class="cod">الدفع عند الاستلام</span><p style="margin-top:22px"><a href="/products">ارجع للمنتجات</a></p></div>';
+  if(d.contactRequired||d.replay){
+   document.querySelector('.receipt p').textContent=d.contactRequired?'طلبك محفوظ، لكن الإشعار موصلش للصيدلية. اتصل بينا برقم الطلب ده، من غير ما تعيد الطلب.':'الطلب ده متسجل بالفعل. لو محدش كلمك اتصل بينا برقم الطلب ده.';
+   var contact=document.createElement('a');contact.href='tel:'+PHONE;contact.className='btn btn-solid';contact.textContent='اتصل بالصيدلية '+PHONE;
+   document.querySelector('.receipt .no').after(contact);
+  }
   updateBadge();
  }catch(e){
   btn.disabled=false;btn.textContent='تأكيد الطلب';
-  showErr('معلش، حصلت مشكلة في الإرسال ('+(e.message||'')+'). حاول تاني أو اتصل بينا على '+PHONE+'.');
+  showErr('مقدرناش نأكد وصول الطلب. سيب بياناتك زي ما هي وحاول تاني بنفس السلة، أو اتصل بينا على '+PHONE+'.');
  }
 });
 </script>

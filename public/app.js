@@ -128,6 +128,10 @@ function saveCart(c) { try { localStorage.setItem('qcart', JSON.stringify(c)); }
 function cartCount() { var c = getCart(), n = 0; for (var i = 0; i < c.length; i++) n += c[i].q; return n; }
 function addToCart(id, med) {
   var c = getCart(), f = false;
+  // 25/12/2026 حدود الطلب بتتراجع قبل الإضافة وعند التأكيد وعلى السيرفر.
+  var existing = c.find(function (x) { return x.id === id; });
+  if (existing && existing.q >= 99) { alert('الحد الأقصى ٩٩ علبة من الصنف في الطلب الواحد.'); return false; }
+  if (!existing && c.length >= 40) { alert('الطلب الواحد لحد ٤٠ صنف. أكّد الطلب الحالي الأول.'); return false; }
   for (var i = 0; i < c.length; i++) { if (c[i].id === id) { c[i].q++; f = true; } }
   if (!f) c.push(med ? { id: id, q: 1, n: med.n, p: med.p, u: med.u, i: med.i } : { id: id, q: 1 });
   saveCart(c);
