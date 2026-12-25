@@ -89,7 +89,7 @@
   function save(l) {
     try {
       if(l.length) localStorage.setItem('mwFav1',JSON.stringify(l)); else localStorage.removeItem('mwFav1');
-      notify(''); mark(list()); return true;
+      notify(''); mark(list()); if(window.mwWatch) window.mwWatch.changed(); return true;
     } catch(e) { notify('المتصفح ماقدرش يحفظ التغيير. راجع المساحة أو إعدادات التخزين.'); return false; }
   }
   window.mwFav={list:list,has:function(s){return list().indexOf(s)>=0;},clear:function(){return save([]);},

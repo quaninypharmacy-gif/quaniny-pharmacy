@@ -25,7 +25,15 @@
     var l = d.alts.concat(d.mk).filter(function (x) { if (x === d || seen[x.i]) return false; seen[x.i] = 1; return true; });
     return plain ? l : l.sort(function (a, b) { var x = u(a), y = u(b); return !!a.market - !!b.market || (x === y ? a.price - b.price : x - y); });
   }
-  var calc = { boxesOf: boxesOf, best: best, altsOf: altsOf };
+  // 26/12/2026 الحساب بالقروش من سعر العلبة، مابنضربش سعر قرص متقرّب.
+  function quote(d, need) {
+    if (!Number.isInteger(need) || need<1 || need>9999 || !Number.isInteger(d.n) || d.n<1 ||
+        d.market || d.sensitive || !Number.isFinite(d.price) || d.price<=0) return null;
+    var boxes=Math.ceil(need/d.n), cents=Math.round(d.price*100);
+    if(!cents)return null;
+    return {boxes:boxes, spare:boxes*d.n-need, total:boxes*cents, each:cents/d.n};
+  }
+  var calc = { quote:quote, boxesOf: boxesOf, best: best, altsOf: altsOf };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calc; return; }
   root.MedawixCalc = calc;
   if (!root.document) return;
@@ -48,6 +56,13 @@
       ourDate = dmy(j.date);
       var ours = j.rows.map(function (r, i) {
         return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', use: j.uses[r[8]] || '', ai: r[9] };
+      });
+      var profiles=j.compare||{}, byCode=new Map(ours.map(function(d){return [d.cid,d];}));
+      ours.forEach(function(d){
+        var profile=profiles[d.cid.slice(1)];
+        if(!profile)return;
+        d.identity=profile[0];
+        d.peers=profile[1].map(function(id){return byCode.get('m'+id);}).filter(Boolean);
       });
       ours.forEach(function (d) { d.alts = d.ai.map(function (k) { return ours[k]; }); d.mk = []; });
       return new Promise(function (ok) { (function part(k) { // التجهيز على دفعات عشان الكتابة ماتهنجش
@@ -229,6 +244,36 @@
       rows.map(function(r){return '<p>من ' + dmy(r[1]) + ' إلى ' + dmy(r[2]) + ' · السعر السابق ' + money(r[3]) + ' والجديد '+money(r[4])+'</p>';}).join('') +
       '<p class="dg-note">تاريخ الرصد في قائمة الموزّع، مش تاريخ سريان رسمي.</p></details>';
   }
+  function comparePanel(d) {
+    if (d.care) return '';
+    var intro='<details class="mw-tool mw-compare"><summary>قارن التكلفة <small dir="ltr">Medawix Compare</small></summary>';
+    if (!d.peers || !d.peers.length) return intro+
+      '<p>مفيش عبوات مستوفية كل شروط المقارنة للصنف ده حاليًا. بنحتاج بيانات كل مادة وتركيزها والشكل وطريقة الاستخدام والتحرّر وعدد الوحدات والسعر.</p></details>';
+    return intro+'<p>أقراص بالفم · التركيز لكل قرص</p><bdi dir="ltr">'+esc(d.identity)+'</bdi>'+
+      '<label for="mw-units">العدد المطلوب من الأقراص</label><input id="mw-units" dir="ltr" inputmode="numeric" maxlength="5" value="'+d.n+'">'+
+      '<p class="dg-note">الترتيب بسعر القرص. الإجمالي لعلب كاملة تغطّي العدد المطلوب، والفرق عن الصنف المفتوح.</p>'+
+      '<div id="mw-costs" aria-live="polite">'+costRows(d,d.n)+'</div>'+
+      '<p>سعر تقريبي من كتالوج صيدلية محلية بتاريخ <bdi>'+esc(ourDate)+'</bdi>. المقارنة للتكلفة فقط، ومابتثبتش التكافؤ الحيوي. راجع الصيدلي والدكتور قبل أي تغيير.</p></details>';
+  }
+  function costRows(d,need) {
+    var ref=quote(d,need);
+    if(!ref)return '<p role="alert">اكتب عدد صحيح من 1 إلى 9999.</p>';
+    return [d].concat(d.peers).filter(function(a){return a.identity===d.identity && quote(a,need);})
+      .sort(function(a,b){return quote(a,need).each-quote(b,need).each || a.price-b.price || a.i-b.i;})
+      .map(function(a){
+        var c=quote(a,need),diff=ref.total-c.total;
+        var label=a===d?'الصنف المفتوح':diff===0?'نفس التكلفة':(diff>0?'توفير ':'زيادة ')+money(Math.abs(diff)/100);
+        return '<article'+(a===d?' class="mw-ref"':'')+'><strong>'+esc(a.ar)+'</strong><bdi dir="ltr">'+esc(a.en)+'</bdi>'+
+          '<p>العلبة '+money(a.price)+' · '+a.n+' قرص · القرص '+money(c.each/100)+'</p>'+
+          '<b>'+c.boxes+' × علبة = '+money(c.total/100)+'</b> · '+label+
+          (c.spare?'<p>زيادة عن العدد المطلوب '+c.spare+' قرص</p>':'')+'</article>';
+      }).join('');
+  }
+  panel.addEventListener('input',function(e){
+    if(e.target.id!=='mw-units' || cur<0)return;
+    var raw=e.target.value.trim().replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15;});
+    $('mw-costs').innerHTML=costRows(DB[cur],/^\d+$/.test(raw)?Number(raw):0);
+  });
   function draw() {
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = altsOf(d);
@@ -237,7 +282,7 @@
       (d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (alts.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">' + (d.old ? 'السعر اللي عندنا للصنف ده قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. السعر الأكيد هو المطبوع على العلبة.</p>' : '<p class="dg-note">سعر ' + ourDate + '.</p>') +
       priceLog(d) + (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
       '' + (d.st || d.old ? '' : '<div class="dg-act"><button type="button" class="btn btn-solid" data-add="' + d.i + '">ضيف لحساب الروشتة</button></div>') + '<details class="mw-rep"><summary>بلّغ عن سعر أو معلومة غلط</summary>' + mwForm({ kind: 'price', item: d.en && d.en !== d.ar ? d.ar + ' | ' + d.en : d.ar, slug: d.slug, label: 'إيه التصحيح ومصدره؟', hint: 'مثال: السعر على العلبة 120 جنيه' }) + '</details><p class="dg-note"><a href="https://www.edaegypt.gov.eg/en/about-us/home-page-services/home-page-services/reporting-side-effects/" target="_blank" rel="noopener noreferrer">بلّغ هيئة الدواء المصرية عن أثر جانبي</a></p>' + (d.img && d.market ? '<p class="dg-note dg-imgnote">الصورة للتوضيح، وشكل العلبة ممكن يختلف.</p>' : '') + '<p class="dg-jump">' + jump() + '</p></div>' +
-      '<div id="dg-alternatives"></div>';
+      comparePanel(d) + '<div id="dg-alternatives"></div>';
     if (lastSearch) panel.insertAdjacentHTML('afterbegin', '<button class="mw-back" type="button" data-back>رجوع لنتايج البحث</button>');
     drawAlternatives(alts);
   }
@@ -358,7 +403,7 @@
     else if (g('data-fav') != null) {
       var on = root.mwFav.toggle(g('data-fav'));
       document.querySelectorAll('[data-fav]').forEach(function (h) { if (h.getAttribute('data-fav') === g('data-fav')) markHeart(h, on); });
-      if (fav && !fav.contains(b)) drawFav(); // من القايمة نفسها القلب بيفضى والصنف بيفضل مكانه، عشان الضغطة الغلط ترجع
+      if (fav && (!fav.contains(b) || !on)) drawFav(); // 26/12/2026 إزالة الصنف توقف المراقبة كمان.
     }
     else if (g('data-favclear') != null) {
       if (!b.armed) { b.armed = true; b.textContent = 'اضغط تاني عشان تمسح الكل'; setTimeout(function () { b.armed = false; b.textContent = 'امسح المفضلة'; }, 4000); return; }
@@ -489,8 +534,9 @@
         return '<li><div><b dir="ltr">' + esc(slug.replace(/^[xs]-/, '').replace(/-/g, ' ')) + '</b><span>' + (MK === 'ready' ? 'مابقاش فى الدليل' : MK === 'partial' ? 'السعر ماحمّلش. <button type="button" data-retry>جرّب تاني</button>' : 'بنجهّز السعر…') + '</span></div>' + h + '</li>';
       }
       return '<li>' + thumb(d) + '<div><a href="/#' + encodeURIComponent(d.slug) + '"' + ltr(d) + '>' + esc(d.ar) + '</a>' + (d.en && d.en !== d.ar ? '<span dir="ltr">' + esc(d.en) + '</span>' : '') +
-        '<span>' + (noPrice(d) ? (d.st ? ST[d.st] : 'من غير سعر') : 'سعر ' + dateOf(d) + (d.market ? '، تقريبي' : '')) + '</span></div><em>' + (noPrice(d) ? '' : money(d.price)) + '</em>' + h + '</li>';
+        '<span>' + (noPrice(d) ? (d.st ? ST[d.st] : 'من غير سعر') : 'سعر ' + dateOf(d) + (d.market ? '، تقريبي' : '')) + '</span></div><em>' + (noPrice(d) ? '' : money(d.price)) + '</em>' + h + (root.mwWatch ? root.mwWatch.row(esc(slug)) : '') + '</li>';
     }).join('') + '</ul><button type="button" class="btn btn-outline" data-favclear>امسح المفضلة</button>';
+    if(root.mwWatch)root.mwWatch.paint();
   }
   var favEmpty = fav ? fav.innerHTML : '';
   // 26/12/2026 مفيش تحميل للأسعار لقائمة فاضية. ملفات السوق عند وجود معرّف محتاجها فقط.
