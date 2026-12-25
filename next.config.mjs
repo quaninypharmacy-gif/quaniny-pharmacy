@@ -21,7 +21,7 @@ const pages = htmlFiles(PUBLIC).map((file) => ({ file, clean: cleanOf(file) }));
 // medawix.localhost = التجربة على الجهاز
 const MW = 'https://medawix.com', MW_HOST = 'medawix\\.(?:com|localhost)';
 const host = (value) => [{ type: 'host', value }];
-const mwRewrites = [['/', ''], ['/insights', '/insights'], ['/calculator', '/calculator'], ['/about', '/about'], ['/contact', '/contact'], ['/privacy', '/privacy'], ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml']]
+const mwRewrites = [['/', ''], ['/insights', '/insights'], ['/calculator', '/calculator'], ['/favorites', '/favorites'], ['/about', '/about'], ['/contact', '/contact'], ['/privacy', '/privacy'], ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml']]
   .map(([source, to]) => ({ source, has: host(MW_HOST), destination: '/medawix' + to }));
 
 /** @type {import('next').NextConfig} */
@@ -33,13 +33,13 @@ export default {
       // 🆕 24/12/2026 medawix.com موقع لوحده من نفس الريبو. الترتيب مهم: قواعد Medawix الأول.
       { source: '/:path*', has: host('www\\.medawix\\.com'), destination: `${MW}/:path*`, permanent: true },
       { source: '/medawix', has: host(MW_HOST), destination: '/', permanent: true },
-      { source: '/medawix/:page(about|contact|privacy|insights|calculator)', has: host(MW_HOST), destination: '/:page', permanent: true },
+      { source: '/medawix/:page(about|contact|privacy|insights|calculator|favorites)', has: host(MW_HOST), destination: '/:page', permanent: true },
       // أي صفحة من موقع الصيدلية (سلة، منتجات، تأمين، api…) مش موجودة على medawix.com، ماعدا بلاغات Medawix
-      { source: '/:path((?!api/medawix-report$|medawix/|assets/|_next/|(?:about|contact|privacy|insights|calculator)$|[^/]+\\.(?:css|js|txt|xml|ico)$).+)', has: host(MW_HOST), destination: '/', permanent: false },
+      { source: '/:path((?!api/medawix-report$|medawix/|assets/|_next/|(?:about|contact|privacy|insights|calculator|favorites)$|[^/]+\\.(?:css|js|txt|xml|ico)$).+)', has: host(MW_HOST), destination: '/', permanent: false },
       // 🆕 24/12/2026 قرار الصيدلي: مفيش تحويل من كوانيني لـ Medawix. الروابط القديمة تروح على المنتجات. مؤقت (307) عن قصد: القرار اتغير مرتين فى يوم.
       // ملفات البيانات (/medawix/*.json) سايبينها عشان صفحة قديمة مفتوحة ماتقفش.
       { source: '/medawix', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
-      { source: '/medawix/:page(about|contact|privacy|insights|calculator)', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
+      { source: '/medawix/:page(about|contact|privacy|insights|calculator|favorites)', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
       { source: '/drug-guide', has: host('(?:www\\.)?quaniny\\.com'), destination: '/products', permanent: false },
       ...pages.map(({ file, clean }) => ({ source: file, destination: clean, permanent: true })),
       // 🆕 10/11/2026: /products بقت فهرس كل الأصناف (route handler) — صفحتا العناية القديمتين اتشالوا

@@ -15,10 +15,11 @@ test('الحاسبة صفحة لوحدها، ومفيش حساب روشتة فى
 
 test('القايمة فى تخزين التبويب بس، من غير سعر ولا اسم مريض', () => {
   const src = readFileSync('public/medawix.js', 'utf8'), guide = readFileSync('public/drug-guide.js', 'utf8');
-  assert.doesNotMatch(src + guide, /localStorage/);
+  assert.doesNotMatch(guide, /localStorage|sessionStorage/);
+  assert.deepEqual([...src.matchAll(/localStorage\.setItem\('(\w+)'/g)].map((m) => m[1]), ['mwFav1']);
   const box = {}, el = { textContent: '', className: '' };
   const window = { addEventListener() {} };
-  vm.runInNewContext(src.slice(src.indexOf('/* 25/12/2026 معرّف')), { window, document: { getElementById: () => el }, sessionStorage: { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; }, removeItem: (k) => { delete box[k]; } }, JSON, Array, Number });
+  vm.runInNewContext(src.slice(src.indexOf('/* 25/12/2026 معرّف'), src.indexOf('/* 25/12/2026 المفضلة')), { window, document: { getElementById: () => el }, sessionStorage: { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; }, removeItem: (k) => { delete box[k]; } }, JSON, Array, Number });
   window.mwRx.write([{ slug: 'a', boxes: 2, perDay: 0, days: 0 }]);
   assert.equal(el.textContent, 1); assert.equal(window.mwRx.read()[0].boxes, 2);
   assert.doesNotMatch(guide, /lines\.push\(\{[^}]*price/);

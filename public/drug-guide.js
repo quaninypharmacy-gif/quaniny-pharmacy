@@ -31,7 +31,7 @@
   if (!root.document) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('dgq'), res = $('dgres'), panel = $('dgitem'), rx = $('dgrx');
+  var q = $('dgq'), res = $('dgres'), panel = $('dgitem'), rx = $('dgrx'), fav = $('dgfav');
   if (!q) return;
   var DB = null, loading = null, MK = null, ourDate = '', mkDate = '', mkDate2 = '', cur = -1, lines = root.mwRx.read(), showAll = false, at = {};
   var ST = ['', 'غير متوفر فى السوق', 'لسه مانزلش السوق', 'ملغي', 'مستورد غير مسجل فى مصر']; // حالة صنف السوق، من الملف
@@ -90,6 +90,7 @@
   function refresh() {
     if (!dismissed && q.value.trim().length > 1) search();
     if (cur >= 0) drawAlternatives(); else if (!q.value.trim()) openHash();
+    if (fav && favWaiting) drawFav();
     if (waiting) keepFocus(drawRx); // السعر وصل وفيه صنف مستنيه
   }
   function addFile(name, j, done) {
@@ -137,19 +138,21 @@
     var a = n ? '<i class="mw-n">' + n + ' ' + (n > 10 ? 'بديل' : n > 2 ? 'بدايل' : n === 2 ? 'بديلين' : 'بديل') + '</i>' : '';
     return '<span' + (x.market ? '' : ' dir="ltr"') + '>' + (x.market ? (x.st ? '<i class="dg-st">' + ST[x.st] + '</i>' : (x.old ? 'من غير سعر' : 'سعر تقريبي') + (x.care && !x.sup ? '، عناية وتجميل' : '')) : esc(x.en)) + '</span>' + a;
   }
-  // 25/12/2026 «+» جنب كل نتيجة ليها سعر: يضيف للروشتة من غير ما يفتح الصنف. فى صفحة الحاسبة الضغط على الصنف نفسه بيضيفه
-  function plus(x) {
-    if (rx || noPrice(x)) return '';
-    var on = lines.some(function (l) { return l.slug === x.slug; });
-    return '<button type="button" class="mw-plus' + (on ? ' on' : '') + '" data-add="' + x.i + '" aria-label="' + (on ? 'موجود فى روشتتي، افتحها' : 'ضيف ' + esc(x.ar) + ' للروشتة') + '">' + (on ? '✓' : '+') + '</button>';
+  // 25/12/2026 قرار الصيدلي: قلب صغير بس جنب كل صنف (مفيش «+»). بيحفظ فى المفضلة على الجهاز، ومالوش علاقة بحساب الروشتة
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2z"/></svg>';
+  function heart(x) {
+    if (rx) return '';
+    var on = root.mwFav.has(x.slug);
+    return '<button type="button" class="mw-heart' + (on ? ' on' : '') + '" data-fav="' + esc(x.slug) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'شيل من المفضلة' : 'احفظ فى المفضلة') + '">' + HEART + '</button>';
   }
+  function markHeart(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'شيل من المفضلة' : 'احفظ فى المفضلة'); }
   function word(h) { return /^[a-z]/.test(h) ? h[0].toUpperCase() + h.slice(1) : h; }
   // 🆕 24/12/2026 طلب الصيدلي: أول نتيجة تطلع ومعاها أرخص البدايل بأسعارها على طول، من غير ما يفتح الصنف
   function topHit(x, alts) {
     var few = alts.slice(0, 6);
-    return '<li class="mw-top"><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, 0) + '<em>' + rowPrice(x) + '</em></button>' + plus(x) +
+    return '<li class="mw-top"><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, 0) + '<em>' + rowPrice(x) + '</em></button>' + heart(x) +
       (few.length ? '<p class="mw-alt-h">' + (x.sensitive ? 'أسماء تانية بنفس المادة. الدوا ده مايتبدّلش من غير الدكتور' : 'البدايل بنفس المادة والتركيز والشكل') + '</p><ul class="mw-alts">' + few.map(function (a) {
-        return '<li><button type="button" data-pick="' + a.i + '">' + title(a) + (a.market ? '<span>سعر تقريبي</span>' : '<span dir="ltr">' + esc(a.en) + '</span>') + '<em>' + rowPrice(a) + '</em></button>' + plus(a) + '</li>'; }).join('') + '</ul>' +
+        return '<li><button type="button" data-pick="' + a.i + '">' + title(a) + (a.market ? '<span>سعر تقريبي</span>' : '<span dir="ltr">' + esc(a.en) + '</span>') + '<em>' + rowPrice(a) + '</em></button>' + heart(a) + '</li>'; }).join('') + '</ul>' +
         (alts.length > few.length ? '<button type="button" class="mw-all" data-pick="' + x.i + '">كل البدايل (' + alts.length + ')</button>' : '') : '') + '</li>';
   }
   // 25/12/2026: ترتيب النتايج بيتغيّر مع كل ملف. نرجع لنفس الصنف ونفس نوع الزر، مش رقم السطر.
@@ -185,7 +188,7 @@
         var label = k && suggested && !r.hits[k - 1].suggestion ? '</ul><p class="med-none">اقتراحات لأسماء قريبة في الكتابة فقط. راجع الاسم والتركيز.</p><ul>' : '';
         // أثناء كتابة جزء من الاسم ما نحطش قائمة بدائل بين العبوات المطابقة.
         if (!k) return topHit(x, suggested || r.hits[k].tier > 0 || !P.words.length ? [] : altsOf(x));
-        return label + '<li><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, suggested ? 0 : altsOf(x, true).length) + '<em>' + rowPrice(x) + '</em></button>' + plus(x) + '</li>';
+        return label + '<li><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, suggested ? 0 : altsOf(x, true).length) + '<em>' + rowPrice(x) + '</em></button>' + heart(x) + '</li>';
       }
       res.innerHTML = hit.length ? (r.near ? '<div class="mw-near"><p>أقرب أسماء للي كتبته. راجعها على الروشتة قبل الصرف.</p>' + (names.length > 1 ? '<div class="mw-chips">' + names.map(function (n) { return '<button type="button" dir="ltr" data-try="' + esc((n + ' ' + P.nums.join(' ')).trim()) + '">' + esc(word(n)) + '</button>'; }).join('') + '</div>' : '') + '</div>' : '') +
         '<ul>' + hit.map(option).join('') + '</ul>' + (found > hit.length ? '<p class="med-none">ظاهر ' + hit.length + ' من ' + found.toLocaleString('en-US') + ' نتيجة. اكتب الاسم أدق أو ضيف التركيز.</p>' : '') : MK === 'loading' ? '<p class="med-none">بنكمّل البحث…</p>' : '<div class="mw-miss"><p class="med-none">الصنف ده مش فى الدليل دلوقتي. جرّب الاسم بالإنجليزي أو المادة الفعالة، أو ابعتلنا اسمه نضيفه.</p>' + mwForm({ kind: 'missing', label: 'اسم الصنف وتركيزه', hint: 'مثال: الاسم، 500 مجم، 20 قرص', value: v }) + '</div>';
@@ -217,7 +220,7 @@
   function draw() {
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = altsOf(d);
-    panel.innerHTML = '<div class="dg-card">' + (d.img ? '<img class="dg-img' + (d.frame ? ' mw-frame' : '') + '" src="' + esc(d.img) + '" width="300" height="300" alt="' + esc(d.ar) + '" decoding="async">' : '') + '<h2 tabindex="-1" id="dgname"' + ltr(d) + '>' + esc(d.ar) + '</h2><p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
+    panel.innerHTML = '<div class="dg-card">' + (d.img ? '<img class="dg-img' + (d.frame ? ' mw-frame' : '') + '" src="' + esc(d.img) + '" width="300" height="300" alt="' + esc(d.ar) + '" decoding="async">' : '') + '<h2 tabindex="-1" id="dgname"' + ltr(d) + '>' + esc(d.ar) + '</h2>' + heart(d) + '<p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
       (d.st === 4 || d.old ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) ? '<span>' + per(d) + '</span>' : '') + '</div>') +
       (d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (alts.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">' + (d.old ? 'السعر اللي عندنا للصنف ده قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. السعر الأكيد هو المطبوع على العلبة.</p>' : '<p class="dg-note">سعر ' + ourDate + '.</p>') +
       (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
@@ -334,9 +337,19 @@
     var g = function (a) { return b.getAttribute(a); };
     if (g('data-pick') != null) {
       if (rx && b.className === 'mw-all') location.href = '/#' + encodeURIComponent(DB[+g('data-pick')].slug);
+      else if (fav && res.contains(b)) location.href = '/#' + encodeURIComponent(DB[+g('data-pick')].slug);
       else if (rx) addToRx(DB[+g('data-pick')]);
       else if (res.contains(b)) openResult(+g('data-pick'));
       else pick(+g('data-pick'));
+    }
+    else if (g('data-fav') != null) {
+      var on = root.mwFav.toggle(g('data-fav'));
+      document.querySelectorAll('[data-fav]').forEach(function (h) { if (h.getAttribute('data-fav') === g('data-fav')) markHeart(h, on); });
+      if (fav && !fav.contains(b)) drawFav(); // من القايمة نفسها القلب بيفضى والصنف بيفضل مكانه، عشان الضغطة الغلط ترجع
+    }
+    else if (g('data-favclear') != null) {
+      if (!b.armed) { b.armed = true; b.textContent = 'اضغط تاني عشان تمسح الكل'; setTimeout(function () { b.armed = false; b.textContent = 'امسح المفضلة'; }, 4000); return; }
+      root.mwFav.clear(); drawFav(); q.focus({ preventScroll: true });
     }
     else if (g('data-back') != null && lastSearch) {
       if (currentStep >= 0 && nav[currentStep].item != null && history.state && history.state.guideStep === currentStep) history.back();
@@ -358,14 +371,12 @@
       var i = +g('data-add'), have = lines.filter(function (l) { return l.slug === DB[i].slug; })[0];
       // 25/12/2026 لما الجرعة هي اللي بتحسب العلب، ما نزودش عداد مخفي يظهر لو الزائر مسح المدة.
       var message = 'اتضاف ✓';
-      if (have && b.classList.contains('mw-plus')) { location.href = '/calculator'; return; }
       if (have && unitsNeeded(have, DB[i])) message = 'العدد محسوب بالجرعة والمدة';
       else if (have && have.boxes >= 99) message = 'وصلت للحد الأقصى (99 علبة)';
       else {
         if (have) have.boxes++; else lines.push({ slug: DB[i].slug, boxes: 1, perDay: 0, days: 0 });
         save(); drawRx();
       }
-      if (b.classList.contains('mw-plus')) { b.textContent = '✓'; b.classList.add('on'); b.setAttribute('aria-label', 'اتضاف. موجود فى روشتتي، افتحها'); return; }
       b.textContent = message;
       clearTimeout(b.resetText);
       b.resetText = setTimeout(function () { b.textContent = 'ضيف لحساب الروشتة'; }, 2000);
@@ -451,6 +462,29 @@
     var d = h && DB && DB.filter(function (x) { return x.slug === h; })[0]; if (d) { lastSearch = null; pick(d.i, true); }
   }
   startRx();
+  // صفحة المفضلة: المتخزن رقم الصنف بس، والسعر من الدليل كل مرة
+  var favWaiting = false;
+  function drawFav() {
+    var l = root.mwFav.list();
+    favWaiting = false;
+    if (!l.length) { fav.innerHTML = favEmpty; return; }
+    fav.innerHTML = '<ul class="mw-favs">' + l.map(function (slug) {
+      var d = DB && DB[at[slug]], h = '<button type="button" class="mw-heart on" data-fav="' + esc(slug) + '" aria-pressed="true" aria-label="شيل من المفضلة">' + HEART + '</button>';
+      if (!d) {
+        if (MK !== 'ready') favWaiting = true;
+        return '<li><div><b dir="ltr">' + esc(slug.replace(/^[xs]-/, '').replace(/-/g, ' ')) + '</b><span>' + (MK === 'ready' ? 'مابقاش فى الدليل' : MK === 'partial' ? 'السعر ماحمّلش. <button type="button" data-retry>جرّب تاني</button>' : 'بنجهّز السعر…') + '</span></div>' + h + '</li>';
+      }
+      return '<li>' + thumb(d) + '<div><a href="/#' + encodeURIComponent(d.slug) + '"' + ltr(d) + '>' + esc(d.ar) + '</a>' + (d.en && d.en !== d.ar ? '<span dir="ltr">' + esc(d.en) + '</span>' : '') +
+        '<span>' + (noPrice(d) ? (d.st ? ST[d.st] : 'من غير سعر') : 'سعر ' + dateOf(d) + (d.market ? '، تقريبي' : '')) + '</span></div><em>' + (noPrice(d) ? '' : money(d.price)) + '</em>' + h + '</li>';
+    }).join('') + '</ul><button type="button" class="btn btn-outline" data-favclear>امسح المفضلة</button>';
+  }
+  var favEmpty = fav ? fav.innerHTML : '';
+  if (fav) {
+    drawFav();
+    fav.addEventListener('error', function (e) { if (e.target.matches('.mw-thumb')) e.target.remove(); }, true);
+    load().then(function () { drawFav(); if (!MK) loadMarket(); }).catch(function () { if (root.mwFav.list().length) fav.insertAdjacentHTML('afterbegin', '<p class="dg-warning">الأسعار ماوصلتش. حدّث الصفحة.</p>'); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) drawFav(); });
+  }
   if (rx) load().then(function () { if (!MK) loadMarket(); }).catch(function () {}); // الحاسبة بتضيف من النتيجة على طول، فالدليل كله لازم يكون جاهز
   function loadHash() { if (!MK) loadMarket(); openHash(); }
   if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(loadHash).catch(function () {});

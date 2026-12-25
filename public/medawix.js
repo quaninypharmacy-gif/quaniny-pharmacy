@@ -44,3 +44,16 @@
   count(read().length);
   window.addEventListener('pageshow',function(e){if(e.persisted)count(read().length);});
 })();
+/* 25/12/2026 المفضلة: روابط الأصناف بس على المتصفح ده. مابتتبعتش لأي مكان، ومنفصلة عن حساب الروشتة. */
+(function () {
+  function list() {
+    try { var l=JSON.parse(localStorage.getItem('mwFav1') || '[]'); return Array.isArray(l) ? l.filter(function(s){return typeof s==='string' && s;}) : []; }
+    catch(e) { return []; }
+  }
+  function mark(l) { var a=document.getElementById('mw-favlink'); if(a) { a.classList.toggle('has',!!l.length); a.setAttribute('aria-label','المفضلة'+(l.length?' ('+l.length+')':'')); } }
+  function save(l) { try { if(l.length) localStorage.setItem('mwFav1',JSON.stringify(l)); else localStorage.removeItem('mwFav1'); } catch(e) {} mark(list()); }
+  window.mwFav={list:list,has:function(s){return list().indexOf(s)>=0;},clear:function(){save([]);},
+    toggle:function(s){ var l=list(), i=l.indexOf(s); if(i>=0) l.splice(i,1); else l.unshift(s); save(l.slice(0,300)); return list().indexOf(s)>=0; }};
+  mark(list());
+  window.addEventListener('pageshow',function(e){if(e.persisted)mark(list());});
+})();
