@@ -15,8 +15,8 @@ export function GET() {
     <section id="dgrx" tabindex="-1" class="dg-rx mw-empty" aria-label="حساب الروشتة">
       <h2>روشتتك فاضية</h2><p>ابحث فوق عن أول صنف واختار التركيز والعبوة. الإجمالي هيظهر هنا.</p>
     </section>
-    <p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس، والقايمة بتتمسح لما تقفل التبويب. الأسعار للتقدير، والسعر الأكيد هو المطبوع على العلبة. مابنقترحش جرعة ولا مدة.</p>
+    <p class="dg-note">الحساب بعلب كاملة وعلى جهازك بس، والقايمة بتتمسح لما تقفل التبويب. مابتطلعش من جهازك غير لو بعتها إنت على واتساب أو PDF. الأسعار للتقدير، والسعر الأكيد هو المطبوع على العلبة. مابنقترحش جرعة ولا مدة.</p>
     </div>`,
-   scripts:'<script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>'
+   scripts:'<script src="/medawix-search.js" defer></script><script src="/medawix-share.js" defer></script><script src="/drug-guide.js" defer></script>'
  }));
 }
