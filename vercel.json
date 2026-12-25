@@ -1,6 +1,7 @@
 {
   "framework": "nextjs",
   "crons": [
+    { "path": "/medawix/broadcast", "schedule": "0 7 * * *" },
     { "path": "/api/refills", "schedule": "0 9 * * *" }
   ]
 }

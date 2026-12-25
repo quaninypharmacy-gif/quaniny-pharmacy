@@ -57,13 +57,6 @@
       var ours = j.rows.map(function (r, i) {
         return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', use: j.uses[r[8]] || '', ai: r[9] };
       });
-      var profiles=j.compare||{}, byCode=new Map(ours.map(function(d){return [d.cid,d];}));
-      ours.forEach(function(d){
-        var profile=profiles[d.cid.slice(1)];
-        if(!profile)return;
-        d.identity=profile[0];
-        d.peers=profile[1].map(function(id){return byCode.get('m'+id);}).filter(Boolean);
-      });
       ours.forEach(function (d) { d.alts = d.ai.map(function (k) { return ours[k]; }); d.mk = []; });
       return new Promise(function (ok) { (function part(k) { // التجهيز على دفعات عشان الكتابة ماتهنجش
         ours.slice(k, k + 600).forEach(ENG.add); if (k + 600 < ours.length) return setTimeout(part, 0, k + 600);
@@ -244,36 +237,98 @@
       rows.map(function(r){return '<p>من ' + dmy(r[1]) + ' إلى ' + dmy(r[2]) + ' · السعر السابق ' + money(r[3]) + ' والجديد '+money(r[4])+'</p>';}).join('') +
       '<p class="dg-note">تاريخ الرصد في قائمة الموزّع، مش تاريخ سريان رسمي.</p></details>';
   }
-  function comparePanel(d) {
-    if (d.care) return '';
-    var intro='<details class="mw-tool mw-compare"><summary>قارن التكلفة <small dir="ltr">Medawix Compare</small></summary>';
-    if (!d.peers || !d.peers.length) return intro+
-      '<p>مفيش عبوات مستوفية كل شروط المقارنة للصنف ده حاليًا. بنحتاج بيانات كل مادة وتركيزها والشكل وطريقة الاستخدام والتحرّر وعدد الوحدات والسعر.</p></details>';
-    return intro+'<p>أقراص بالفم · التركيز لكل قرص</p><bdi dir="ltr">'+esc(d.identity)+'</bdi>'+
-      '<label for="mw-units">العدد المطلوب من الأقراص</label><input id="mw-units" dir="ltr" inputmode="numeric" maxlength="5" value="'+d.n+'">'+
-      '<p class="dg-note">الترتيب بسعر القرص. الإجمالي لعلب كاملة تغطّي العدد المطلوب، والفرق عن الصنف المفتوح.</p>'+
-      '<div id="mw-costs" aria-live="polite">'+costRows(d,d.n)+'</div>'+
-      '<p>سعر تقريبي من كتالوج صيدلية محلية بتاريخ <bdi>'+esc(ourDate)+'</bdi>. المقارنة للتكلفة فقط، ومابتثبتش التكافؤ الحيوي. راجع الصيدلي والدكتور قبل أي تغيير.</p></details>';
+  // 26/12/2026 فهرس عام واحد يتأخر لحد فتح المقارنة، من غير إرسال اسم الصنف أو الاختيار.
+  var catalogPromise, groups=new Map(), entries=[], directory=$('mw-directory'), limit=24;
+  function catalog(){
+    if(!catalogPromise)catalogPromise=fetch('/medawix/compare.json',{credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(function(r){if(!r.ok)throw Error();return r.json();})
+      .then(function(rows){
+        entries=[];groups.clear();
+        rows.forEach(function(g){
+          g.products.forEach(function(x){
+            groups.set(x.id,g);
+            entries.push({x:x, text:cleanCompare([x.ar,x.en,g.label,g.form].join(' '))});
+          });
+        });
+        entries.sort(function(a,b){return a.x.en.localeCompare(b.x.en);});
+      }).catch(function(e){catalogPromise=null;throw e;});
+    return catalogPromise;
   }
-  function costRows(d,need) {
+  function cleanCompare(t){
+    return t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15;})
+      .replace(/[^a-z0-9ء-ي.]+/g,' ').trim();
+  }
+  if(directory){
+    var filter=$('mw-filter'), options=$('mw-options'), more=$('mw-next'), status=directory.querySelector('[role=status]');
+    function listChoices(){
+      var words=cleanCompare(filter.value).split(' ');
+      var list=entries.filter(function(row){return words.every(function(w){return row.text.indexOf(w)>=0;});});
+      status.textContent=list.length?'ظاهر '+Math.min(limit,list.length)+' من '+list.length+' عبوة':'مفيش عبوات مطابقة بشروط المقارنة.';
+      options.innerHTML=list.slice(0,limit).map(function(row){
+        var x=row.x;
+        return '<a href="/#'+encodeURIComponent(x.id)+'"><bdi>'+esc(x.ar||x.en)+'</bdi>'+(x.ar && x.ar!==x.en?'<bdi dir="ltr">'+esc(x.en)+'</bdi>':'')+'</a>';
+      }).join('');
+      more.hidden=limit>=list.length;
+    }
+    directory.addEventListener('toggle',function(){
+      if(!directory.open)return;
+      status.textContent='بنجهّز العبوات…';
+      catalog().then(listChoices).catch(function(){status.textContent='التحميل فشل. اقفل القائمة وافتحها للمحاولة تاني.';});
+    });
+    filter.oninput=function(){limit=24;if(entries.length)listChoices();};
+    more.onclick=function(){var old=limit;limit+=24;listChoices();if(options.children[old])options.children[old].focus();};
+  }
+  function comparePanel(d) {
+    if(d.care)return '';
+    return '<details class="mw-tool mw-compare"><summary>قارن التكلفة <small dir="ltr">Medawix Compare</small></summary><div class="mw-results"></div></details>';
+  }
+  function setupComparison(d){
+    var el=panel.querySelector('.mw-compare');
+    if(!el)return;
+    var area=el.querySelector('.mw-results');
+    el.ontoggle=function(){
+      if(!el.open||area.querySelector('input'))return;
+      area.textContent='بنراجع شروط المقارنة…';
+      catalog().then(function(){
+        if(!panel.contains(el)||DB[cur]!==d)return;
+        var group=groups.get(d.slug);
+        var selected=group && group.products.find(function(x){return x.id===d.slug;});
+        if(!selected){
+          area.textContent='مفيش عبوات مستوفية كل الشروط للمقارنة حاليًا. بنحتاج بيانات المواد والتركيز والشكل وطريقة الاستخدام والتحرّر وحجم العبوة والسعر.';
+          return;
+        }
+        if(selected.n!==d.n || selected.price!==d.price || d.unit!==selected.unit || d.st || d.old || d.sensitive || d.rx || dateOf(d)!==dmy(selected.day)){
+          area.textContent='بيانات العبوة اختلفت. حدّث الصفحة قبل المقارنة.';return;
+        }
+        area.innerHTML='<p>'+esc(group.form)+'</p><bdi dir="ltr">'+esc(group.label)+'</bdi>'+
+          '<label for="mw-units">الكمية المطلوبة ('+esc(selected.unit)+')</label><input id="mw-units" dir="ltr" inputmode="numeric" maxlength="5" value="'+d.n+'">'+
+          '<p>الأسعار تقريبية. الترتيب بسعر الوحدة داخل كل فترة. بنحسب عبوات كاملة، والفرق عن الصنف المفتوح لنفس تاريخ الرصد فقط.</p>'+
+          '<p>مقارنة أسعار فقط. مابتثبتش التكافؤ الحيوي. راجع الصيدلي والدكتور قبل أي تغيير.</p>'+
+          '<div id="mw-costs" aria-live="polite"></div>';
+        var input=area.querySelector('input');
+        input.oninput=function(){
+          var raw=input.value.trim().replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15;});
+          area.querySelector('#mw-costs').innerHTML=costRows(group,selected,/^\d+$/.test(raw)?Number(raw):0);
+        };
+        input.oninput();
+      }).catch(function(){area.textContent='التحميل فشل. اقفل المقارنة وافتحها للمحاولة تاني.';});
+    };
+  }
+  function costRows(group,d,need) {
     var ref=quote(d,need);
     if(!ref)return '<p role="alert">اكتب عدد صحيح من 1 إلى 9999.</p>';
-    return [d].concat(d.peers).filter(function(a){return a.identity===d.identity && quote(a,need);})
-      .sort(function(a,b){return quote(a,need).each-quote(b,need).each || a.price-b.price || a.i-b.i;})
+    return group.products.slice().sort(function(a,b){return b.day.localeCompare(a.day)||a.price/a.n-b.price/b.n;})
       .map(function(a){
         var c=quote(a,need),diff=ref.total-c.total;
-        var label=a===d?'الصنف المفتوح':diff===0?'نفس التكلفة':(diff>0?'توفير ':'زيادة ')+money(Math.abs(diff)/100);
-        return '<article'+(a===d?' class="mw-ref"':'')+'><strong>'+esc(a.ar)+'</strong><bdi dir="ltr">'+esc(a.en)+'</bdi>'+
-          '<p>العلبة '+money(a.price)+' · '+a.n+' قرص · القرص '+money(c.each/100)+'</p>'+
-          '<b>'+c.boxes+' × علبة = '+money(c.total/100)+'</b> · '+label+
-          (c.spare?'<p>زيادة عن العدد المطلوب '+c.spare+' قرص</p>':'')+'</article>';
+        var old=Date.now()-Date.parse(a.day)>30*86400000;
+        var label=a===d?'الصنف المفتوح':old || a.day!==d.day?'':diff===0?'نفس التكلفة':(diff>0?'توفير ':'زيادة ')+money(Math.abs(diff)/100);
+        return '<article'+(a===d?' class="mw-ref"':'')+'><strong>'+esc(a.ar||a.en)+'</strong>'+(a.ar && a.en!==a.ar?'<bdi dir="ltr">'+esc(a.en)+'</bdi>':'')+
+          '<p class="'+(old?'mw-historical':'dg-note')+'">'+(old?'سعر قديم · ':'')+esc(a.origin)+' · <bdi>'+esc(dmy(a.day))+'</bdi></p>'+
+          '<p>العبوة '+money(a.price)+' · '+a.n+' '+esc(a.unit)+' · سعر الوحدة '+money(c.each/100)+'</p>'+
+          '<b>'+c.boxes+' × عبوة = '+money(c.total/100)+'</b>'+(label?' · '+label:'')+
+          (c.spare?'<p>زيادة عن الكمية المطلوبة '+c.spare+' '+esc(a.unit)+'</p>':'')+'</article>';
       }).join('');
   }
-  panel.addEventListener('input',function(e){
-    if(e.target.id!=='mw-units' || cur<0)return;
-    var raw=e.target.value.trim().replace(/[٠-٩۰-۹]/g,function(c){return c.charCodeAt(0)&15;});
-    $('mw-costs').innerHTML=costRows(DB[cur],/^\d+$/.test(raw)?Number(raw):0);
-  });
   function draw() {
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = altsOf(d);
@@ -284,6 +339,7 @@
       '' + (d.st || d.old ? '' : '<div class="dg-act"><button type="button" class="btn btn-solid" data-add="' + d.i + '">ضيف لحساب الروشتة</button></div>') + '<details class="mw-rep"><summary>بلّغ عن سعر أو معلومة غلط</summary>' + mwForm({ kind: 'price', item: d.en && d.en !== d.ar ? d.ar + ' | ' + d.en : d.ar, slug: d.slug, label: 'إيه التصحيح ومصدره؟', hint: 'مثال: السعر على العلبة 120 جنيه' }) + '</details><p class="dg-note"><a href="https://www.edaegypt.gov.eg/en/about-us/home-page-services/home-page-services/reporting-side-effects/" target="_blank" rel="noopener noreferrer">بلّغ هيئة الدواء المصرية عن أثر جانبي</a></p>' + (d.img && d.market ? '<p class="dg-note dg-imgnote">الصورة للتوضيح، وشكل العلبة ممكن يختلف.</p>' : '') + '<p class="dg-jump">' + jump() + '</p></div>' +
       comparePanel(d) + '<div id="dg-alternatives"></div>';
     if (lastSearch) panel.insertAdjacentHTML('afterbegin', '<button class="mw-back" type="button" data-back>رجوع لنتايج البحث</button>');
+    setupComparison(d);
     drawAlternatives(alts);
   }
   // 25/12/2026 وصول ملف السوق مايمسحش البلاغ المفتوح أو حالة إرساله.
@@ -551,7 +607,17 @@
   // medawix.com/#slug — لينك صنف (من عندنا أو x-… من السوق، والأخير بيتفتح لما ملف السوق يوصل)
   function openHash() {
     var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
-    var d = h && DB && DB.filter(function (x) { return x.slug === h; })[0]; if (d) { lastSearch = null; pick(d.i, true); }
+    var d = h && DB && DB[at[h]];
+    if (d && d.slug===h) {
+      lastSearch = null; pick(d.i,true);
+      if(comparisonTarget===h){
+        comparisonTarget='';
+        var card=panel.querySelector('.mw-compare');
+        if(card){card.open=true;card.scrollIntoView({block:'start'});}
+      }
+    }else if(h){
+      panel.innerHTML=MK==='loading'?'<p role="status">بنحمّل العبوة…</p>':MK==='partial'?'<button type="button" data-retry>جرّب تحميل العبوة تاني</button>':'<p role="status">العبوة دي مش موجودة في الدليل.</p>';
+    }
   }
   startRx();
   // صفحة المفضلة: المتخزن رقم الصنف بس، والسعر من الدليل كل مرة
@@ -593,7 +659,19 @@
   }
   window.addEventListener('storage',function(e){if(!e.key || e.key==='mwFav1')syncFav();});
   window.addEventListener('pageshow',function(e){if(e.persisted)syncFav();});
-  function loadHash() { if (!MK) loadMarket(); openHash(); }
+  // رابط عبوة سوق أثناء التحميل لازم يخلّي مكان التفاصيل فاضي لحد وصولها بدل عرض الصنف السابق.
+  var comparisonTarget='';
+  if(directory)directory.addEventListener('click',function(e){
+    var link=e.target.closest('#mw-options a');
+    if(!link || e.ctrlKey || e.metaKey || e.shiftKey)return;
+    comparisonTarget=decodeURIComponent(link.hash.slice(1));
+    if(link.hash===location.hash){e.preventDefault();load().then(loadHash);}
+  });
+  function loadHash() {
+    cur=-1; q.value=''; res.innerHTML='';
+    if(!MK)loadMarket();
+    openHash();
+  }
   if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(loadHash).catch(function () {});
   window.addEventListener('hashchange', function () { if (location.hash.length > 1 && location.hash !== '#dgrx') load().then(loadHash).catch(function () {}); });
 })(typeof window !== 'undefined' ? window : globalThis);
