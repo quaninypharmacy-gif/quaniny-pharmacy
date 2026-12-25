@@ -1,7 +1,7 @@
 /* medawix.com (دليل الأدوية): البحث + البدائل + حساب الروشتة.
    🆕 25/12/2026 الحاسبة بقت صفحة لوحدها /calculator: القايمة (رابط الصنف والعدد بس) فى تخزين التبويب عن طريق mwRx فى medawix.js،
    مابتتبعتش، وبتتمسح لما التبويب يتقفل. السعر بيتقري من الدليل كل مرة، مابيتخزنش.
-   🆕 24/12/2026 مفيش أفضلية لأصناف كوانيني فى البحث، والبدايل بحداثة السعر ثم الأرخص. ومفيش سلة ولا طلب (قرار الصيدلي).
+   🆕 24/12/2026 مفيش أفضلية لأصناف معينة فى البحث، والبدايل بحداثة السعر ثم الأرخص. ومفيش سلة ولا طلب (قرار الصيدلي).
    الجرعة بيكتبها الزائر من روشتته — إحنا مابنقترحش جرعة ولا مدة. */
 (function (root) {
   // ---- الحساب (صافي، متجرب فى test/drug-guide-calc.test.mjs) ----
@@ -27,7 +27,7 @@
   }
   var calc = { boxesOf: boxesOf, best: best, altsOf: altsOf };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calc; return; }
-  root.QuaninyGuideCalc = calc;
+  root.MedawixCalc = calc;
   if (!root.document) return;
 
   var $ = function (id) { return document.getElementById(id); };
