@@ -20,10 +20,13 @@ test('كل صنف فى مكان واحد: صفحة، أو بحث بس، أو م�
 });
 // 25/12/2026 «مش دوا» فى قايمة المورد جواها أدوية ومكملات: من غير مادة فعالة مايدخلش غير اللي متراجع فى data/care-extra.json
 test('العناية من غير مادة فعالة: المتراجع بس، ومفيش دوا ولا مكمل ولا لبن أطفال', () => {
-  const list = JSON.parse(readFileSync(new URL('../data/care-extra.json', import.meta.url))), ok = new Set([...list.codes, ...list.names]), c = extras.filter((x) => !x.ingredient);
+  const list = JSON.parse(readFileSync(new URL('../data/care-extra.json', import.meta.url))), foods = new Set(list.foods), ok = new Set([...list.codes, ...list.names, ...list.foods]), c = extras.filter((x) => !x.ingredient);
   assert.ok(c.length > 1700, String(c.length));
   for (const x of c) { assert.ok(ok.has(x.code ? String(x.code) : x.en), x.en); assert.equal(x.controlled, false, x.en); assert.equal(x.ours.length, 0, x.en);
-    if (!/^(Corega|Victadint)|cream|shampoo|mask/i.test(x.en)) assert.doesNotMatch(x.en, /\b(tabs?|tablets?|caps?|capsules?|syrup|infusion|softgels?|sachets?)\b|aprovel|propofol|voluven|juvederm|aptamil|bebelac|s-26|\bnan \d/i, x.en); }
+    if (foods.has(String(x.code))) assert.doesNotMatch(x.en, /aptamil|bebelac|s-26|\bnan \d|similac|liptomil|winilac|kidzo|vitamin [a-z]\b|melatonin|collagen|\b(tab|cap)s?\b/i, x.en);
+    else if (!/^(Corega|Victadint)|cream|shampoo|mask/i.test(x.en)) assert.doesNotMatch(x.en, /\b(tabs?|tablets?|caps?|capsules?|syrup|infusion|softgels?|sachets?)\b|aprovel|propofol|voluven|juvederm|aptamil|bebelac|s-26|\bnan \d/i, x.en); }
+  for (const x of c) assert.doesNotMatch(x.en, /\bpills\b|hiro|gratitude/i, x.en); // ترجمة المورد الغلط (8 pills = 8 حبوب)
+  assert.equal(c.filter((x) => foods.has(String(x.code))).length, foods.size);
   const h = extraPage(c[0]); assert.doesNotMatch(h.replace(/<script[\s\S]*?<\/script>/g, ''), /المكونات|undefined|>null/); assert.match(h, /السعر والصورة/);
   for (const n of ['APROVEL 300MG 28 TAB.', 'PROPOFOL 2% MCT 50 ML']) assert.ok(rest.some((m) => m.en === n), n);
 });
