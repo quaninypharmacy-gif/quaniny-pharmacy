@@ -32,6 +32,15 @@ test('الصفوف: الحالة والصورة كل واحدة فى خانته�
   const a = await get('market'), b = await get('market-more'), d = await get('data');
   assert.deepEqual(a.img, ['https://quaniny-images.pages.dev/w/', '.webp?v=' + conf.v]);
   a.rows.forEach((r, i) => { assert.equal(r[9] || 0, marketItems[i].status || 0); assert.equal(r[10] || 0, conf.market[marketItems[i].en] || 0); });
-  assert.equal(b.rows.filter((r) => r[10]).length, conf.more.length); assert.ok(b.rows.every((r) => !r[10] || /^\d+$/.test(r[9])));
+  assert.equal(b.rows.filter((r) => r[10]).length, conf.more.length + Object.keys(conf.alt).length);
+  assert.ok(b.rows.every((r) => !r[10] || (r[10] === 1 ? /^\d+$/.test(r[9]) : conf.alt[r[9]] === r[10])));
   assert.ok(d.rows.filter((r) => r[11]).length > 3000); assert.ok(d.rows.every((r) => !r[11] || r[11] === `https://quaniny-images.pages.dev/w/o${r[10]}.webp?v=${conf.v}`));
+});
+test('25/12/2026: الموبايل القديم (من غير Object.hasOwn) بيحمّل السوق، وصورة Vardan الغلط اتشالت', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['drug-guide.js', 'medawix-search.js']) assert.ok(!/Object\.hasOwn\(/.test(readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')), f);
+  const { extra } = await get('market');
+  assert.equal(extra.reviewed['VARDAN FEMININE WASH 250 ML'], undefined); assert.equal(conf.market['VARDAN FEMININE WASH 250 ML'], undefined);
+  const codes = new Set(moreItems.map((m) => String(m.code)));
+  for (const [c, n] of Object.entries(conf.alt)) assert.ok(codes.has(c) && Number.isSafeInteger(n) && !conf.more.map(String).includes(c), c);
 });
