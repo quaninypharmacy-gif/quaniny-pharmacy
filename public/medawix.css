@@ -42,6 +42,7 @@
 .mw .med-results{margin-top:4px;overflow-wrap:anywhere}
 .mw .med-results ul{max-height:min(420px,48dvh);overscroll-behavior:contain}
 .mw .med-results li button{grid-template-columns:minmax(0,1fr) auto}
+.mw-back{min-height:44px;margin-bottom:6px;padding:4px 0;background:none;border:0;cursor:pointer;color:var(--purple-deep);font:700 var(--fs-sm) Cairo,sans-serif;text-decoration:underline;text-underline-offset:4px}
 .mw .med-results em,.mw .dg-price strong,.mw .dg-cost strong{color:var(--mw-teal)}
 .mw .med-results li button:focus-visible{outline:2px solid var(--purple);outline-offset:-3px}
 .mw .med-results .med-none{margin:4px 0}
@@ -129,7 +130,7 @@
 @media(min-width:1100px){.mw .dg-img{--photo:200px}}
 .mw .med-results em{max-width:96px;text-align:end}
 .mw .med-results>ul{max-height:min(56dvh,510px)}
-.mw .med-results [data-retry]{font:inherit;font-weight:700;color:var(--purple);border:none;background:none;cursor:pointer;min-height:44px}
+.mw [data-retry]{font:inherit;font-weight:700;color:var(--purple);border:none;background:none;cursor:pointer;min-height:44px}
 .mw-home .mw-tip{margin:0}
 .mw-home .mw-src{margin:0}
 .mw .dg-search:has(.med-results>*) .mw-tip{visibility:hidden}
