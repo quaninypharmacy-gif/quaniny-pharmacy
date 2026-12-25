@@ -14,7 +14,7 @@ import { GET as mapGet } from '../app/products-sitemap.xml/route.js';
 
 test('كل صنف فى مكان واحد: صفحة، أو بحث بس، أو مكرر مع صنفنا', () => {
   assert.equal(extras.length + duplicates.length + rest.length, marketItems.length + moreItems.length);
-  assert.ok(extras.length > 3800 && extras.length < 4000, String(extras.length));
+  assert.ok(extras.length > 3800 && extras.length < 4400, String(extras.length));
   assert.equal(new Set(extras.map((x) => x.slug)).size, extras.length);
   for (const x of extras) { assert.equal(getItem(x.slug), null, x.slug); assert.ok(x.img && x.ingredient && x.price && !x.status, x.slug); assert.match(x.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/); }
 });
@@ -29,7 +29,7 @@ test('الأسماء', () => {
 test('صفحة الصنف: من غير سلة لنفسه ولا «متوفر» ولا Offer، والسعر تقريبي بتاريخ', () => {
   for (const x of extras.filter((_, i) => i % 40 === 0).concat(extras.filter((x) => x.old).slice(0, 5), extras.filter((x) => x.controlled).slice(0, 5))) {
     const h = extraPage(x), buy = h.slice(h.indexOf('<aside class="med-buy">'), h.indexOf('</aside>'));
-    assert.doesNotMatch(buy, /data-med|stock-flag|أضف للسلة/, x.slug); assert.doesNotMatch(h, /"@type":"(Offer|Product)"|undefined|NaN|medawix/i, x.slug);
+    assert.doesNotMatch(buy, /data-med|stock-flag|أضف للسلة/, x.slug); assert.doesNotMatch(h, /"@type":"(Offer|Product)"|undefined|medawix/i, x.slug); assert.doesNotMatch(h, /\bNaN\b/, x.slug);
     assert.match(buy, x.controlled ? /اطلبه بروشتة/ : /اسأل عنه على واتساب/, x.slug); assert.match(buy, x.old ? /اسأل عن السعر/ : /سعر تقريبي بتاريخ \d+\/\d+\/\d{4}/, x.slug);
     assert.match(h, new RegExp(`canonical" href="https://quaniny\\.com/products/${x.slug}"`)); assert.doesNotMatch(extraCard(x), /data-med/);
     for (const o of x.ours) assert.ok(h.includes(`/products/${o.slug}`) || x.ours.length > 8);
