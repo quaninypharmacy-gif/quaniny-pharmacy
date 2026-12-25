@@ -26,6 +26,13 @@
 .insights .mi-source li{margin:6px 0}
 .insights .mi-source a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
 .insights #mi-more{margin:18px auto 0;display:block}
+.mi-tabs{display:flex;gap:6px;margin:0 0 20px;padding:4px;border:1px solid var(--line);border-radius:14px;background:white}
+.insights .mi-tabs a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-size:15px;color:var(--purple-deep);text-decoration:none}
+.insights .mi-tabs a[aria-current]{background:var(--purple-deep);color:white}
+.mi-moves table{margin-top:12px}
+.mi-moves td:nth-child(n){font-weight:400;color:inherit;white-space:nowrap}
+.insights.mi-moves th small{display:block;margin-top:2px}
+.mi-count strong{font-size:22px;color:var(--mw-teal)}
 @media(max-width:760px){
 .insights{padding-block:18px 32px}
 .insights .mi-title p{font-size:13px}
@@ -43,4 +50,9 @@
 .insights td:before{content:attr(data-label);display:block;font-size:12px;color:var(--ink-soft);font-weight:400}
 .insights td:last-child{font-size:12px;color:var(--ink-soft)}
 .insights td:last-child:before{content:"التاريخ: ";display:inline}
+.insights .mi-tabs{margin-bottom:14px}
+.insights .mi-tabs a{font-size:14px;padding:0 4px}
+.insights.mi-moves tr{grid-template-columns:1fr 1fr}
+.insights.mi-moves td:last-child{grid-column:auto;font-size:14px;color:inherit}
+.insights.mi-moves td:last-child:before{content:attr(data-label);display:block}
 }

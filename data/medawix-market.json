@@ -1,0 +1,147 @@
+{
+ "updated_at": "2026-12-25",
+ "shortages": [
+  {
+   "slug": "adancor-10mg-30-tab",
+   "name_ar": "أدانكور 10 مجم 30 قرص",
+   "name_en": "Adancor 10 mg 30 tab",
+   "since": "2026-11-15",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "adolor-30mg-2ml-3-amp",
+   "name_ar": "أدولور 30 مجم/2 مل 3 أمبول",
+   "name_en": "Adolor 30 mg/2 mL 3 amp",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "atorstat-20mg-14-tab",
+   "name_ar": "أتورستات 20 مجم 14 قرص",
+   "name_en": "Atorstat 20 mg 14 tab",
+   "since": "2026-11-30",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "atorstat-40mg-14-tab",
+   "name_ar": "أتورستات 40 مجم 14 قرص",
+   "name_en": "Atorstat 40 mg 14 tab",
+   "since": "2026-11-30",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "dermovate-0-05-pct-25g-cream",
+   "name_ar": "ديرموفيت 0.05% 25 جرام كريم",
+   "name_en": "Dermovate 0.05% 25 g cream",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "dorofen-30-cap",
+   "name_ar": "دوروڤين 30 كبسولة",
+   "name_en": "Dorofen 30 cap",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "faktu-30g-oint",
+   "name_ar": "فاكتو 30 جرام مرهم",
+   "name_en": "Faktu 30 g oint",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "librax-30-tab",
+   "name_ar": "ليبراكس 30 قرص",
+   "name_en": "Librax 30 tab",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "minalax-30-tab",
+   "name_ar": "مينالاكس قرص",
+   "name_en": "minalax 30 tab",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "nasonex-0-05-pct-120-dose-nasal-spray",
+   "name_ar": "نازونيكس 0.05% 120 جرعة بخاخ للأنف",
+   "name_en": "Nasonex 0.05% 120 dose nasal spray",
+   "since": "2026-11-15",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "novistoric-plus-10-10mg-30-tab",
+   "name_ar": "نوفستوريك بلس 10/10 مجم 30 قرص مغلف",
+   "name_en": "Novistoric Plus 10/10 mg, 30 film-coated tablets",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "pirfenex-200mg-30-tab",
+   "name_ar": "بيرفينكس 200 مجم 30 قرص",
+   "name_en": "Pirfenex 200 mg 30 tab",
+   "since": "2026-11-30",
+   "checked": "2026-12-25"
+  },
+  {
+   "slug": "zithromax-600mg-15ml-15ml-susp",
+   "name_ar": "زيثروماكس 600 مجم/15 مل 15 مل معلق",
+   "name_en": "Zithromax 600 mg/15 mL 15 mL susp",
+   "since": "2026-11-12",
+   "checked": "2026-12-25"
+  }
+ ],
+ "arrivals": [
+  {
+   "slug": "nosemys-spray",
+   "name_ar": "نوزميس بخاخ أنف 27.5 مكجم/بخة",
+   "name_en": "nosemys spray",
+   "since": "2026-11-30",
+   "arrived": "2026-12-22"
+  },
+  {
+   "slug": "dexamethason-8mg-2ml-5-amp-mup",
+   "name_ar": "ديكساميثازون موب 8 مجم/2مل 5 أمبول",
+   "name_en": "DEXAMETHASON 8MG/2ML 5/AMP(MUP)",
+   "since": "2026-11-30",
+   "arrived": "2026-12-20"
+  },
+  {
+   "slug": "depakine-chrono-500mg-30-tab",
+   "name_ar": "ديباكين كرونو 500 مجم 30 قرص",
+   "name_en": "Depakine Chrono 500 mg 30 tab",
+   "since": "2026-11-12",
+   "arrived": "2026-12-15"
+  },
+  {
+   "slug": "icandra-plus-50-1000mg-30-tab",
+   "name_ar": "ايكاندرا بلس 50/1000 مجم 30 قرص",
+   "name_en": "Icandra Plus 50/1000 mg 30 tab",
+   "since": "2026-11-12",
+   "arrived": "2026-12-12"
+  },
+  {
+   "slug": "orchatears-plus-50mg-ml-15ml-eye-drops",
+   "name_ar": "أوركاتيرز بلس 50 مجم/مل 15 مل قطرة للعين",
+   "name_en": "Orchatears Plus 50 mg/mL 15 mL eye drops",
+   "since": "2026-11-30",
+   "arrived": "2026-12-12"
+  },
+  {
+   "slug": "flopadex-8mg-30-cap",
+   "name_ar": "فلوبادكس 8 مجم 30 كبسولة",
+   "name_en": "Flopadex 8 mg 30 cap",
+   "since": "2026-11-12",
+   "arrived": "2026-12-07"
+  },
+  {
+   "slug": "dexamethasone-amyria-8mg-2ml-3-amp",
+   "name_ar": "ديكساميثازون عامرية 8 مجم/2 مل 3 أمبول",
+   "name_en": "Dexamethasone Amyria 8 mg/2 mL 3 amp",
+   "since": "2026-11-30",
+   "arrived": "2026-12-06"
+  }
+ ]
+}

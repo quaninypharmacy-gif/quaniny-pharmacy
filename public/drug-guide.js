@@ -149,7 +149,7 @@
   function word(h) { return /^[a-z]/.test(h) ? h[0].toUpperCase() + h.slice(1) : h; }
   // 🆕 24/12/2026 طلب الصيدلي: أول نتيجة تطلع ومعاها أرخص البدايل بأسعارها على طول، من غير ما يفتح الصنف
   function topHit(x, alts) {
-    var few = alts.slice(0, 6);
+    var few = alts.slice(0, Math.max(6, Math.min(12, alts.filter(function (a) { return !a.market; }).length))); // 25/12/2026: كيورام كان رقم 9 ومستخبي
     return '<li class="mw-top"><button type="button" data-pick="' + x.i + '">' + title(x) + under(x, 0) + '<em>' + rowPrice(x) + '</em></button>' + heart(x) +
       (few.length ? '<p class="mw-alt-h">' + (x.sensitive ? 'أسماء تانية بنفس المادة. الدوا ده مايتبدّلش من غير الدكتور' : 'البدايل بنفس المادة والتركيز والشكل') + '</p><ul class="mw-alts">' + few.map(function (a) {
         return '<li><button type="button" data-pick="' + a.i + '">' + title(a) + (a.market ? '<span>سعر تقريبي</span>' : '<span dir="ltr">' + esc(a.en) + '</span>') + '<em>' + rowPrice(a) + '</em></button>' + heart(a) + '</li>'; }).join('') + '</ul>' +
@@ -235,7 +235,8 @@
     var restore = rememberFocus(area, $('dgname'));
     alts = alts || altsOf(d);
     var fresh = alts.filter(function (a) { return !a.market; }), old = alts.slice(fresh.length);
-    var cut = function (l) { return showAll ? l : l.slice(0, 5); }, rows = function (l) { return '<ul class="dg-alts">' + cut(l).map(function (a) { return altRow(d, a); }).join('') + '</ul>'; }, hidden = alts.length - cut(fresh).length - cut(old).length;
+    // 25/12/2026 بلاغ الصيدلي: كيورام مش باين كبديل لأوجمنتين 1 جم (رقم 9 ورا الزرار). المحدّث لحد 12، والتقريبي 5
+    var cut = function (l) { return showAll ? l : l.slice(0, l === fresh ? 12 : 5); }, rows = function (l) { return '<ul class="dg-alts">' + cut(l).map(function (a) { return altRow(d, a); }).join('') + '</ul>'; }, hidden = alts.length - cut(fresh).length - cut(old).length;
     area.innerHTML = (MK === 'partial' && (!d.care || alts.length) ? '<p class="dg-note">جزء من الدليل ماحمّلش. ممكن يكون فيه بدايل تانية. <button type="button" data-retry>جرّب تاني</button></p>' : '') +
       (alts.length ? '<h3 class="dg-h">بدايل بنفس المادة والتركيز والشكل (' + alts.length + ')</h3>' +
         (d.sensitive ? '<p class="dg-warn">الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.</p>' : '<p class="dg-note">من الأرخص للأغلى بسعر الوحدة. اسأل الصيدلي أو الدكتور قبل التبديل.</p>') +
