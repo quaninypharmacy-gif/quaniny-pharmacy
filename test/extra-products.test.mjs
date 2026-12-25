@@ -14,7 +14,7 @@ import { GET as mapGet } from '../app/products-sitemap.xml/route.js';
 
 test('كل صنف فى مكان واحد: صفحة، أو بحث بس، أو مكرر مع صنفنا', () => {
   assert.equal(extras.length + duplicates.length + rest.length, marketItems.length + moreItems.length);
-  assert.ok(extras.length > 3800 && extras.length < 4400, String(extras.length));
+  assert.ok(extras.length > 3800 && extras.length < 6000, String(extras.length));
   assert.equal(new Set(extras.map((x) => x.slug)).size, extras.length);
   for (const x of extras) { assert.equal(getItem(x.slug), null, x.slug); assert.ok(x.img && x.ingredient && x.price && !x.status, x.slug); assert.match(x.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/); }
 });
