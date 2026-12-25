@@ -5,7 +5,7 @@
     var b = e.target.closest && e.target.closest('[data-med]');
     if (!b || b.style.display === 'none') return; // 26/11: غير متوفر — الزرار متخبي ومكانه واتساب
     var m; try { m = JSON.parse(b.getAttribute('data-med')); } catch (_) { return; }
-    addToCart(m.id, m);
+    if (addToCart(m.id, m) === false) { e.preventDefault(); return; }
     var t = b.textContent;
     b.textContent = 'تمت الإضافة ✓'; b.classList.add('added');
     setTimeout(function () { b.textContent = t; b.classList.remove('added'); }, 1600);
@@ -41,6 +41,7 @@
   function renderFlags() {
     if (!av) return; // لسه مفيش بيانات سليمة — العلامة تفضل فاضية
     var stale = avStale(av);
+    if (box) box.querySelectorAll('[data-result-id]').forEach(updateStock);
     flags.forEach(function (el) {
       var no = !stale && av.out[el.getAttribute('data-pid')];
       var big = el.closest('.med-buy');
@@ -62,7 +63,7 @@
       })
       .catch(function () { renderFlags(); }); // الجلب فشل: نفحص صلاحية اللي معانا (ممكن يكون قدم)
   }
-  if (flags.length && window.fetch) {
+  if ((flags.length || document.getElementById('medq')) && window.fetch) {
     loadAv();
     setInterval(function () { renderFlags(); if (!document.hidden && Date.now() - lastFetch > 30 * 60000) loadAv(); }, 10 * 60000);
     document.addEventListener('visibilitychange', function () {
@@ -75,6 +76,10 @@
 
   // 25/12/2026: لو استضافة الصور مش متاحة، نفس مكان الصورة يفضل محجوز باسم الصنف والشعار المحلي.
   function fallbackPhoto(img) {
+    if (img.matches('img.med-shot')) {
+      var blank = document.createElement('i'); blank.className = 'med-blank'; blank.setAttribute('aria-hidden','true');
+      img.replaceWith(blank); return;
+    }
     if (!img.matches('.med-photo:not(.med-thumb) > img')) return;
     var holder = img.parentNode, card = holder.closest('.med-card');
     var name = card ? card.querySelector('.prod-name') : document.querySelector('h1');
@@ -111,11 +116,34 @@
   // المد جوه الكلمة بيتشال («بانادول» = «بنادول»)، والحرف المكرر واحد
   function loose(s) { return s.replace(/(\S)ا(?=\S)/g, '$1').replace(/([a-zء-ي])\1+/g, '$1'); }
 
+  // 25/12/2026 محرك الحروف المتقطعة بنفس ترتيب الدليل. لو السكربت ماوصلش يفضل البحث الأساسي.
+  var engine = window.MwSearch;
+  function tidy(s) {
+    return String(s || '').replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; })
+      .replace(/([1-9]\d{0,2})[,٬](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[٫،](?=\d)/g, '$1.');
+  }
   function indexFile(url, extra) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw Error('HTTP ' + r.status);
       return r.json();
     }).then(function (rows) {
+      if (engine) {
+        var search = engine.create();
+        return new Promise(function (resolve, reject) {
+          function batch(start) {
+            try {
+              var end = Math.min(start + 600, rows.length);
+              for (var i = start; i < end; i++) {
+                var row = rows[i];
+                search.add({ i: i, r: row, en: tidy(extra ? row[0] : row[2]), ar: tidy(extra ? row[1] : row[1] || row[6]),
+                  ing: extra ? row[2] : row[3], st: extra ? row[4] >> 2 : 0 });
+              }
+              if (end === rows.length) resolve({ engine: search, rows: rows }); else setTimeout(batch, 0, end);
+            } catch (err) { reject(err); }
+          }
+          batch(0);
+        });
+      }
       return rows.map(function (r) {
         var s = norm((extra ? [r[0], r[1], r[2]] : [r[1], r[2], r[3], r[6]]).join(' '));
         return { r: r, n: ' ' + s + ' ', l: ' ' + loose(s) + ' ' };
@@ -123,14 +151,14 @@
     });
   }
   function load() {
-    if (!loading) loading = indexFile('/products/search-index.json', false).catch(function (err) {
+    if (!loading) loading = indexFile(engine ? '/products/search-list.json' : '/products/search-index.json', false).catch(function (err) {
       loading = null; throw err;
     });
     return loading;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // 🆕 24/12/2026 باقي السوق (من غير صفحات): الملف بيتجاب بس لو النتايج أقل من 5
+  // 25/12/2026 نكمّل باقي السوق حتى لو أول فهرس طلع خمس نتايج.
   function loadMore() {
     if (!moreLoading) moreLoading = indexFile('/products/search-more.json', true).catch(function (err) {
       moreLoading = null; throw err;
@@ -160,6 +188,41 @@
     return '<li><a href="' + esc(href) + '"' + (rx ? '' : ' target="_blank" rel="noopener"') + '><b>' + (ar ? esc(ar) : '<bdi dir="ltr">' + esc(r[0]) + '</bdi>') + '</b><span>' +
       (st ? st + ' · ' : r[3] ? 'حوالي ' + esc(r[3]) + ' جنيه · ' : '') + '<bdi dir="ltr">' + esc(ar ? r[0] : r[2].slice(0, 60)) + '</bdi></span><em>' + (rx ? 'بروشتة' : 'اسأل عنه') + '</em></a></li>';
   }
+  function ranked(index, v, max, extra) {
+    if (!engine) return { rows: pick(index, v, max), near: false };
+    var query = tidy(q.value), parsed = engine.parse(query);
+    if (/^\s*[a-z]\d+\b/i.test(query)) {
+      var specific = index.rows.map(function (r) {
+        var name = norm((extra ? [r[0], r[1]] : [r[1], r[2], r[6]]).join(' '));
+        return { r: r, n: ' ' + name + ' ', l: ' ' + loose(name) + ' ' };
+      });
+      return { rows: pick(specific, v, max), near: false };
+    }
+    var result = index.engine.search(query);
+    // القيم العددية الكاملة بس، عشان 50 مايبقاش 500. الأرقام الملزوقة بالاسم زي B12 وحدة واحدة.
+    var vitamin = /\b([a-z])(\d+)\b/i.exec(query);
+    var matching = result.hits.filter(function (h) {
+      if (vitamin && !(new RegExp('\\b' + vitamin[1] + '\\s*' + vitamin[2] + '\\b', 'i')).test(h.x.tx)) return false;
+      return parsed.nums.every(function (num) { return h.x.no.indexOf(num) >= 0; });
+    });
+    // 25/12/2026 نحافظ على بداية الاسم المكتوبة في بحث المتجر قبل أي اقتراح صوتي.
+    var start = parsed.words.join(' ');
+    matching.forEach(function (h) {
+      h.prefix = !!start && (h.x.u.e.indexOf(start) === 0 || h.x.u.a.indexOf(start) === 0);
+    });
+    matching.sort(function (a,b) {
+      return b.prefix - a.prefix || a.c - b.c || (extra ? 0 : a.x.r[5] - b.x.r[5]);
+    });
+    // لو الاسم المطابق سبق الاقتراحات، نفضل موضّحين بداية الأسماء القريبة.
+    var split = result.near ? matching.findIndex(function (h) { return !h.prefix; }) : -1;
+    return { rows: matching.slice(0,max).map(function (h) { return h.x.r; }), near: split === 0, split: split };
+  }
+  function updateStock(el) {
+    var id = el.getAttribute('data-result-id');
+    var state = !av || !av.checked || avStale(av) ? 'ask' : av.out[id] ? 'out' : 'in';
+    el.setAttribute('data-stock', state);
+    el.textContent = state === 'ask' ? 'اسأل عن التوفر' : state === 'in' ? 'متوفر في شبين' : 'غير متوفر في شبين';
+  }
   function clearResults() {
     clearTimeout(t); revision++; box.innerHTML = '';
   }
@@ -174,16 +237,19 @@
     box.innerHTML = '<p class="med-none">بندوّر…</p>';
     load().then(function (idx) {
       if (!current()) return;
-      var hits = pick(idx, v, 21);
-      box.innerHTML = results(hits.slice(0, 20)) + (hits.length > 20 ? '<p class="med-none">ظاهر أول 20 نتيجة. ضيف التركيز أو حجم العبوة عشان تحدد الصنف.</p>' : '');
-      if (hits.length >= 5) return;
+      var first = ranked(idx, v, 21, false), hits = first.rows;
+      var hint = '<p class="med-near">أقرب أسماء للي كتبته. راجع الاسم والتركيز قبل الاختيار.</p>';
+      var cut = first.split >= 0 ? Math.min(20, first.split) : 20;
+      box.innerHTML = results(hits.slice(0, cut)) + (cut < 20 ? hint + results(hits.slice(cut, 20)) : '') + (hits.length > 20 ? '<p class="med-none">ظاهر أول 20 نتيجة. ضيف التركيز أو حجم العبوة عشان تحدد الصنف.</p>' : '');
+      if (box.querySelectorAll) box.querySelectorAll('[data-result-id]').forEach(updateStock);
       // نضيف باقي السوق تحت نتايج الكتالوج من غير ما نشيل الرابط اللي عليه التركيز.
       box.insertAdjacentHTML('beforeend', '<div class="med-rest"><p class="med-none">بنكمّل البحث في باقي السوق…</p></div>');
       var tail = box.lastElementChild;
       loadMore().then(function (more) {
         if (!current()) return;
-        var rest = pick(more, v, 20 - hits.length);
-        tail.innerHTML = rest.length ? '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها:</p><ul>' + rest.map(moreRow).join('') + '</ul>'
+        var second = ranked(more, v, 12, true), rest = second.rows;
+        if (second.near && hits.length && !first.near) rest = [];
+        tail.innerHTML = rest.length ? (second.near && !first.near ? '<p class="med-near">أسماء قريبة. راجع الاسم والتركيز قبل الاختيار.</p>' : '') + '<p class="med-none">أصناف تانية في السوق — اسأل عن توفرها</p><ul>' + rest.map(moreRow).join('') + '</ul>'
           : hits.length ? '' : '<p class="med-none">مش لاقيين الصنف ده — <a href="/delivery?mode=rx">صوّر الروشتة</a> أو <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">اسألنا على واتساب</a>.</p>';
       }, function () {
         if (current()) tail.innerHTML = retry('النتايج ناقصة. باقي أصناف السوق ماحمّلتش.');
@@ -192,7 +258,9 @@
   }
   function results(hits) {
     return hits.length ? '<ul>' + hits.map(function (r) {
-      return '<li><a href="/products/' + r[0] + '"><b>' + (r[1] ? esc(r[1]) : '<bdi dir="ltr">' + esc(r[2]) + '</bdi>') + '</b><span dir="ltr">' + esc(r[1] ? r[2] : String(r[3]).slice(0, 60)) + '</span><em>' +
+      var photo = r[8] ? '<img class="med-shot" loading="lazy" decoding="async" alt="" width="56" height="56" src="' + esc(r[8]) + '">' : '<i class="med-blank" aria-hidden="true"></i>';
+      var flag = r[5] ? '<small>صنف سوق · اسأل عن التوفر</small>' : r[7] ? '<small data-result-id="' + r[7] + '">اسأل عن التوفر</small>' : '';
+      return '<li><a class="med-hit" href="/products/' + r[0] + '">' + photo + '<b>' + (r[1] ? esc(r[1]) : '<bdi dir="ltr">' + esc(r[2]) + '</bdi>') + '</b><span dir="ltr">' + esc(r[1] ? r[2] : String(r[3]).slice(0, 60)) + '</span>' + flag + '<em>' +
         (r[5] ? (r[4] ? 'حوالي ' + esc(r[4]) + ' جنيه' : 'اسأل عن السعر') : esc(r[4]) + ' جنيه') + '</em></a></li>';
     }).join('') + '</ul>' : '';
   }
