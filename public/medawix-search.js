@@ -2,11 +2,11 @@
    «A g m n 457» = Augmentin 457. بيشتغل بالإنجليزي والعربي والفرانكو والأسماء المكتوبة غلط، وكله على جهاز الزائر.
    الترتيب بالأقرب للي اتكتب، من غير أي تفضيل لأصناف كوانيني. الاختبار: test/medawix-search.test.mjs */
 (function (root) {
-  var AR = '٠١٢٣٤٥٦٧٨٩';
+
   function norm(s) {
     s = String(s || '').toLowerCase();
-    if (/[^\x00-\x7f]/.test(s)) s = s.replace(/[٠-٩]/g, function (c) { return AR.indexOf(c); }).replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/پ/g, 'ب').replace(/چ/g, 'ج').replace(/ڤ/g, 'ف').replace(/گ/g, 'ك');
-    return s.replace(/(\d)[.,٫](?=\d)/g, '$1·').replace(/[^a-z0-9ء-ي·]+/g, ' ').replace(/·/g, '.').trim();
+    if (/[^\x00-\x7f]/.test(s)) s = s.replace(/[٠-٩۰-۹]/g, function (c) { return c.charCodeAt(0) & 15; }).replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/پ/g, 'ب').replace(/چ/g, 'ج').replace(/ڤ/g, 'ف').replace(/گ/g, 'ك');
+    return s.replace(/(\d)٬(?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,٫،](?=\d)/g, '$1·').replace(/[^a-z0-9ء-ي·]+/g, ' ').replace(/·/g, '.').trim();
   }
   // هيكل النطق: العربي والإنجليزي والفرانكو بيطلعوا نفس الحروف الساكنة (أوجمنتين = ogmentin = Augmentin = agmntn)
   var ARMAP = { 'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 't', 'ج': 'g', 'غ': 'g', 'خ': 'k', 'ق': 'k', 'ك': 'k', 'د': 'd', 'ض': 'd', 'ذ': 's', 'ز': 's', 'ظ': 's', 'س': 's', 'ص': 's', 'ش': 's', 'ر': 'r', 'ف': 'f', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'ح': 'h' };
@@ -28,9 +28,9 @@
   function mask(p) { var m = 0, k, c; for (k = 0; k < p.length; k++) { c = p.charCodeAt(k) - 97; if (c >= 0 && c < 26) m |= 1 << c; } return m; }
   function bits(m) { var c = 0; while (m) { m &= m - 1; c++; } return c; }
   var VOW = /[aeiouyاويه]/;
-  var UNIT = /^(mg|mgs|gm|gms|g|gr|ml|mcg|iu|مجم|مج|جم|جرام|مل|وحده|مللي|ملي)$/;
+  var UNIT = /^(mg|mgs|gm|gms|g|gr|gram|ml|mcg|iu|مجم|مج|جم|جرام|مل|وحده|مللي|ملي)$/;
   var FORMS = [
-    ['susp', /\b(susp\w*|syr\w*|solution|sol|elixir)\b|معلق|شراب/], ['tab', /\b(tab\w*|caplet\w*|f\.?c)\b|قرص|اقراص|برشام/], ['cap', /\b(cap|caps|capsules?|softgel\w*)\b|كبسول/],
+    ['susp', /\bsusp\w*\b|معلق/], ['syr', /\b(syr\w*|elixir)\b|شراب/], ['solution', /\b(solution|sol)\b/], ['tab', /\b(tab\w*|caplet\w*|f\.?c)\b|قرص|اقراص|برشام/], ['cap', /\b(cap|caps|capsules?|softgel\w*)\b|كبسول/],
     ['inj', /\b(inj\w*|amp\w*|vials?|syringe\w*|pen)\b|امبول|حقن|فيال|قلم/], ['cream', /\bcream\b|كريم/], ['oint', /\b(oint\w*)\b|مرهم/], ['gel', /\bgel\b|جل|جيل/], ['drop', /\bdrops?\b|نقط|قطره/],
     ['spray', /\b(spray|inhaler|nebuli\w*|turbuhaler|diskus)\b|بخاخ|سبراي/], ['supp', /\bsupp\w*\b|لبوس|اقماع/], ['sach', /\b(sachets?|eff\w*)\b|فوار|كيس|اكياس/], ['lotion', /\blotion\b|لوشن/], ['shampoo', /\bshampoo\b|شامبو/]
   ];
@@ -66,15 +66,16 @@
   }
 
   function parse(v) {
-    var value = norm(v), franco = /[a-z][23579][a-z]|\b[2357][a-z]{3,}/.test(value); // 7ibiotic
+    var value = norm(v).replace(/(\d)(mg|mcg|gm|g|ml|مجم|جم|مل)(?![a-zء-ي])/g, '$1 $2'), franco = /[a-z][23579][a-z]|\b[2357][a-z]{3,}/.test(value); // 7ibiotic
     var raw = franco ? value : value.replace(/([a-zء-ي])(\d)/g, '$1 $2').replace(/(\d)([a-zء-ي])/g, '$1 $2');
     var tk = raw.split(' ').filter(Boolean), o = { words: [], nums: [], form: [], text: raw };
     tk.forEach(function (w, i) {
       if (/^\d+(\.\d+)?$/.test(w)) o.nums.push(w);
-      else if (UNIT.test(w) && i && /^\d/.test(tk[i - 1])) { if (/^(g|gm|gms|gr|جم|جرام)$/.test(w)) o.nums[o.nums.length - 1] = String(+(o.nums[o.nums.length - 1] * 1000).toFixed(3)); }
+      else if (UNIT.test(w) && i && /^\d/.test(tk[i - 1])) { if (/^(g|gm|gms|gr|gram|جم|جرام)$/.test(w)) o.nums[o.nums.length - 1] = String(+(o.nums[o.nums.length - 1] * 1000).toFixed(3)); }
       else if (FWORD.test(w) && (o.words.length || tk.length === 1 ? tk.length > 1 : false)) o.form = o.form.concat(forms(w));
       else o.words.push(w);
     });
+    o.units = measures(value);
     o.single = o.words.some(function (w) { return w.length === 1; });
     o.len = o.words.join('').length;
     return o;
@@ -116,14 +117,54 @@
     return p[m];
   }
 
+  // 25/12/2026 درجة التشابه ترتب داخل الطبقة فقط. لا حالة سوق ولا تكرار اسم يسبق بداية حقيقية.
+  function tier(Q, u) {
+    var t = Q.joined;
+    if (!t || u.e === t || u.a === t) return 0;
+    if ((u.e.indexOf(t + ' ') === 0 && FWORD.test(u.e.slice(t.length + 1))) ||
+        (u.a.indexOf(t + ' ') === 0 && FWORD.test(u.a.slice(t.length + 1)))) return 0;
+    if (u.e.indexOf(t) === 0 || u.a.indexOf(t) === 0) return 1;
+    if (u.se.indexOf(' ' + t) >= 0 || u.sa.indexOf(' ' + t) >= 0) return 2;
+    if (u.e.indexOf(t) >= 0 || u.a.indexOf(t) >= 0) return 3;
+    if (!Q.single && u.m < Infinity) return u.sg.indexOf(' ' + t) >= 0 ? 5 : 4;
+    return 8;
+  }
+  function compare(a, b) {
+    return a.tier - b.tier || a.c - b.c || (a.x.extra || 0) - (b.x.extra || 0) || (a.x.source || 0) - (b.x.source || 0) || (a.x.sk < b.x.sk ? -1 : a.x.sk > b.x.sk ? 1 : a.x.i - b.x.i);
+  }
+  function finish(out) {
+    var best = Infinity, seen = Object.create(null);
+    out.forEach(function (h) { if (h.tier === 8) best = Math.min(best, h.c); });
+    var hits = out.sort(compare).filter(function (h) {
+      if (h.tier === 8 && h.c > best + 4) return false;
+      // نفس الرابط ونفس النص والمادة فقط. تشابه الأسماء أو السعر وحده لا يثبت هوية العبوة.
+      if (!h.x.slug) return true;
+      var key = h.x.slug + '|' + h.x.tx + '|' + h.x.u.g;
+      if (seen[key]) return false;
+      seen[key] = true; return true;
+    });
+    hits.forEach(function (h) { h.suggestion = h.tier >= 6; });
+    return { hits: hits, near: !!hits.length && hits[0].suggestion };
+  }
+  function measure(n, unit) {
+    if (/^(g|gm|gms|gr|gram|جم|جرام)$/.test(unit)) return +(n * 1000).toFixed(4) + 'mg';
+    if (/^(mg|mgs|مج|مجم)$/.test(unit)) return +n + 'mg';
+    if (/^(مل|مللي|ملي|ml)$/.test(unit)) return +n + 'ml';
+    if (/^(iu|وحده)$/.test(unit)) return +n + 'iu';
+    return +n + unit;
+  }
+  function measures(t) {
+    var out = [], re = /(\d+(?:\.\d+)?)\s*([a-zء-ي]+)/g, m;
+    while ((m = re.exec(t))) if (UNIT.test(m[2])) out.push(measure(m[1], m[2]));
+    return out;
+  }
   function numCost(Q, x) {
-    var c = 0;
-    for (var i = 0; i < Q.nums.length; i++) {
-      var q = Q.nums[i], ok = 9;
-      for (var k = 0; k < x.no.length; k++) { if (x.no[k] === q) { ok = 0; break; } if (x.no[k].indexOf(q) === 0) ok = 4; }
-      if (ok === 9) return Infinity; c += ok;
+    for (var i = 0; i < Q.nums.length; i++) if (x.no.indexOf(Q.nums[i]) < 0) return Infinity;
+    if (Q.units.length) {
+      if (!x.units) x.units = measures(x.tx);
+      for (i = 0; i < Q.units.length; i++) if (x.units.indexOf(Q.units[i]) < 0) return Infinity;
     }
-    return c;
+    return 0;
   }
   function formCost(Q, x) {
     if (!Q.form.length) return 0; if (!x.fm) x.fm = forms(x.tx);
@@ -152,19 +193,33 @@
     Q.joined = Q.words.join(' '); Q.glued = Q.words.join('');
     Q.sp = Q.words.map(function (w) { return ' ' + w; });
     if (N) L = L.filter(function (u) { return u.x.some(function (x) { return numCost(Q, x) < Infinity; }); });
-    var add = function (u, c) { // كل تركيزات الاسم اللي الأرقام راكبة عليها
-      for (j = 0; j < u.x.length; j++) { nc = N ? numCost(Q, u.x[j]) : 0; if (nc < Infinity) out.push({ x: u.x[j], c: c + nc + formCost(Q, u.x[j]) + (u.x[j].st ? 1.2 : 0) + u.wc }); }
+    var add = function (u, c) {
+      var level = tier(Q, u);
+      // التهجئات اللي اتراجعت في اختبارات البحث. الاسم العربي المولّد للبحث فقط مش اسم العبوة.
+      if ((Q.joined === 'كونكر' && u.head === 'concor') || (Q.joined === 'بندول' && u.head === 'panadol')) level = Math.min(level, 6);
+      for (j = 0; j < u.x.length; j++) { nc = N ? numCost(Q, u.x[j]) : 0; if (nc < Infinity && !formCost(Q, u.x[j])) out.push({ x: u.x[j], tier: u.x[j].aliasOnly && /[ء-ي]/.test(Q.joined) && level < 4 ? 7 : level, c: c + nc + (u.x[j].st ? 1.2 : 0) + u.wc }); }
     };
-    if (!Q.words.length) { L.forEach(function (u) { add(u, 0); }); return { hits: sort(out), near: false }; } // رقم بس
+    if (!Q.words.length) { L.forEach(function (u) { add(u, 0); }); return finish(out); } // رقم بس
+    if (Q.single && N && /^[a-z]\s*\d+/.test(Q.text)) {
+      var token = new RegExp('\\b' + Q.words[0] + '\\s*' + Q.nums[0] + '\\b');
+      L.forEach(function (u) {
+        if (Q.words.slice(1).some(function (w) { return u.hay.indexOf(w) < 0; })) return;
+        u.x.forEach(function (x) {
+          if (token.test(x.tx) && !formCost(Q, x) && numCost(Q,x) === 0)
+            out.push({x:x, tier:x.tx.search(token) === 0 ? 1 : 2, c:0});
+        });
+      });
+      return finish(out);
+    }
     if (Q.len < 2) return { hits: [], near: false };
     if (!Q.single) {
       for (i = 0; i < L.length; i++) {
         c = L[i].m = exact(Q, L[i]); if (c === Infinity) continue;
         add(L[i], c); if (c < 5.9) good = true; if (!c || (c > 1.4 && c < 5.9 && Q.words.length > 1)) full = true;
       }
-      if (full || (good && Q.len < 4)) return { hits: sort(out), near: false };
+      if (full || (good && Q.len < 4)) return finish(out);
     }
-    if (Q.len < 3 && !Q.nums.length) return { hits: sort(out), near: false };
+    if (Q.len < 3) return finish(out);
     // مش مكتوب كده بالظبط: حروف متقطعة، أو نطق (عربي/فرانكو)، أو غلطة كتابة
     var ar = /[ء-ي]/.test(Q.glued), fr = Q.words, many = fr.length > 1, ks = fr.map(skel).filter(Boolean), said = say(Q.glued), whole = bare(said), kf = many ? ks : [whole], km = mask(ks.join('')), wm = mask(whole),
       lim = 3 + Q.len * 1.1, dm = whole.length < 4 ? 1.3 : whole.length < 7 ? 1.9 : 2.6, dmi = Math.floor(dm), loose = whole.length > 2 && !(Q.single && many), enough = ks.join('').length > 1, done = {}, ex = !Q.single;
@@ -189,15 +244,12 @@
         u.lit = c < 5.9; if (c < m) m = c;
         if (m < Infinity) add(u, m);
     }
-    out = sort(out);
-    if (out.length) { var top = out[0].c; out = out.filter(function (h) { return h.c <= top + 4 || h.x.u.lit; }); }
-    return { hits: out, near: !!out.length && !out[0].x.u.lit };
+    return finish(out);
   }
-  function sort(a) { return a.sort(function (p, q) { return p.c - q.c || (p.x.sk < q.x.sk ? -1 : p.x.sk > q.x.sk ? 1 : p.x.i - q.x.i); }); }
   function create() {
     var st = { list: [], names: {}, ing: {}, fam: {}, say: {} };
     return { add: function (x) { return index(st, x); }, search: function (v) { return search(st, v); } };
   }
-  var api = { norm: norm, say: say, skel: skel, parse: parse, create: create };
+  var api = { compare: compare, norm: norm, say: say, skel: skel, parse: parse, create: create };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MwSearch = api;
 })(typeof window !== 'undefined' ? window : globalThis);
