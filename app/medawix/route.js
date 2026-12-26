@@ -15,7 +15,8 @@ export function GET() {
   const off = marketItems.filter((m) => m.status).length, all = items.length + (MARKET ? marketItems.length + moreItems.length : 0);
   const faq = [
     ['إزاي أعرف سعر الدوا؟', 'اكتب اسم الدوا بالعربي أو الإنجليزي، أو اكتب المادة الفعالة. اختار الاسم والتركيز المكتوبين على العلبة عشان تشوف السعر وتاريخه.'],
-    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف، وافتح «روشتتي». اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة.'],
+    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف، وافتح «روشتتي». اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة، أو بالشريط للأصناف اللي عدد شرايطها مؤكد عندنا.'],
+    ['سعر الشريط بيتحسب إزاي؟', 'سعر العلبة مقسوم على عدد الشرايط. بيظهر بس للأصناف اللي عدد شرايطها مؤكد، والباقي بنعرض سعر القرص. راجع العلبة قبل ما تعتمد عليه.'],
     ['البدايل مترتبة إزاي؟', 'بنعرض الأصناف اللي بنفس المادة الفعالة والتركيز والشكل الدوائي. الأسعار المحدّثة الأول، وبعدها التقريبية. جوه كل مجموعة بنرتّب من الأرخص للأغلى بسعر الوحدة، زي سعر القرص. مفيش شركة بتدفع عشان تطلع فوق.'],
     ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
     ['إزاي أقارن تكلفة العبوات؟', 'افتح الصنف واضغط «قارن التكلفة». المقارنة للعبوات اللي بياناتها كافية، وبتحسب سعر الوحدة وتكلفة العلب الكاملة لعدد تختاره. القرار العلاجي للدكتور والصيدلي.'],
@@ -30,7 +31,8 @@ export function GET() {
     <label for="mw-filter">ابحث بالاسم أو المادة بين العبوات القابلة للمقارنة</label>
     <input id="mw-filter" type="search" autocomplete="off" placeholder="اكتب اسم الصنف أو المادة">
     <p role="status"></p><div id="mw-options"></div><button type="button" id="mw-next" hidden>عرض المزيد</button></details>
-    <a href="/favorites">راقب الدواء من المفضلة</a></div>`;
+    <a href="/favorites">راقب الدواء من المفضلة</a>
+    <a href="/notebook">كشكول نواقص الصيدلية</a></div>`;
   const body = `<div class="mw-home"><div class="wrap mw-intro">
 <div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
 <h1>دوا <span>بكام؟</span></h1>
@@ -64,5 +66,5 @@ ${tools}
       { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
       { '@type': 'FAQPage', inLanguage: 'ar-EG', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
     ] },
-    scripts: '<script type="application/json" id="mw-observations">'+JSON.stringify(history).replace(/</g,'\\u003c')+'</script><script src="/medawix-search.js" defer></script><script src="/drug-guide.js" defer></script>' }));
+    scripts: '<script type="application/json" id="mw-observations">'+JSON.stringify(history).replace(/</g,'\\u003c')+'</script><script src="/medawix-search.js" defer></script><script src="/medawix-notebook.js" defer></script><script src="/drug-guide.js" defer></script>' }));
 }

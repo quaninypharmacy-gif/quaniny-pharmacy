@@ -34,3 +34,13 @@ test('أصناف الموزع التاني (كود i): العربي بنفس أ�
   const aug = L.find((m) => /^AUGMENTIN 228\.5/.test(m.en)); if (aug) assert.match(aug.ar, /228\.5/);
   assert.ok(!L.some((m) => /^HI BIOTIC/.test(m.en)), 'موجود باسم Hibiotic');
 });
+test('كوزمتكس ومستلزمات (كود k): سعر مستهلك بس، ومفيش مورد ولا كوانيني ولا دوا', () => { // 🆕 26/12/2026
+  const L = moreItems.filter((m) => m.code.startsWith('k')); assert.ok(L.length > 3000 && L.length < 4500, String(L.length));
+  const names = new Set(moreItems.filter((m) => !m.code.startsWith('k')).map((m) => m.ar.replace(/\s/g, '')));
+  for (const m of L) {
+    assert.match(m.code, /^k\d+$/); assert.equal(m.medicine, 0, m.ar); assert.equal(m.key, null, m.ar); assert.equal(m.ingredient, '', m.ar);
+    assert.doesNotMatch(m.ar, /كوانين|quaniny|[أا]ورينت ميد|مخزن|أوريجينال قها|قليوب|جمهور|غير مسعر|شكل جديد|(?<!(^| )عل)ى( |$)/i, m.ar);
+    assert.doesNotMatch(m.ar, /(^| )[ء-ي] [ء-ي] [ء-ي]( |$)/, m.ar); assert.ok(!names.has(m.ar.replace(/\s/g, '')), m.ar);
+  }
+  for (const w of ['بامبرز', 'أوبال', 'زولا', 'جيليت', 'فوكس']) assert.ok(L.some((m) => m.ar.includes(w)), w);
+});

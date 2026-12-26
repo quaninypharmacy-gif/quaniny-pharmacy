@@ -235,3 +235,23 @@
  .mw-favs li>em{grid-column:2/-1}
  .mw-tool small{display:block;margin:0}
 }
+/* 26/12/2026 سعر الشريط وكشكول النواقص */
+.mw .med-results em:has(small){max-width:96px}.mw .med-results em small{display:block;white-space:nowrap;font-size:var(--fs-sm);font-weight:500;color:var(--ink-soft);line-height:1.35}
+.mw .dg-price .mw-strip{flex-basis:100%;margin:2px 0 0;color:var(--ink)}.mw .mw-strip b{color:var(--mw-teal)}.mw .mw-strip span{color:var(--ink-soft);font-size:var(--fs-sm)}
+.mw-by{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mw-by button{min-height:44px;padding:0 14px;border:0;background:#fff;font:inherit;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.mw-by button[aria-pressed=true]{background:var(--purple-deep);color:#fff}
+.mw .dg-lr{flex-wrap:wrap;row-gap:8px}.mw .dg-act{flex-wrap:wrap;gap:10px}
+.mw-hand{margin:0 0 20px}.mw-hand label{display:block;font-size:var(--fs-sm);color:var(--ink-soft);margin-bottom:6px}
+.mw-hand div{display:flex;gap:8px}.mw-hand input{flex:1;min-width:0;min-height:44px;font:inherit;padding:6px 12px;border:1px solid var(--ink-soft);border-radius:10px;background:#fff}
+.mw-hand .btn{margin:0}
+.mw-notes{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:#fff}
+.mw-notes li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 12px;padding:12px;border-bottom:1px solid var(--line)}.mw-notes li:last-child{border:0}
+.mw-notes li>div:first-child{overflow-wrap:anywhere}
+.mw-notes a,.mw-notes b{display:block;font-weight:700;color:var(--purple-deep);text-decoration:none}.mw-notes b,.mw-notes [dir=ltr]{text-align:right}
+.mw-notes span{display:block;font-size:var(--fs-sm);color:var(--ink-soft)}
+.mw-notes .dg-step input{width:3.2em;min-height:44px;border:0;background:none;font:inherit;font-weight:700;text-align:center}
+.mw-notes .dg-step input[aria-invalid=true]{outline:2px solid #b3261e}
+.mw-note-sum{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--brand-mint)}
+@media(max-width:560px){.mw-notes li{grid-template-columns:minmax(0,1fr) auto}.mw-notes li>div:first-child{grid-column:1/-1}.mw-notes .dg-step{justify-self:start}}
+.mw .dg-cost .mw-su{display:block}

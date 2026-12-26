@@ -5,6 +5,8 @@
   var nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   function money(n) { return nf.format(n) + ' جنيه'; }
   function boxes(n) { return n === 1 ? 'علبة واحدة' : n === 2 ? 'علبتين' : n <= 10 ? n + ' علب' : n + ' علبة'; }
+  function sheets(n) { return n === 1 ? 'شريط واحد' : n === 2 ? 'شريطين' : n <= 10 ? n + ' شرايط' : n + ' شريط'; }
+  function qty(r) { return r.strip ? sheets(r.boxes) : boxes(r.boxes); }
   function dmy(d) { return d.split('-').reverse().map(Number).join('/'); }
   function dates(s) {
     var d = s.rows.map(function (r) { return r.date; }).filter(Boolean).sort(), a = d[0], b = d[d.length - 1];
@@ -14,12 +16,13 @@
   function iso(t) { return '\u2066' + t + '\u2069'; } // اسم إنجليزي جوه سطر عربي مايتقلبش
   function name(r) { return r.ltr ? iso(r.ar) : r.ar; }
   function lasts(r) { return r.days ? 'تكفي ' + (r.days === 1 ? 'يوم' : r.days === 2 ? 'يومين' : r.days + (r.days <= 10 ? ' أيام' : ' يوم')) : ''; }
-  var NOTE = 'تقدير بعلب كاملة. السعر الأكيد هو المطبوع على العلبة.';
+  function anyStrip(s) { return s.rows.some(function (r) { return r.strip; }); }
+  function note(s) { return 'تقدير ' + (anyStrip(s) ? 'بعلب أو شرايط كاملة' : 'بعلب كاملة') + '. السعر الأكيد هو المطبوع على العلبة.'; }
   function missing(s) { return s.out.length ? 'مش محسوب (من غير سعر): ' + s.out.join('، ') : ''; }
   function text(s) {
     return ['*' + title(s) + '*', ''].concat(s.rows.map(function (r, i) {
-      return (i + 1) + '. ' + name(r) + '\n' + boxes(r.boxes) + (r.boxes > 1 ? ' × ' + nf.format(r.price) : '') + ' = ' + money(r.sum) + (lasts(r) ? ' (' + lasts(r) + ')' : '') + (r.approx ? ' - سعر تقريبي' : '');
-    }), ['', '*الإجمالي: ' + money(s.total) + '*'], missing(s) || [], ['', dates(s) + '. ' + NOTE, 'اتحسب على https://medawix.com/calculator']).join('\n');
+      return (i + 1) + '. ' + name(r) + '\n' + qty(r) + (r.boxes > 1 ? ' × ' + nf.format(r.price) : '') + ' = ' + money(r.sum) + (lasts(r) ? ' (' + lasts(r) + ')' : '') + (r.approx ? ' - سعر تقريبي' : '');
+    }), ['', '*الإجمالي: ' + money(s.total) + '*'], missing(s) || [], ['', dates(s) + '. ' + note(s), 'اتحسب على https://medawix.com/calculator']).join('\n');
   }
   // ملف PDF من صور JPEG، صفحة لكل صورة A4. من غير مكتبة: العربي بيترسم صح على canvas، وخطوط الـ PDF العادية مابتوصّلش الحروف
   function pdf(pages) { // pages = [{jpeg:Uint8Array, w, h}]
@@ -61,7 +64,7 @@
     font(46, 1, 1); put(title(s), R, 236, 'right', PURPLE);
     font(26); put(dates(s) + (pages > 1 ? ' · صفحة ' + no + ' من ' + pages : ''), R, 284, 'right', SOFT);
     y = 324; c.fillStyle = '#f1edf6'; c.fillRect(M, y, R - M, 58);
-    font(26, 1); put('الصنف', R - 20, y + 38, 'right', PURPLE); put('العدد', 560, y + 38, 'center', PURPLE); put('سعر العلبة', 380, y + 38, 'center', PURPLE); put('الإجمالي', M + 20, y + 38, 'left', PURPLE);
+    font(26, 1); put('الصنف', R - 20, y + 38, 'right', PURPLE); put('العدد', 560, y + 38, 'center', PURPLE); put(anyStrip(s) ? 'سعر الواحدة' : 'سعر العلبة', 380, y + 38, 'center', PURPLE); put('الإجمالي', M + 20, y + 38, 'left', PURPLE);
     y += 58;
     rows.forEach(function (r, i) {
       // الاسم الطويل بيصغر، وبعدها ينزل سطر تاني: التركيز والعدد فى آخره ومايتقصوش
@@ -72,7 +75,7 @@
       else put(label, R - 20, y + 46, 'right', '#211a2b');
       font(23); var sub = [r.en && r.en !== r.ar ? iso(r.en) : '', lasts(r), r.approx ? 'سعر تقريبي' : ''].filter(Boolean).join(' · ');
       put(fit(c, sub, R - 20 - 650), R - 20, y + (two.length > 1 ? 92 : 84), 'right', SOFT);
-      font(28); put(boxes(r.boxes), 560, y + 62, 'center', '#211a2b'); put(nf.format(r.price), 380, y + 62, 'center', '#211a2b');
+      font(28); put(qty(r), 560, y + 62, 'center', '#211a2b'); put(nf.format(r.price), 380, y + 62, 'center', '#211a2b');
       font(30, 1); put(nf.format(r.sum), M + 20, y + 62, 'left', '#211a2b');
       y += ROW; c.fillStyle = '#e4dfeb'; c.fillRect(M, y, R - M, 2);
     });
@@ -82,7 +85,7 @@
       y += 96; if (s.out.length) { font(24); wrap(c, missing(s), R - M).slice(0, 3).forEach(function (l) { y += 40; put(l, R, y, 'right', '#7c3613'); }); }
     }
     c.fillStyle = '#e4dfeb'; c.fillRect(M, PH - 176, R - M, 2); font(24);
-    put(NOTE + ' مش بديل عن الدكتور أو الصيدلي.', R, PH - 132, 'right', SOFT);
+    put(note(s) + ' مش بديل عن الدكتور أو الصيدلي.', R, PH - 132, 'right', SOFT);
     font(26, 1); put('احسب روشتتك مجانًا على medawix.com', R, PH - 88, 'right', TEAL);
     return new Promise(function (ok, no2) { cv.toBlob(function (b) { if (!b) return no2(Error('canvas')); b.arrayBuffer().then(function (a) { ok({ jpeg: new Uint8Array(a), w: PW, h: PH }); }, no2); }, 'image/jpeg', 0.9); });
   }
