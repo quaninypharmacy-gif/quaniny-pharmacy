@@ -26,7 +26,6 @@
 .insights .mi-source li{margin:6px 0}
 .insights .mi-source a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
 .insights #mi-more{margin:18px auto 0;display:block}
-.mi-tabs{display:flex;gap:6px;margin:0 0 20px;padding:4px;border:1px solid var(--line);border-radius:14px;background:white}
 .insights .mi-tabs a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-size:15px;color:var(--purple-deep);text-decoration:none}
 .insights .mi-tabs a[aria-current]{background:var(--purple-deep);color:white}
 .mi-moves table{margin-top:12px}
@@ -62,3 +61,4 @@
 @media(max-width:600px){.insights .mi-title{flex-direction:column;align-items:flex-start;gap:0}}
 @media(scripting:enabled){.insights .mi-tools[hidden]{display:flex!important;visibility:hidden}}
 @media(max-width:600px){.insights .mi-tools input{flex:1 0 100%}.insights .mi-tools select{flex:1;padding-inline:6px}}
+.mw-chart li,.insights .mi-empty{margin-block:16px;padding:16px;background:#f4f1f8;border-radius:14px;color:#40205f}.mw-chart meter{display:block;width:100%;height:20px;accent-color:#00786b}

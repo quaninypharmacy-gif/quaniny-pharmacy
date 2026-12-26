@@ -1,6 +1,5 @@
 /* medawix.com (دليل الأدوية): البحث + البدائل + حساب الروشتة.
-   🆕 25/12/2026 الحاسبة بقت صفحة لوحدها /calculator: القايمة (رابط الصنف والعدد بس) فى تخزين التبويب عن طريق mwRx فى medawix.js،
-   مابتتبعتش، وبتتمسح لما التبويب يتقفل. السعر بيتقري من الدليل كل مرة، مابيتخزنش.
+   26/12/2026 mwRx بيحفظ معرفات العبوات والكميات على نفس المتصفح، والأسعار بتتقري من الدليل.
    🆕 24/12/2026 مفيش أفضلية لأصناف معينة فى البحث، والبدايل بحداثة السعر ثم الأرخص. ومفيش سلة ولا طلب (قرار الصيدلي).
    الجرعة بيكتبها الزائر من روشتته — إحنا مابنقترحش جرعة ولا مدة. */
 (function (root) {
@@ -160,9 +159,9 @@
   function heart(x) {
     if (rx || note) return '';
     var on = root.mwFav.has(x.slug);
-    return '<button type="button" class="mw-heart' + (on ? ' on' : '') + '" data-fav="' + esc(x.slug) + '" data-label="' + esc(x.ar || x.en) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'شيل من المفضلة' : 'احفظ فى المفضلة') + ' · ' + esc(x.ar || x.en) + '">' + HEART + '</button>';
+    return '<button type="button" class="mw-heart' + (on ? ' on' : '') + '" data-fav="' + esc(x.slug) + '" data-label="' + esc(x.ar || x.en) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'حذف من المفضلة' : 'احفظ فى المفضلة') + ' · ' + esc(x.ar || x.en) + '">' + HEART + '</button>';
   }
-  function markHeart(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'شيل من المفضلة' : 'احفظ فى المفضلة') + (b.dataset.label ? ' · ' + b.dataset.label : '')); }
+  function markHeart(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'حذف من المفضلة' : 'احفظ فى المفضلة') + (b.dataset.label ? ' · ' + b.dataset.label : '')); }
   function word(h) { return /^[a-z]/.test(h) ? h[0].toUpperCase() + h.slice(1) : h; }
   // 🆕 24/12/2026 طلب الصيدلي: أول نتيجة تطلع ومعاها أرخص البدايل بأسعارها على طول، من غير ما يفتح الصنف
   function topHit(x, alts) {
@@ -372,7 +371,7 @@
   function pick(i, quiet) { cur = i; if (window.track) track('guide_item', { source: DB[i].sup ? 'distributor' : DB[i].market ? 'market' : 'ours', photo: DB[i].img ? 1 : 0 }); // العدد والنوع بس، من غير اسم الصنف
      showAll = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }
 
-  // 25/12/2026 حالة البحث والروشتة في ذاكرة التبويب فقط. السجل بيشيل رقم ترتيب محلي.
+  // 25/12/2026 حالة البحث في ذاكرة التبويب فقط. السجل بيحفظ رقم ترتيب محلي.
   var nav = [], currentStep = -1;
   function showResults(entry) {
     lastSearch = entry; cur = -1; panel.innerHTML = '';
@@ -400,13 +399,14 @@
   });
 
   function issue(l) {
+    if (l.s && item(l) && !inStrips(l,item(l))) return 'عدد الشرائط مبقاش مؤكد. احذف الصنف وضيفه بالعلبة لو مناسب.';
     if (l.bad || l.perDay < 0 || l.perDay > 50 || (l.perDay * 2) % 1) return 'راجع الكمية اليومية. الحد ٥٠ وبزيادات نصف وحدة.';
     if (l.days < 0 || l.days > 365 || l.days % 1) return 'اكتب عدد أيام صحيح من ١ إلى ٣٦٥.';
     if (!!l.days !== !!l.perDay) return 'كمّل الكمية اليومية وعدد الأيام، أو امسح الخانتين لحساب العلب يدويًا.';
     return '';
   }
   function lineHtml(l, k) {
-    var d = item(l), del = function (n) { return '<button type="button" class="dg-x" data-del="' + k + '" aria-label="شيل ' + esc(n) + '">شيل</button>'; };
+    var d = item(l), del = function (n) { return '<button type="button" class="dg-x" data-del="' + k + '" aria-label="حذف ' + esc(n) + '">حذف</button>'; };
     if (!d) return '<li data-k="' + k + '"><div class="dg-lt"><b dir="ltr">' + esc(l.slug.replace(/^[xs]-/, '').replace(/-/g, ' ')) + '</b>' + del('الصنف') + '</div><p class="dg-note">' +
       (MK === 'ready' ? 'الصنف ده مابقاش فى الدليل، ومش محسوب فى الإجمالي.' : MK === 'partial' ? 'السعر ماحمّلش. <button type="button" data-retry>جرّب تاني</button>' : 'بنجهّز السعر…') + '</p></li>';
     var name = '<b><a href="/#' + encodeURIComponent(d.slug) + '"' + ltr(d) + '>' + esc(d.ar) + '</a></b>', en = d.en && d.en !== d.ar ? '<p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' : '';
@@ -447,13 +447,28 @@
       out: lines.filter(function (l) { return known.indexOf(l) < 0; }).map(function (l) { var d = item(l); return d ? d.ar : l.slug.replace(/^[xs]-/, '').replace(/-/g, ' '); }) };
   }
   function shareState() { var off = !rxData(); rx.querySelectorAll('[data-share]').forEach(function (b) { b.disabled = off; }); }
-  function save() { root.mwRx.write(lines); }
+  function save() {
+    return root.mwRx.write(lines.map(function(l){
+      var d=item(l);
+      return {slug:l.slug,s:l.s,boxes:d && !issue(l) ? boxesOf(l,d) : l.boxes};
+    }));
+  }
   var waiting = false;
   function keepFocus(fn) { // إعادة الرسم ماتطيرش المؤشر من خانة الجرعة
     var a = document.activeElement, f = rx.contains(a) && a.getAttribute('data-f'), k = f && a.closest('li').getAttribute('data-k');
     fn(); if (f) { var n = rx.querySelector('[data-k="' + k + '"] [data-f="' + f + '"]'); if (n) n.focus({ preventScroll: true }); }
   }
   function drawRx() {
+    if (lines.some(function(l){return l.legacy;}) &&
+        lines.every(function(l){return !l.legacy || item(l) || MK==='ready';})){
+      lines.forEach(function(l){
+        if(!l.legacy)return;
+        var d=item(l);
+        if(d && !issue(l))l.boxes=boxesOf(l,d);
+        delete l.legacy; l.days=0; l.perDay=0;
+      });
+      save();
+    }
     var jp = panel.querySelector('.dg-jump'); if (jp) jp.innerHTML = jump();
     if (!rx) return;
     waiting = lines.some(function (l) { return !item(l); });
@@ -546,13 +561,13 @@
       var bk = b.closest('li').getAttribute('data-k'); if (g('data-by') === '1') lines[+bk].s = 1; else delete lines[+bk].s;
       save(); drawRx(); var bb = rx.querySelector('[data-k="' + bk + '"] [data-by="' + g('data-by') + '"]'); if (bb) bb.focus({ preventScroll: true });
     }
-    else if (g('data-del') != null) { lines.splice(+g('data-del'), 1); save(); drawRx(); q.focus({ preventScroll: true }); }
+    else if (g('data-del') != null) { if (!window.confirm('حذف الصنف من روشتتي؟')) return; lines.splice(+g('data-del'), 1); save(); drawRx(); q.focus({ preventScroll: true }); }
     else if (g('data-swap') != null) {
       var l = lines[+g('data-swap')], w = best(l, item(l)); if (!w) return;
       if (lines.some(function (o) { return o !== l && o.slug === w.alt.slug; })) { b.textContent = 'البديل موجود فى القايمة'; return; }
       l.boxes = w.boxes; l.slug = w.alt.slug; save(); drawRx();
     }
-    else if (g('data-step') != null) { var s = lines[+b.closest('li').getAttribute('data-k')], by1 = g('data-step'), row1 = b.closest('li').getAttribute('data-k'); s.boxes = Math.max(1, Math.min(99, s.boxes + +by1)); save(); drawRx(); var again = rx.querySelector('[data-k="' + row1 + '"] [data-step="' + by1 + '"]'); if (again) again.focus({ preventScroll: true }); }
+    else if (g('data-step') != null) { var s = lines[+b.closest('li').getAttribute('data-k')], by1 = g('data-step'), row1 = b.closest('li').getAttribute('data-k'); s.boxes = Math.max(1, Math.min(Math.max(99,s.boxes), s.boxes + +by1)); save(); drawRx(); var again = rx.querySelector('[data-k="' + row1 + '"] [data-step="' + by1 + '"]'); if (again) again.focus({ preventScroll: true }); }
     else if (g('data-clear') != null) {
       if (!b.armed) { b.armed = true; b.textContent = 'اضغط تاني عشان تمسح الكل'; setTimeout(function () { b.armed = false; b.textContent = 'امسح الروشتة'; }, 4000); return; }
       lines = []; save(); drawRx(); q.focus({ preventScroll: true });
@@ -591,6 +606,9 @@
     });
   }
   // رجوع من صفحة تانية (المتصفح بيرجّع الصفحة زي ما كانت): القايمة الأحدث فى التخزين
+  window.addEventListener('storage', function(e){
+    if (!e.key || e.key==='mwRx2') { lines=root.mwRx.read(); if(rx){drawRx(); startRx();} }
+  });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { lines = root.mwRx.read(); if (rx) { drawRx(); startRx(); } else drawRx(); } });
   panel.addEventListener('error', function (e) { // صورة ماوصلتش ← تختفي هي وجملتها
     if (!e.target.classList.contains('dg-img')) return;
@@ -646,7 +664,7 @@
     favWaiting = false;
     if (!l.length) { fav.innerHTML = favEmpty; return; }
     fav.innerHTML = '<ul class="mw-favs">' + l.map(function (slug) {
-      var d = DB && DB[at[slug]], h = '<button type="button" class="mw-heart on" data-label="' + esc(d ? d.ar : slug) + '" data-fav="' + esc(slug) + '" aria-pressed="true" aria-label="شيل من المفضلة · ' + esc(d ? d.ar : slug) + '">' + HEART + '</button>';
+      var d = DB && DB[at[slug]], h = '<button type="button" class="mw-heart on" data-label="' + esc(d ? d.ar : slug) + '" data-fav="' + esc(slug) + '" aria-pressed="true" aria-label="حذف من المفضلة · ' + esc(d ? d.ar : slug) + '">' + HEART + '</button>';
       if (!d) {
         if (MK !== 'ready') favWaiting = true;
         return '<li><div><b dir="ltr">' + esc(slug.replace(/^[xs]-/, '').replace(/-/g, ' ')) + '</b><span>' + (MK === 'ready' ? 'مابقاش فى الدليل' : MK === 'partial' ? 'السعر ماحمّلش. <button type="button" data-retry>جرّب تاني</button>' : 'بنجهّز السعر…') + '</span></div>' + h + '</li>';

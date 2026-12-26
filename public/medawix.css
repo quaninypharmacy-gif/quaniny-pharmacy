@@ -98,7 +98,6 @@
   .mw .mw-head .wrap{justify-content:space-between;gap:4px}
   .mw .mw-brand img{width:124px}
   .mw .mw-head nav a{padding:0 7px;font-size:13px}
-  .mw-head nav a:first-child{display:none}
   .mw-title .eyebrow{font-size:13px}
   .mw-title h1{font-size:31px;margin:0}
   .mw-title p{line-height:1.65}
@@ -255,3 +254,24 @@
 .mw-note-sum{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--brand-mint)}
 @media(max-width:560px){.mw-notes li{grid-template-columns:minmax(0,1fr) auto}.mw-notes li>div:first-child{grid-column:1/-1}.mw-notes .dg-step{justify-self:start}}
 .mw .dg-cost .mw-su{display:block}
+
+/* 26/12/2026 خدمات الموقع والتطبيق في صف واحد، التمرير داخل الشريط فقط */
+.mw .mw-head .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.mw .mw-head .mw-brand img{width:145px}
+.mw .mw-head nav.mi-tabs{display:flex;align-items:center;gap:3px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b8d7d6 transparent;padding-block:3px;margin:0;border:0;white-space:nowrap}
+.mw .mw-head nav.mi-tabs a{flex:none;justify-content:center;min-height:44px;width:auto;padding:0 10px;font-size:15px;color:#43205e}
+.mw .mw-head nav.mi-tabs a[aria-current]{color:#fff;background:#43205e}
+.mw .mw-head nav.mi-tabs a:focus-visible{outline:3px solid #008374;outline-offset:-3px}
+.mw .mw-head nav.mi-tabs a[aria-current] #rx-count{background:white;color:#43205e}
+.mw-faq-link{text-align:center;padding:12px 0 28px}
+.mw-faq-link a,.mw .mi-source a{color:#006d62;text-underline-offset:4px;font-weight:700}
+.mw #faq{padding:16px 0;background:transparent}
+.mw #faq summary{cursor:pointer;font-weight:700;padding:12px 8px;color:#43205e}
+.mw .dg-x{min-width:44px;min-height:44px;color:#972543}
+@media(max-width:1160px){
+  .mw .mw-head .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:5px}
+  .mw .mw-head .mw-brand img{width:132px}
+  .mw .mw-head nav.mi-tabs{max-width:100%}
+  .mw .mw-head nav.mi-tabs a{font-size:14px;padding-inline:9px}
+}
+.mw .mw-head nav.mi-tabs{scroll-behavior:auto;-webkit-overflow-scrolling:touch;scroll-padding-inline:8px}

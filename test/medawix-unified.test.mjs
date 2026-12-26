@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import sharp from 'sharp';
+import {companies} from '../lib/medawix/companies.mjs';
+import {GET as manifest} from '../app/medawix/manifest.webmanifest/route.js';
+
+test('Medawix unified routes and install identity', async()=>{
+  const paths=['/','/calculator','/notebook','/insights','/shortages','/arrivals','/favorites','/indicators'];
+  const config=(await import('../next.config.mjs')).default;
+  const rewrites=await config.rewrites();
+  for(const path of paths){
+    const h=await (await import('../app/medawix'+(path==='/'?'':path)+'/route.js')).GET().text();
+    const nav=h.match(/<nav class="mi-tabs".*?<\/nav>/)[0];
+    assert.deepEqual(Array.from(nav.matchAll(/href="(.*?)"/g),m=>m[1]),paths);
+    assert.equal(nav.match(/aria-current/g).length,1);
+    assert.ok(nav.includes('href="'+path+'" aria-current="page"'));
+    assert.doesNotMatch(h,/شيل|>الكشكول</);
+    assert.ok(Object.values(rewrites).flat().some(x=>x.source===path && x.destination.startsWith('/medawix')),path);
+  }
+  const m=await manifest().json();
+  assert.equal(m.id,'/'); assert.equal(m.start_url,'/');assert.equal(m.scope,'/');
+  for(const purpose of ['any','maskable'])for(const size of [192,512]){
+    const icon=m.icons.find(x=>x.sizes===size+'x'+size && x.purpose===purpose);
+    const {data,info}=await sharp('public'+icon.src).removeAlpha().raw().toBuffer({resolveWithObject:true});
+    assert.equal(info.width,size);assert.equal(info.height,size);
+    let pixels=0;
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      if(data[(y*size+x)*3]>230)continue;
+      pixels++;
+      if(purpose==='maskable')assert.ok(Math.hypot(x+.5-size/2,y+.5-size/2)<size*.4);
+    }
+    assert.ok(pixels>size*size*.08);
+  }
+});
+
+test('Company rankings require dated authorized data, numeric shares and sales',()=>{
+  const d={verified_at:'2026-12-26',measure:'sales_value',unit:'EGP_billion',companies:[{name:'Example A',sales:1,share:5},{name:'Example B',sales:2,share:10}]};
+  assert.doesNotMatch(companies(d),/<meter/);
+  d.reuse_reference='test only';
+  const chart=companies(d);assert.match(chart,/<meter/);assert.ok(chart.indexOf('Example B')<chart.indexOf('Example A'));
+  assert.doesNotMatch(companies({...d,measure:'packs'}),/<meter/);
+  d.companies[0].sales=0;
+  assert.doesNotMatch(companies(d),/<meter/);
+});

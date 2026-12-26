@@ -40,27 +40,77 @@
   }
   refreshAge(); window.addEventListener('pageshow',refreshAge);
 })();
-/* 25/12/2026 معرّف العبوة والكميات في جلسة التبويب فقط، من غير أسعار مخزنة أو بيانات مريض. */
+/* 26/12/2026 روشتتي على نفس الجهاز. الحفظ للعدد النهائي والوحدة فقط. */
 (function () {
+  var KEY='mwRx2', old='mwRx1';
   function count(n) { var el=document.getElementById('rx-count'); if(el){ el.textContent=n; el.className=n?'':'zero'; } }
-  function read() {
-    try {
-      var rows=JSON.parse(sessionStorage.getItem('mwRx1') || '[]');
-      return Array.isArray(rows) ? rows.filter(function(r) {
-        return r && typeof r.slug==='string' && Number.isInteger(r.boxes) && r.boxes>0 && r.boxes<=99 &&
-          Number.isFinite(r.days) && Number.isFinite(r.perDay);
-      }) : [];
-    } catch(e) { return []; }
+  function clean(rows) {
+    var seen=Object.create(null), out=[];
+    if(Array.isArray(rows)) rows.forEach(function(r){
+      if(!r || typeof r.slug!=='string' || !r.slug || r.slug.length>300 || seen[r.slug] ||
+        !Number.isSafeInteger(r.boxes) || r.boxes<1 || r.boxes>18250) return;
+      seen[r.slug]=true;
+      var value={slug:r.slug,boxes:r.boxes};
+      if(r.s===1) value.s=1;
+      out.push(value);
+    });
+    return out;
   }
-  window.mwRx={read:read,write:function(rows){
-    count(rows.length);
+  function write(rows){
+    var safe=clean(rows);
+    count(safe.length);
     try {
-      if (rows.length) sessionStorage.setItem('mwRx1',JSON.stringify(rows)); else sessionStorage.removeItem('mwRx1');
+      // Keep an empty marker so a second, older tab cannot resurrect a cleared list.
+      localStorage.setItem(KEY,JSON.stringify(safe));
+      try {sessionStorage.removeItem(old);} catch(e){}
       return true;
-    } catch(e) { return false; }
-  }};
-  count(read().length);
-  window.addEventListener('pageshow',function(e){if(e.persisted)count(read().length);});
+    } catch(e) {
+      var el=document.getElementById('mw-fav-note');
+      if(el){el.hidden=false;el.textContent='تعذّر حفظ روشتتي على الجهاز. راجع مساحة المتصفح وإذن التخزين قبل قفل الصفحة.';}
+      return false;
+    }
+  }
+  // التحويل من نسخة التبويب بيتأجل لحد معرفة عدد وحدات العبوة لو فيه مدة قديمة.
+  function read(){
+    try {
+      var raw=localStorage.getItem(KEY), rows;
+      if(raw===null){
+        var before=sessionStorage.getItem(old);
+        if(!before)return [];
+        var legacy=JSON.parse(before);
+        rows=clean(legacy);
+        rows.forEach(function(r){
+          var oldLine=legacy.find(function(x){return x && x.slug===r.slug;});
+          if(oldLine.days>0 && Number.isInteger(oldLine.days) && oldLine.days<=365 &&
+            oldLine.perDay>0 && oldLine.perDay<=50 && typeof oldLine.perDay==='number' && Number.isInteger(oldLine.perDay*2)){
+            r.days=oldLine.days;r.perDay=oldLine.perDay;r.legacy=true;
+          }
+        });
+        if(!rows.some(function(r){return r.legacy;}))write(rows);
+      }else rows=clean(JSON.parse(raw));
+      return rows.map(function(r){if(!r.legacy){r.days=0;r.perDay=0;}return r;});
+    }catch(e){return [];}
+  }
+  window.mwRx={read:read,write:write};
+  function sync(){count(read().length);}
+  sync();
+  window.addEventListener('storage',function(e){if(!e.key||e.key===KEY)sync();});
+  window.addEventListener('pageshow',function(e){if(e.persisted)sync();});
+})();
+/* 26/12/2026 شريط الخدمات */
+(function(){
+  var nav=document.querySelector('.mw-head nav');
+  if(!nav)return;
+  var link=nav.querySelector('[aria-current]');
+  function reveal(){
+    if(!link)return;
+    var a=link.getBoundingClientRect(), b=nav.getBoundingClientRect();
+    if(a.left<b.left+2 || a.right>b.right-2)nav.scrollLeft+=(a.left+a.right-b.left-b.right)/2;
+  }
+  reveal();
+  if(document.fonts)document.fonts.ready.then(reveal);
+  if(window.ResizeObserver && link)new ResizeObserver(reveal).observe(link);
+  window.addEventListener('resize',reveal);
 })();
 /* 25/12/2026 المفضلة: روابط الأصناف بس على المتصفح ده. مابتتبعتش لأي مكان، ومنفصلة عن حساب الروشتة. */
 (function () {
@@ -96,7 +146,7 @@
     toggle:function(s){
       var l=list(), i=l.indexOf(s);
       if(i>=0) l.splice(i,1);
-      else if(l.length>=300){notify('المفضلة وصلت لـ٣٠٠ صنف. شيل صنف الأول.');return false;}
+      else if(l.length>=300){notify('المفضلة وصلت لـ٣٠٠ صنف. احذف صنف الأول.');return false;}
       else l.unshift(s);
       return save(l) ? i<0 : i>=0;
     }};

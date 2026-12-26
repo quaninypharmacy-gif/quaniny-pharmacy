@@ -7,6 +7,7 @@
   function norm(s){return s.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩۰-۹]/g,function(x){return x.charCodeAt(0)&15;}).replace(/[^\da-zء-ي]+/g,'');}
   var list=Array.from(body.rows).map(function(row,i){return {i:i,row:row,text:norm(row.cells[0].textContent),pct:+row.dataset.pct};});
   function update(){
+    root.querySelector('#mi-heading').textContent=direction && direction.value==='down'?'سجل الانخفاضات':'الزيادات المرصودة';
     var q=norm(input.value), count=0;
     list.forEach(function(x){
       var hit=(!direction || !direction.value || direction.value===x.row.dataset.kind) && (!kind.value || kind.value===x.row.dataset.group) && x.text.indexOf(q)>=0;
