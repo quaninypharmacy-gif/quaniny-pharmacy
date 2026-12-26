@@ -4,7 +4,7 @@ export const dynamic = 'force-static';
 // 🆕 26/12/2026 كشكول النواقص: طلبية الصيدلية نفسها على جهازها بس (medawix-notebook.js). غير /shortages (نواقص السوق).
 export function GET() {
   return htmlResponse(mwPage({
-    path: '/notebook', title: 'كشكول نواقص الصيدلية | Medawix ميداويكس',
+    path: '/notebook', title: 'كشكول النواقص | Medawix ميداويكس',
     description: 'اكتب نواقص الصيدلية بالصنف وعدد العلب، وابعت الطلبية على واتساب أو انسخها. مجاني ومن غير تسجيل.',
     body: `<div class="wrap mw-calc">
     <div class="mw-title"><span class="eyebrow">للصيادلة</span>

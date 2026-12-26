@@ -13,16 +13,6 @@ export const dynamic = 'force-static';
 const N = (n) => n.toLocaleString('en-US');
 export function GET() {
   const off = marketItems.filter((m) => m.status).length, all = items.length + (MARKET ? marketItems.length + moreItems.length : 0);
-  const faq = [
-    ['إزاي أعرف سعر الدوا؟', 'اكتب اسم الدوا بالعربي أو الإنجليزي، أو اكتب المادة الفعالة. اختار الاسم والتركيز المكتوبين على العلبة عشان تشوف السعر وتاريخه.'],
-    ['إزاي أحسب تمن الروشتة؟', 'اضغط «ضيف لحساب الروشتة» لكل صنف، وافتح «روشتتي». اختار عدد العلب، أو اكتب الجرعة والمدة من روشتة الدكتور لو الخانات متاحة. الحساب بعلب كاملة، أو بالشريط للأصناف اللي عدد شرايطها مؤكد عندنا.'],
-    ['سعر الشريط بيتحسب إزاي؟', 'سعر العلبة مقسوم على عدد الشرايط. بيظهر بس للأصناف اللي عدد شرايطها مؤكد، والباقي بنعرض سعر القرص. راجع العلبة قبل ما تعتمد عليه.'],
-    ['البدايل مترتبة إزاي؟', 'بنعرض الأصناف اللي بنفس المادة الفعالة والتركيز والشكل الدوائي. الأسعار المحدّثة الأول، وبعدها التقريبية. جوه كل مجموعة بنرتّب من الأرخص للأغلى بسعر الوحدة، زي سعر القرص. مفيش شركة بتدفع عشان تطلع فوق.'],
-    ['ينفع أبدّل الدوا بنفسي؟', 'لأ، اسأل الدكتور أو الصيدلي الأول. فيه أدوية فرق بسيط فيها بيأثر على العلاج، حتى لو المادة واحدة، وعليها تنبيه في صفحتها.'],
-    ['إزاي أقارن تكلفة العبوات؟', 'افتح الصنف واضغط «قارن التكلفة». المقارنة للعبوات اللي بياناتها كافية، وبتحسب سعر الوحدة وتكلفة العلب الكاملة لعدد تختاره. القرار العلاجي للدكتور والصيدلي.'],
-    ['إزاي أراقب سعر دوا؟', 'اضغط على القلب جنب الصنف. من المفضلة اختار «راقب الدواء» وحدد نوع التحديث. المتابعة على نفس المتصفح عند فتح الموقع.'],
-    ['أعمل إيه لو لقيت سعر غلط؟', 'افتح الصنف واضغط «بلّغ عن سعر أو معلومة غلط». الصيدلي بيراجع المعلومة قبل ما تتعدل.'],
-  ];
   // 26/12/2026 سجل مختصر مع الصفحة. مفيش طلب باسم الصنف أو رقم العبوة عند فتح التفاصيل.
   const history=observations(JSON.parse(readFileSync('data/medawix-insights.json','utf8')))
     .map(x=>[x.slug,x.from,x.day,x.previous,x.current]);
@@ -31,13 +21,18 @@ export function GET() {
     <label for="mw-filter">ابحث بالاسم أو المادة بين العبوات القابلة للمقارنة</label>
     <input id="mw-filter" type="search" autocomplete="off" placeholder="اكتب اسم الصنف أو المادة">
     <p role="status"></p><div id="mw-options"></div><button type="button" id="mw-next" hidden>عرض المزيد</button></details>
-    <a href="/favorites">راقب الدواء من المفضلة</a>
-    <a href="/notebook">كشكول نواقص الصيدلية</a></div>`;
+    <a href="/favorites">راقب الدواء من المفضلة</a></div>`;
+  // 26/12/2026 تنسيقات للصورة الأصلية المعتمدة بنسبة 4:3 من غير قص.
+  const variants = ext => [400,640,960,1280].map(w => `/assets/medawix/hero-${w}.${ext} ${w}w`).join(', ');
+  const sizes = '(max-width: 580px) calc(100vw - 40px), (max-width: 820px) 480px, (max-width: 1200px) 40vw, 470px';
   const body = `<div class="mw-home"><div class="wrap mw-intro">
-<div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
-<h1>دوا <span>بكام؟</span></h1>
-<p>اعرف سعر الدوا، قارن البدايل، واحسب تمن الروشتة مجانًا.</p></div>
-<img class="mw-art" alt="" src="/assets/medawix/guide.svg" width="460" height="340">
+<div class="mw-title">
+<h1>دليل <span>أسعار الأدوية</span> في مصر</h1>
+<p>قارن تكلفة العبوات واحسب تمن روشتتك مجانًا.</p></div>
+<picture class="mw-art">
+<source type="image/avif" sizes="${sizes}" srcset="${variants('avif')}">
+<img src="/assets/medawix/hero-640.webp" srcset="${variants('webp')}" sizes="${sizes}" width="640" height="480" alt="الدوا بكام؟ شعار ميداويكس على شاشة موبايل بجوار علبة وشريط دواء في صيدلية" fetchpriority="high" decoding="async">
+</picture>
 <div class="dg-search" role="search" data-market="${MARKET ? 1 : 0}">
 <label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <div class="mw-field"><input id="dgq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="مثال: بانادول أو Panadol" aria-controls="dgres">
@@ -55,16 +50,12 @@ export function GET() {
 ${tools}
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>
-<section class="mw-more"><div class="wrap">
-<h2>أسئلة شائعة</h2>
-<div>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-</div></section>`;
+<div class="wrap mw-faq-link"><a href="/about#faq">الأسئلة الشائعة عن الأسعار والروشتة والمقارنة</a></div>`;
   return htmlResponse(mwPage({ path: '/', body,
-    title: 'أسعار الأدوية وبدائلها في مصر وحساب الروشتة | Medawix ميداويكس',
+    title: 'الرئيسية',
     description: `ابحث في ${N(all)} صنف بالاسم أو المادة الفعالة. اعرف سعر الدواء وتاريخه، وقارن البدائل بسعر الوحدة واحسب تكلفة الروشتة مجانًا من غير تسجيل.`,
     jsonld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
-      { '@type': 'FAQPage', inLanguage: 'ar-EG', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
     ] },
     scripts: '<script type="application/json" id="mw-observations">'+JSON.stringify(history).replace(/</g,'\\u003c')+'</script><script src="/medawix-search.js" defer></script><script src="/medawix-notebook.js" defer></script><script src="/drug-guide.js" defer></script>' }));
 }

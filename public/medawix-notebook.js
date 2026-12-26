@@ -40,7 +40,7 @@
     var sub = r.t ? 'مكتوب بإيدك' : !ok ? (d === 'gone' ? 'مابقاش فى الدليل' : d === 'failed' ? 'السعر ماحمّلش. <button type="button" data-retry>جرّب تاني</button>' : 'بنجهّز السعر…') : d.price ? money(d.price) + ' للعلبة' + (d.approx ? '، سعر تقريبي' : '') : 'من غير سعر';
     return '<li data-n="' + k + '"><div>' + (ok ? '<a href="/#' + encodeURIComponent(r.slug) + '"' + (d.ltr ? ' dir="ltr"' : '') + '>' + esc(label) + '</a>' + (d.en ? '<span dir="ltr">' + esc(d.en) + '</span>' : '') : '<b dir="auto">' + esc(label) + '</b>') + '<span>' + sub + '</span></div>' +
       '<div class="dg-step" role="group" aria-label="عدد العلب من ' + esc(label) + '"><button type="button" data-nq="-1" aria-label="علبة أقل"' + (r.q <= 1 ? ' disabled' : '') + '>−</button><input type="text" inputmode="numeric" maxlength="3" value="' + r.q + '" aria-label="عدد العلب"><button type="button" data-nq="1" aria-label="علبة زيادة"' + (r.q >= 999 ? ' disabled' : '') + '>+</button></div>' +
-      '<button type="button" class="dg-x" data-nx aria-label="شيل ' + esc(label) + '">شيل</button></li>';
+      '<button type="button" class="dg-x" data-nx aria-label="حذف ' + esc(label) + '">حذف</button></li>';
   }
   function total() {
     var l = list(), q = 0, sum = 0, out = 0, wait = 0;
@@ -76,7 +76,7 @@
     var b = e.target.closest('button'); if (!b) return;
     var li = b.closest('li'), k = li ? +li.getAttribute('data-n') : -1, l = list();
     if (b.hasAttribute('data-nq')) { setQ(k, Math.max(1, Math.min(999, l[k].q + +b.getAttribute('data-nq')))); api.draw(); }
-    else if (b.hasAttribute('data-nx')) { l.splice(k, 1); save(l); api.draw(); var n = box.querySelector('[data-n="' + Math.min(k, l.length - 1) + '"] [data-nx]') || document.getElementById('dgq'); if (n) n.focus({ preventScroll: true }); }
+    else if (b.hasAttribute('data-nx')) { if(!window.confirm('حذف الصنف من كشكول النواقص؟'))return; l.splice(k, 1); save(l); api.draw(); var n = box.querySelector('[data-n="' + Math.min(k, l.length - 1) + '"] [data-nx]') || document.getElementById('dgq'); if (n) n.focus({ preventScroll: true }); }
     else if (b.hasAttribute('data-nclear')) {
       if (!b.armed) { b.armed = true; b.textContent = 'اضغط تاني عشان تمسح الكل'; setTimeout(function () { b.armed = false; b.textContent = 'امسح الكشكول'; }, 4000); return; }
       save([]); api.draw(); document.getElementById('dgq').focus({ preventScroll: true });

@@ -4,10 +4,14 @@ import assert from 'node:assert/strict';
 const get = async (f) => (await import(f)).GET();
 test('نص الأسئلة والبيانات المنظمة واحد ومحرك البحث قبل الدليل', async () => {
   const html = await (await get('../app/medawix/route.js')).text();
-  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-  const faq = schema['@graph'].find(o => o['@type'] === 'FAQPage').mainEntity;
+  assert.match(html, /href="\/about#faq"/);
+  assert.doesNotMatch(html, /FAQPage/);
+  const about = await (await get('../app/medawix/about/route.js')).text();
+  const schema = JSON.parse(about.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const faq = schema.mainEntity;
+  assert.equal(schema['@type'],'FAQPage'); assert.equal(faq.length,8);
   assert.deepEqual(faq.map(o => [o.name, o.acceptedAnswer.text]),
-    [...html.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)].map(m => m.slice(1)));
+    [...about.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)].map(m => m.slice(1)));
   assert.match(html, /medawix-search\.js" defer.*drug-guide\.js" defer/);
 });
 test('الدليل مفتوح للناس وجوجل من غير شريط تجربة', async () => {
@@ -29,7 +33,7 @@ const hit = (rules, h, p) => rules.find((r) => (r.has || []).every((x) => new Re
 test('medawix.com موقع لوحده: صفحاته بهويته ومن غير قايمة ولا سلة كوانيني', async () => {
   const { existsSync } = await import('node:fs'), { mwPaths } = await import('../lib/medawix/html.mjs');
   for (const p of mwPaths) { const h = await (await get(`../app/medawix${p === '/' ? '' : p}/route.js`)).text();
-    assert.ok(h.includes(`rel="canonical" href="https://medawix.com${p}"`), p); assert.match(h, /<title>[^<]*Medawix ميداويكس|<title>[^<]*Medawix/); assert.equal(h.match(/<h1/g).length, 1, p);
+    assert.ok(h.includes(`rel="canonical" href="https://medawix.com${p}"`), p); assert.match(h, p==='/' ? /<title>الرئيسية<\/title>/ : /<title>[^<]*Medawix/); assert.equal(h.match(/<h1/g).length, 1, p);
     assert.doesNotMatch(h, /chrome\(|\/cart|catalog\.js|href="\/(products|delivery|insurance)/, p);
     assert.doesNotMatch(h, /wa[.]me|01036181518|كوانين[يى]|quaniny[.]com|شبين القناطر/i, p);
     if (p === '/privacy') assert.match(h, /href="\/contact"/);
