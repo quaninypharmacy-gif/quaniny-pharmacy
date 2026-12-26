@@ -22,11 +22,17 @@ export function GET() {
     <input id="mw-filter" type="search" autocomplete="off" placeholder="اكتب اسم الصنف أو المادة">
     <p role="status"></p><div id="mw-options"></div><button type="button" id="mw-next" hidden>عرض المزيد</button></details>
     <a href="/favorites">راقب الدواء من المفضلة</a></div>`;
+  // 26/12/2026 تنسيقات للصورة الأصلية المعتمدة بنسبة 4:3 من غير قص.
+  const variants = ext => [400,640,960,1280].map(w => `/assets/medawix/hero-${w}.${ext} ${w}w`).join(', ');
+  const sizes = '(max-width: 580px) calc(100vw - 40px), (max-width: 820px) 480px, (max-width: 1200px) 40vw, 470px';
   const body = `<div class="mw-home"><div class="wrap mw-intro">
-<div class="mw-title"><span class="eyebrow">دليل أسعار الأدوية في مصر</span>
-<h1>دوا <span>بكام؟</span></h1>
-<p>اعرف سعر الدوا، قارن البدايل، واحسب تمن الروشتة مجانًا.</p></div>
-<img class="mw-art" alt="" src="/assets/medawix/guide.svg" width="460" height="340">
+<div class="mw-title">
+<h1>دليل <span>أسعار الأدوية</span> في مصر</h1>
+<p>قارن تكلفة العبوات واحسب تمن روشتتك مجانًا.</p></div>
+<picture class="mw-art">
+<source type="image/avif" sizes="${sizes}" srcset="${variants('avif')}">
+<img src="/assets/medawix/hero-640.webp" srcset="${variants('webp')}" sizes="${sizes}" width="640" height="480" alt="الدوا بكام؟ شعار ميداويكس على شاشة موبايل بجوار علبة وشريط دواء في صيدلية" fetchpriority="high" decoding="async">
+</picture>
 <div class="dg-search" role="search" data-market="${MARKET ? 1 : 0}">
 <label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <div class="mw-field"><input id="dgq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="مثال: بانادول أو Panadol" aria-controls="dgres">

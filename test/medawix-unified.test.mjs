@@ -34,6 +34,23 @@ test('Medawix unified routes and install identity', async()=>{
   }
 });
 
+test('Original 4:3 hero is responsive and company example is absent',async()=>{
+  const home=await (await import('../app/medawix/route.js')).GET().text();
+  const indicators=await (await import('../app/medawix/indicators/route.js')).GET().text();
+  assert.doesNotMatch(indicators,/<meter|<img[^>]*infographic|22\.821|Example [AB]|6\.2%/);
+  assert.match(indicators,/غير متاحة حاليًا/);
+  assert.match(home,/<picture class="mw-art">/);
+  assert.match(home,/width="640" height="480" alt="الدوا بكام/);
+  assert.doesNotMatch(home,/guide\.svg|data:image|hero.*\.pdf/i);
+  for(const width of [400,640,960,1280])for(const format of ['webp','avif']){
+    const url='/assets/medawix/hero-'+width+'.'+format;
+    assert.ok(home.includes(url+' '+width+'w'));
+    const meta=await sharp('public'+url).metadata();
+    assert.equal(meta.width,width);assert.equal(meta.height,width*3/4);
+    assert.ok(fs.statSync('public'+url).size<75000);
+  }
+});
+
 test('Company rankings require dated authorized data, numeric shares and sales',()=>{
   const d={verified_at:'2026-12-26',measure:'sales_value',unit:'EGP_billion',companies:[{name:'Example A',sales:1,share:5},{name:'Example B',sales:2,share:10}]};
   assert.doesNotMatch(companies(d),/<meter/);
