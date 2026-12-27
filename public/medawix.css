@@ -282,3 +282,20 @@
   .mw .mw-head nav.mi-tabs a{font-size:14px;padding-inline:9px}
 }
 .mw .mw-head nav.mi-tabs{scroll-behavior:auto;-webkit-overflow-scrolling:touch;scroll-padding-inline:8px}
+
+/* 27/12/2026 شريط تثبيت التطبيق (medawix-install.js). --mw-install = ارتفاعه، عشان إجمالي الروشتة وآخر الصفحة مايستخبوش وراه */
+.mw{padding-bottom:var(--mw-install,0px)}
+.mw-install{position:fixed;inset-inline:0;bottom:0;z-index:80;display:flex;align-items:center;gap:10px;max-width:560px;margin-inline:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;color:#43205e;border-top:3px solid #008374;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(67,32,94,.2)}
+.mw-install[hidden]{display:none}
+.mw-install img{flex:none;border-radius:10px}
+.mw-install p{flex:1;min-width:0;margin:0;line-height:1.45}
+.mw-install b,.mw-install span{display:block}
+.mw-install b{font-size:15px}
+.mw-install span{font-size:13px;color:#4b4453}
+.mw-install button{flex:none;min-width:44px;min-height:44px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:#43205e}
+.mw-install .mw-install-go{padding:0 20px;background:#007567;color:#fff}
+.mw-install button:focus-visible,#mw-install-foot:focus-visible{outline:3px solid #43205e;outline-offset:2px}
+#mw-install-foot{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.mw-calc .dg-summary{bottom:var(--mw-install,0px)}
+.mw #mw-fav-note:not([hidden]){bottom:calc(16px + var(--mw-install,0px))}
+@media print{.mw-install{display:none}}
