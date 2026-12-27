@@ -112,6 +112,8 @@
   function addFile(name, j, done) {
       var base = DB.length, sup = name !== 'market', touched = {}, all = [];
       if (sup) mkDate2 = dmy(j.date); else mkDate = dmy(j.date);
+      // 26/12/2026 نفس العلبة موجودة فى الكتالوج الأول باسم تاني: بتظهر مرة واحدة، والبحث والمفضلة القديمة بيوصلوا لها
+      var twin = {}, join = {}; (j.same || []).forEach(function (p) { twin[p[0]] = p[1]; join[p[0]] = p[2]; }); // p[2]: صنفنا مالوش مجموعة، فبياخد مجموعة توأمه
       var fresh = {}, freshDay = j.fresh ? dmy(j.fresh.date) : ''; // 25/12/2026 أصناف سعرها أحدث من تاريخ الملف
       if (j.fresh) j.fresh.at.forEach(function (n) { fresh[n] = 1; });
       var one = function (r, k) {
@@ -121,9 +123,19 @@
           d.img = j.extra.base + '/' + j.extra.reviewed[d.ar] + j.img[1];
           d.frame = true;
         }
-        if (r[7] >= 0 && !d.st && !d.old) { (by[r[7]] = by[r[7]] || []).push(d); touched[r[7]] = 1; }
+        d.odd = !!(r[6] & 8); // 26/12/2026 سعره بعيد عن المجموعة: بيعرض البدايل ومابيتعرضش كبديل
+        if (twin[k] != null) d.twin = DB[twin[k]];
+        if (r[7] >= 0 && !d.st && !d.old && !d.odd) {
+          if (d.twin) { if (join[k]) { (by[r[7]] = by[r[7]] || []).push(d.twin); touched[r[7]] = 1; } all.push(d); return; }
+          (by[r[7]] = by[r[7]] || []).push(d); touched[r[7]] = 1; }
         all.push(d);
-      }, put = function (d) { at[d.slug] = d.i; DB.push(d); var e = d.en, a = d.ar; if (!d.sup) { d.en = a; d.ar = d.find; d.aliasOnly = true; } ENG.add(d); d.en = e; d.ar = a; }; // صنف Drug Eye: عنوانه إنجليزي، والعربي للبحث بس
+      }, put = function (d) {
+        if (d.twin) {
+          at[d.slug] = d.twin.i; DB.push(d); // مكانه محجوز عشان أرقام الصفوف ماتتحركش
+          if (!d.twin.img && d.img) { d.twin.img = d.img; d.twin.frame = d.frame; }
+          ENG.alias(d.twin, d); return;
+        }
+        at[d.slug] = d.i; DB.push(d); var e = d.en, a = d.ar; if (!d.sup) { d.en = a; d.ar = d.find; d.aliasOnly = true; } ENG.add(d); d.en = e; d.ar = a; }; // صنف Drug Eye: عنوانه إنجليزي، والعربي للبحث بس
       var step = function (k) {
         j.rows.slice(k, k + 600).forEach(function (r, n) { one(r, k + n); });
         if (k + 600 < j.rows.length) return setTimeout(step, 0, k + 600);
@@ -135,9 +147,9 @@
         Object.keys(touched).forEach(function (g) {
           by[g].sort(function (a, b) { return a.ar < b.ar ? -1 : 1; });
           by[g].forEach(function (d) { d.mk = by[g]; });
-          by[g][0].alts.forEach(function (o) { o.mk = by[g]; });
+          by[g].forEach(function (d) { if (d.market) d.alts.forEach(function (o) { o.mk = by[g]; }); });
         });
-        all.forEach(function (d) { if ((d.st || d.old) && by[d.g]) d.mk = by[d.g]; }); // الملغي بيعرض البدايل، ومابيتعرضش كبديل
+        all.forEach(function (d) { if ((d.st || d.old || d.odd) && by[d.g]) d.mk = by[d.g]; }); // الملغي بيعرض البدايل، ومابيتعرضش كبديل
         done();
       };
       step(0);
@@ -645,7 +657,7 @@
   function openHash() {
     var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var d = h && DB && DB[at[h]];
-    if (d && d.slug===h) {
+    if (d && Object.prototype.hasOwnProperty.call(at, h)) { // رابط قديم لاسم مكرر بيفتح نفس العلبة
       lastSearch = null; pick(d.i,true);
       if(comparisonTarget===h){
         comparisonTarget='';

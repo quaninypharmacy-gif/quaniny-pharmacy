@@ -39,7 +39,7 @@ test('من غير صورة: القايمة المتراجعة بس، بمادة 
   for (const x of c.filter((_, i) => i % 30 === 0)) { const h = extraPage(x); assert.match(h, /med-thumb/); assert.doesNotMatch(h, /\/undefined\.webp|\/null\.webp|"image":/, x.slug); if (ask.has(k(x))) assert.doesNotMatch(h.slice(h.indexOf('<aside'), h.indexOf('</aside>')), /حوالي/, x.slug); }
 });
 test('المكرر: نفس الصنف بكتابة تانية بيتشال، والشكل أو التركيز المختلف لأ', () => {
-  assert.equal(sameAsOurs('ADOL 500MG 24 CAPLETS', 32)?.name_en, 'Adol 500 mg 24 cap');
+  assert.equal(sameAsOurs('ADOL 500MG 24 CAPLETS', 32)?.name_en, 'Adol 500 mg 24 caplet');
   assert.equal(sameAsOurs('BEPANTHEN OINTMENT 30 GM', 193), null); assert.equal(sameAsOurs('ABILIFY 15 MG 10 TABS.', 330.5), null);
 });
 test('الأسماء', () => {

@@ -13,11 +13,12 @@ test('كل أصناف الملف موجودة: الحالة منفصلة عن ا
   const ed = marketItems.filter((m) => /TADALAFIL|ORLISTAT|MINOXIDIL/i.test(m.ingredient)); assert.ok(ed.length > 60 && ed.every((m) => !m.care), String(ed.length));
 });
 test('اسم شبه اسم عندنا بس دوا تاني لازم يتلاقي', () => { for (const n of ['CEFAZONE 2 GM VIAL', 'HEPATIC FORTE 30 SOFT GELATIN CAPS.']) assert.ok(marketItems.some((m) => m.en === n), n); });
-test('الربط بأصناف كوانيني: نفس المفتاح بالظبط، وفرق سعر الوحدة مايعديش 8 أضعاف', () => {
+// 26/12/2026 كان الشرط 8 أضعاف بين أي اتنين، فالأصلي الغالي كان بيقفل المجموعة. دلوقتي القياس على نص المجموعة (test/alternatives-core.test.mjs)
+test('الربط بأصناف كوانيني: نفس المفتاح بالظبط، والسعر الشاذ متعلّم', () => {
   let links = 0;
   for (const m of marketItems) for (const it of oursFor(m)) {
     links++; assert.equal(identOf(it).key, m.key);
-    const u = identOf(it).unitPrice; if (u && m.unitPrice && !m.status) assert.ok(Math.max(u, m.unitPrice) / Math.min(u, m.unitPrice) <= 8, m.en);
+    const u = identOf(it).unitPrice; if (u && m.unitPrice && !m.status && !m.odd) assert.ok(Math.max(u, m.unitPrice) / Math.min(u, m.unitPrice) <= 60, `${m.en} ${m.unitPrice} / ${it.name_en} ${u}`);
   }
   assert.ok(links > 1000);
 });
