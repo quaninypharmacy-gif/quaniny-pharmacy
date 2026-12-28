@@ -33,7 +33,7 @@ const hit = (rules, h, p) => rules.find((r) => (r.has || []).every((x) => new Re
 test('medawix.com موقع لوحده: صفحاته بهويته ومن غير قايمة ولا سلة كوانيني', async () => {
   const { existsSync } = await import('node:fs'), { mwPaths } = await import('../lib/medawix/html.mjs');
   for (const p of mwPaths) { const h = await (await get(`../app/medawix${p === '/' ? '' : p}/route.js`)).text();
-    assert.ok(h.includes(`rel="canonical" href="https://medawix.com${p}"`), p); assert.match(h, p==='/' ? /<title>الرئيسية<\/title>/ : /<title>[^<]*Medawix/); assert.equal(h.match(/<h1/g).length, 1, p);
+    assert.ok(h.includes(`rel="canonical" href="https://medawix.com${p}"`), p); assert.match(h, p==='/' ? /<title>أسعار الأدوية[^<]*Medawix/ : /<title>[^<]*Medawix/); assert.equal(h.match(/<h1/g).length, 1, p);
     assert.doesNotMatch(h, /chrome\(|\/cart|catalog\.js|href="\/(products|delivery|insurance)/, p);
     assert.doesNotMatch(h, /wa[.]me|01036181518|كوانين[يى]|quaniny[.]com|شبين القناطر/i, p);
     if (p === '/privacy') assert.match(h, /href="\/contact"/);

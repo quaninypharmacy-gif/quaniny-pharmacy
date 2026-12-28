@@ -52,7 +52,7 @@ ${tools}
 </div></section>
 <div class="wrap mw-faq-link"><a href="/about#faq">الأسئلة الشائعة عن الأسعار والروشتة والمقارنة</a></div>`;
   return htmlResponse(mwPage({ path: '/', body,
-    title: 'الرئيسية',
+    title: 'أسعار الأدوية وبدائلها في مصر وحساب الروشتة | Medawix ميداويكس', // 28/12 ده سطر جوجل، مش اسم التبويب. «الرئيسية» لوحدها خفّت الموقع
     description: `ابحث في ${N(all)} صنف بالاسم أو المادة الفعالة. اعرف سعر الدواء وتاريخه، وقارن البدائل بسعر الوحدة واحسب تكلفة الروشتة مجانًا من غير تسجيل.`,
     jsonld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
