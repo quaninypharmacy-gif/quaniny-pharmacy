@@ -511,8 +511,8 @@
    "id": 38,
    "slug": "advoxin-400mg-5-tab",
    "type": "drug",
-   "name_ar": "أدفوكسين 400 مجم 5 قرص",
-   "name_en": "Advoxin 400 mg 5 tab",
+   "name_ar": "أدفوكسين 400 مجم 10 قرص",
+   "name_en": "Advoxin 400 mg 10 tab",
    "active_ingredient": "Moxifloxacin",
    "form": "Tab",
    "strength": "400MG",
@@ -23730,7 +23730,7 @@
    "strength": "120ML",
    "category": "Digestive Aid",
    "usage": "علاج الانتفاخ واضطرابات الهضم",
-   "price": 150,
+   "price": 85,
    "rx": false
   },
   {
@@ -39928,7 +39928,7 @@
    "strength": "20MG",
    "category": "Potassium-Competitive Acid Blocker",
    "usage": "علاج قرحة المعدة وارتجاع المريء",
-   "price": 104,
+   "price": 208,
    "rx": false
   },
   {
@@ -56259,8 +56259,8 @@
    "id": 4253,
    "slug": "nazowell-150-mg-1-cap",
    "type": "drug",
-   "name_ar": "نازوويل ١٥٠ مجم، كبسولة واحدة",
-   "name_en": "NAZOWELL 150 mg 1 cap",
+   "name_ar": "نازوويل 150 مجم 3 كبسولة",
+   "name_en": "NAZOWELL 150 mg 3 cap",
    "active_ingredient": "Fluconazole",
    "form": "cap",
    "strength": "150 mg",

@@ -11,9 +11,9 @@ test('أصناف الموزع: اسم وسعر حقيقيين، كود ثابت 
   for (const m of moreItems) { assert.ok(m.ar.length > 2 && m.price > 1, m.code); assert.ok(m.ar.length < 90 && m.en.length < 90, m.ar); assert.doesNotMatch(m.ar + m.en, /خصم|لا يرتجع|<|pharmaoverseas/i, m.ar); }
   assert.deepEqual(JSON.parse(readFileSync(new URL('../data/market-more.json', import.meta.url))).fields, ['code', 'ar', 'en', 'ingredient', 'price', 'medicine']);
 });
-test('البديل بنفس المفتاح بس، والمش دوا أو اللي من غير مادة مالوش بديل، وسعر الوحدة فى حدود 8 أضعاف', () => {
+test('البديل بنفس المفتاح بس، والمش دوا أو اللي من غير مادة مالوش بديل، والسعر الشاذ متشال (26/12/2026: القياس على نص المجموعة، alternatives-core)', () => {
   let n = 0;
-  for (const m of moreItems) { if (!m.medicine || !m.ingredient) assert.equal(m.key, null, m.en); for (const it of oursFor(m)) { n++; const d = identOf(it); assert.equal(d.key, m.key); if (d.unitPrice) assert.ok(Math.max(d.unitPrice, m.unitPrice) / Math.min(d.unitPrice, m.unitPrice) <= 8, m.en); } }
+  for (const m of moreItems) { if (!m.medicine || !m.ingredient) assert.equal(m.key, null, m.en); for (const it of oursFor(m)) { n++; const d = identOf(it); assert.equal(d.key, m.key); if (d.unitPrice) assert.ok(Math.max(d.unitPrice, m.unitPrice) / Math.min(d.unitPrice, m.unitPrice) <= 60, m.en); } }
   assert.ok(n > 300, String(n));
 });
 test('سعر الموزع القديم مش معروض', () => { const b = moreItems.find((m) => /^BISOLOCK 10MG 20/.test(m.en)); assert.ok(b.old); const n = moreItems.filter((m) => m.old).length; assert.ok(n > 10 && n < 120, String(n)); assert.ok(moreItems.every((m) => !m.ar.startsWith('%'))); });
