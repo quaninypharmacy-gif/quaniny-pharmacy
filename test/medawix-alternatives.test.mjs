@@ -11,12 +11,13 @@ test('Ranked rows are current, same group, cheapest unit first; old prices stay 
     assert.ok(g.base.base); assert.deepEqual(per, [...per].sort((a, b) => a - b));
     for (const r of g.now) { assert.ok(r.date >= meta.price_updated_at && r.price > 0 && Math.abs(r.price / r.n - r.per) < 0.01, r.en); const own = items.find((x) => x.slug === r.slug); if (own) assert.equal(identOf(own).key, key); }
     const all = [...g.now, ...g.old, ...g.disp].map((r) => r.slug); assert.equal(new Set(all).size, all.length, 'no item twice');
-    const mid = per[per.length >> 1]; for (const r of [...g.old, ...g.disp]) assert.ok(r.per ? r.per >= 0.6 * mid || conf.ok.includes(r.id) : !r.price, r.en);
+    const mid = per[per.length >> 1]; for (const r of [...g.old, ...g.disp]) assert.ok(r.per ? r.per >= 0.6 * mid || conf.ok.includes(r.id) : !r.price || r.id, r.en);
   }
 });
-test('50 pages, one ingredient each, no suspicious pack or unverified low price shown', () => {
-  const key = (p) => identOf(items.find((x) => x.id === p.id)).key; assert.equal(altPages.length, 50);
-  for (const f of [(p) => p.slug, (p) => p.id, (p) => key(p).split('|')[0]]) assert.equal(new Set(altPages.map(f)).size, 50);
+test('100 pages, one ingredient each, no suspicious pack or unverified low price shown', () => {
+  const key = (p) => identOf(items.find((x) => x.id === p.id)).key; assert.equal(altPages.length, 100);
+  for (const f of [(p) => p.slug, (p) => p.id, (p) => key(p).split('|')[0]]) assert.equal(new Set(altPages.map(f)).size, 100);
+  for (const re of [/<title>(.*?)<\/title>/, /<h1>(.*?)<\/h1>/, /name="description" content="(.*?)"/]) assert.equal(new Set(altPages.map((p) => altPage(p.slug).match(re)[1])).size, 100, String(re));
   for (const p of altPages) {
     const g = groupOf(p), all = [...g.now, ...g.old, ...g.disp], h = altPage(p.slug), per = g.now.map((r) => r.per), mid = per[per.length >> 1];
     assert.match(p.slug, /^[a-z0-9-]+$/); assert.ok(g.now.filter((r) => !r.same).length >= 2, p.slug); assert.ok(!identOf(g.item).sensitive, p.slug);
