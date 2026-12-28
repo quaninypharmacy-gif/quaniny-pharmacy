@@ -60,3 +60,15 @@ test('Company rankings require dated authorized data, numeric shares and sales',
   d.companies[0].sales=0;
   assert.doesNotMatch(companies(d),/<meter/);
 });
+
+// 28/12/2026 البحث يبقى جزء من الصفحة. catalog.css المشترك بيفرض قائمة عايمة بارتفاع محدود.
+test('Medawix search results flow below the field and scroll with the page', () => {
+  const css = fs.readFileSync('public/medawix.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]+)\}/g)]
+    .filter(([, selector]) => selector.includes('.med-results'));
+  const props = selector => rules.filter(([, s]) => s.trim() === selector).map(([, , body]) => body).join(';');
+  assert.match(props('.mw .dg-search .med-results'), /position:\s*static\b/);
+  assert.match(props('.mw .med-results ul'), /max-height:\s*none\b/);
+  assert.match(props('.mw .med-results ul'), /overflow:\s*visible\b/);
+  for (const [rule] of rules) assert.doesNotMatch(rule, /max-height:\s*(?!\s*none\b)\S|overflow(?:-y)?:\s*(auto|scroll|hidden)|overscroll-behavior:\s*contain/);
+});

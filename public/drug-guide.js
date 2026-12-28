@@ -666,7 +666,15 @@
     if (q.value.trim().length < 2) { res.innerHTML = '<p class="med-none">اكتب حرفين على الأقل عشان تبدأ البحث.</p>'; return; }
     up(); search();
   }
-  q.addEventListener('input', function () { resultLimit = 40; closeResults(); dismissed = false; up(); t = setTimeout(search, 55); });
+  q.addEventListener('input', function () {
+    resultLimit = 40;
+    if (q.value.trim().length < 2) { closeResults(); return; }
+    // 28/12/2026 النتايج بقت جزء من الصفحة. مسحها مع كل حرف بيرجّع صورة الرئيسية ويحرّك الخانة.
+    // نعطّل الصفوف القديمة لحد ما البحث يستبدلها عشان مفيش عبوة قديمة تتفتح أو تتضاف بالغلط.
+    clearTimeout(t); dismissed = false;
+    Array.from(res.children).forEach(function (el) { el.inert = true; });
+    up(); t = setTimeout(search, 55);
+  });
   document.addEventListener('click', function (e) {
     if (!area.contains(e.target) && !e.target.closest('[data-find],[data-next-results],[data-try],[data-retry],[data-pick],[data-back]')) closeResults();
   });
