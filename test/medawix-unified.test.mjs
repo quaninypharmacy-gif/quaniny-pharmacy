@@ -72,3 +72,14 @@ test('Medawix search results flow below the field and scroll with the page', () 
   assert.match(props('.mw .med-results ul'), /overflow:\s*visible\b/);
   for (const [rule] of rules) assert.doesNotMatch(rule, /max-height:\s*(?!\s*none\b)\S|overflow(?:-y)?:\s*(auto|scroll|hidden)|overscroll-behavior:\s*contain/);
 });
+
+// 28/12/2026 نفس خانة البحث تفضل في المتناول أثناء سحب الصفحة، من غير تكرار الحقل أو تثبيت النتائج.
+test('Medawix pins the single search field while the page scrolls through results', async () => {
+  const css = fs.readFileSync('public/medawix.css', 'utf8');
+  assert.match(css, /\.dg-search:has\([^)]*\.med-results[^{}]*\)\s*>\s*\.mw-search-bar\s*\{[^}]*position:\s*sticky\b[^}]*top:\s*0\b/);
+  for (const path of ['', '/calculator', '/notebook', '/favorites']) {
+    const page = await (await import('../app/medawix' + path + '/route.js')).GET().text();
+    assert.equal((page.match(/id="dgq"/g) || []).length, 1, path);
+    assert.match(page, /class="mw-search-bar">\s*<div class="mw-field"><input id="dgq"[^>]*aria-controls="dgres">[\s\S]*?id="mw-find"[\s\S]*?<\/button><\/div><\/div>\s*<div id="dgres"/);
+  }
+});

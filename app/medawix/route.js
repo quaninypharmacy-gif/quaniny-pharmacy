@@ -33,12 +33,7 @@ export function GET() {
 <source type="image/avif" sizes="${sizes}" srcset="${variants('avif')}">
 <img src="/assets/medawix/hero-640.webp" srcset="${variants('webp')}" sizes="${sizes}" width="640" height="480" alt="الدوا بكام؟ شعار ميداويكس على شاشة موبايل بجوار علبة وشريط دواء في صيدلية" fetchpriority="high" decoding="async">
 </picture>
-<div class="dg-search" role="search" data-market="${MARKET ? 1 : 0}">
-<label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
-<div class="mw-field"><input id="dgq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="مثال: بانادول أو Panadol" aria-controls="dgres">
-<button type="button" id="mw-find" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>بحث</span></button></div>
-<div id="dgres" class="med-results" aria-live="polite"></div>
-<p class="mw-tip">الاسم مش واضح؟ جرّب حروف متقطعة زي <button type="button" dir="ltr" data-try="a g m n 457">a g m n 457</button></p></div>
+${searchField(MARKET)}
 <details class="mw-src"><summary><span>ابحث في <bdi>${N(all)}</bdi> صنف</span><u>مصادر الأسعار وتواريخها</u></summary><ul>
 <li>${N(items.length)} صنف بأسعار ${priceDate(meta.price_updated_at)}، من كتالوج صيدلية محلية.</li>${MARKET ? `
 <li>${N(marketItems.length)} صنف بأسعار تقريبية بتاريخ ${priceDate(marketDate)}، من ${source} (${N(marketItems.filter((m) => m.date === freshDate).length)} منهم سعرهم متحدّث بتاريخ ${priceDate(freshDate)}). منهم ${N(off)} ملغي أو غير متوفر، موجودين للمعرفة بس.</li>

@@ -36,6 +36,13 @@
 .mw .dg-search{width:100%;margin:22px 0 0;align-self:end}
 .mw-field{display:flex;align-items:center;border:1px solid #cdbfdc;background:white;padding:6px;border-radius:16px;box-shadow:0 6px 18px #42205f0e}
 .mw-field:focus-within{outline:2px solid var(--purple);outline-offset:2px}
+/* 28/12/2026 نخلي خانة البحث وحدها فوق لحد آخر بديل، بنفس تمرير الصفحة ومن غير ما تغطي الصف اللي عليه التركيز. */
+.mw .dg-search:has(>.med-results:not(:empty))>.mw-search-bar{
+  position:sticky;top:0;z-index:5;
+  background:#fff;padding-block:8px;margin-top:-8px;
+  box-shadow:0 5px 10px -8px #40205f55
+}
+.mw .med-results :is(button,input,textarea,a){scroll-margin-top:88px}
 .mw .mw-field input{min-width:0;padding-inline:12px;border:0;outline:none;min-height:50px;font-size:17px}
 #mw-find{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding-inline:24px;border-radius:10px;font:700 17px Cairo,sans-serif;background:var(--purple-deep);border:0;color:white;cursor:pointer}
 #mw-find:hover{background:var(--purple)}
@@ -46,7 +53,7 @@
 /* 28/12/2026 الصيدلي بيسحب الصفحة نفسها لحد آخر عبوة وبعدها البدايل.
    catalog.css بيعمل قائمة عايمة لبحث المتجر. هنا النتائج جزء من الصفحة. */
 .mw .dg-search .med-results{position:static;margin-top:0;overflow-wrap:anywhere}
-.mw .med-results:not(:empty){padding-block:12px}
+.mw .med-results:not(:empty){padding-block:4px 12px}
 .mw .med-results ul{max-height:none;overflow:visible;margin:0;box-shadow:none;border:0;border-radius:0}
 .mw .med-results:not(:empty)+.mw-tip{display:none}
 .mw-intro:has(.med-results>*){grid-template-columns:minmax(0,1fr)}
