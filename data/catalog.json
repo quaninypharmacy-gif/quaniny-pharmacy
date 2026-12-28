@@ -30464,7 +30464,7 @@
    "strength": "10ML",
    "category": "Artificial Tears",
    "usage": "علاج جفاف العين وترطيبها",
-   "price": 160,
+   "price": 200,
    "rx": false
   },
   {
@@ -30478,7 +30478,7 @@
    "strength": "0.4ML",
    "category": "Artificial Tears",
    "usage": "علاج جفاف العين وترطيبها",
-   "price": 250,
+   "price": 300,
    "rx": false
   },
   {
@@ -30492,7 +30492,7 @@
    "strength": "0.2%",
    "category": "Artificial Tears",
    "usage": "علاج جفاف العين وترطيبها",
-   "price": 75,
+   "price": 85,
    "rx": false
   },
   {
@@ -36162,7 +36162,7 @@
    "strength": "0.3%",
    "category": "Artificial Tears",
    "usage": "علاج جفاف العين",
-   "price": 39,
+   "price": 45,
    "rx": false
   },
   {
@@ -50274,7 +50274,7 @@
    "strength": "",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي لدعم صحة العين وحماية الشبكية والوقاية من الإجهاد التأكسدي.",
-   "price": 160,
+   "price": 200,
    "rx": false
   },
   {
