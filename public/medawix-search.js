@@ -34,7 +34,7 @@
     ['inj', /\b(inj\w*|amp\w*|vials?|syringe\w*|pen)\b|امبول|حقن|فيال|قلم/], ['cream', /\bcream\b|كريم/], ['oint', /\b(oint\w*)\b|مرهم/], ['gel', /\bgel\b|جل|جيل/], ['drop', /\bdrops?\b|نقط|قطره/],
     ['spray', /\b(spray|inhaler|nebuli\w*|turbuhaler|diskus)\b|بخاخ|سبراي/], ['supp', /\bsupp\w*\b|لبوس|اقماع/], ['sach', /\b(sachets?|eff\w*)\b|فوار|كيس|اكياس/], ['lotion', /\blotion\b|لوشن/], ['shampoo', /\bshampoo\b|شامبو/]
   ];
-  var FWORD = /^(susp|suspension|syrup|syr|tab|tabs|tablet|tablets|cap|caps|capsule|capsules|inj|amp|amps|ampoule|vial|vials|cream|oint|ointment|gel|drops|drop|spray|inhaler|supp|sachet|sachets|eff|lotion|shampoo|معلق|شراب|قرص|اقراص|برشام|كبسول|كبسوله|كبسولات|امبول|حقن|حقنه|فيال|كريم|مرهم|جل|جيل|نقط|قطره|بخاخ|سبراي|لبوس|اقماع|فوار|اكياس|كيس|لوشن|شامبو)$/;
+  var FWORD = /^(susp|suspension|syrup|syr|tab|tabs|tablet|tablets|caplet|caplets|كابليت|كابلت|cap|caps|capsule|capsules|inj|amp|amps|ampoule|vial|vials|cream|oint|ointment|gel|drops|drop|spray|inhaler|supp|sachet|sachets|eff|lotion|shampoo|معلق|شراب|قرص|اقراص|برشام|كبسول|كبسوله|كبسولات|امبول|حقن|حقنه|فيال|كريم|مرهم|جل|جيل|نقط|قطره|بخاخ|سبراي|لبوس|اقماع|فوار|اكياس|كيس|لوشن|شامبو)$/;
   function forms(t) { var o = []; FORMS.forEach(function (f) { if (f[1].test(t)) o.push(f[0]); }); return o; }
 
   function numsOf(t) { // «1 جم» = 1000 مجم
@@ -117,12 +117,14 @@
     return p[m];
   }
 
+  // 26/12/2026 اللي بعد الاسم كله شكل («f c tabs»، «oral drops») ← الاسم مكتوب كامل، فالبدايل تظهر تحته على طول
+  function onlyForm(r) { return r.replace(/\bf c\b/g, ' ').trim().split(/ +/).every(function (w) { return !w || w === 'oral' || FWORD.test(w); }); }
   // 25/12/2026 درجة التشابه ترتب داخل الطبقة فقط. لا حالة سوق ولا تكرار اسم يسبق بداية حقيقية.
   function tier(Q, u) {
     var t = Q.joined;
     if (!t || u.e === t || u.a === t) return 0;
-    if ((u.e.indexOf(t + ' ') === 0 && FWORD.test(u.e.slice(t.length + 1))) ||
-        (u.a.indexOf(t + ' ') === 0 && FWORD.test(u.a.slice(t.length + 1)))) return 0;
+    if ((u.e.indexOf(t + ' ') === 0 && onlyForm(u.e.slice(t.length + 1))) ||
+        (u.a.indexOf(t + ' ') === 0 && onlyForm(u.a.slice(t.length + 1)))) return 0;
     if (u.e.indexOf(t) === 0 || u.a.indexOf(t) === 0) return 1;
     if (u.se.indexOf(' ' + t) >= 0 || u.sa.indexOf(' ' + t) >= 0) return 2;
     if (u.e.indexOf(t) >= 0 || u.a.indexOf(t) >= 0) return 3;
@@ -248,7 +250,16 @@
   }
   function create() {
     var st = { list: [], names: {}, ing: {}, fam: {}, say: {} };
-    return { add: function (x) { return index(st, x); }, search: function (v) { return search(st, v); } };
+    return {
+      add: function (x) { return index(st, x); },
+      // 26/12/2026 نفس العلبة باسم تاني فى مصدر تاني: البحث بالاسم التاني يوصل لنفس الصنف، ويظهر مرة واحدة
+      alias: function (x, d) { return index(st, { as: x, i: x.i, slug: x.slug, en: d.sup ? d.en : d.ar, ar: d.sup ? d.ar : d.find, ing: d.ing, aliasOnly: !d.sup }); },
+      search: function (v) {
+        var r = search(st, v), seen = {};
+        r.hits = r.hits.filter(function (h) { if (h.x.as) h.x = h.x.as; if (seen[h.x.i]) return false; return (seen[h.x.i] = true); });
+        return r;
+      }
+    };
   }
   var api = { compare: compare, norm: norm, say: say, skel: skel, parse: parse, create: create };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MwSearch = api;

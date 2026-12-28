@@ -57,3 +57,13 @@ test('التركيز والوحدة والشكل والعبوة بتتراجع �
  assert.deepEqual(e.search('Augmentin 1 mg').hits.map(h=>h.x.i),[2]);
  assert.equal(e.search('Augmentin 62').hits.length,0);
 });
+
+test('28/12 Prontogest وAugmentin بكل العبوات قبل اقتراحات التهجئة', () => {
+  for (const [q, brand] of [['prontogest', 'Prontogest'], ['برونتوجيست', 'Prontogest'], ['Augmentin', 'Augmentin'], ['أوجمنتين', 'Augmentin']]) {
+    const hits = E.search(q).hits;
+    assert.equal(hits[0].tier, 0, q);
+    assert.ok(hits[0].x.en.startsWith(brand), q);
+    assert.ok(hits.filter(h => !h.suggestion && h.x.en.startsWith(brand)).length >= 3, q);
+    assert.ok(!hits.some((h, i) => i && hits[i-1].suggestion && !h.suggestion), q);
+  }
+});
