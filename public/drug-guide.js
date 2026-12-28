@@ -118,6 +118,7 @@
       var one = function (r, k) {
         var id = sup ? 's-' + r[9] : 'x-' + r[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), d = { i: base + k, market: true, sup: sup, slug: id, cid: id, rx: !!(r[6] & 2), care: !!(r[6] & 4), st: sup ? 0 : r[9] || 0, old: !r[3], g: r[7], ar: r[0], en: sup ? r[1] : '', ing: r[2], price: r[3], n: r[4], unit: r[5], sensitive: !!(r[6] & 1), use: '', find: sup ? '' : r[1], alts: r[8].map(function (x) { return DB[x]; }), mk: [], img: !j.img || !r[10] ? '' : j.img[0] + (sup && r[10] === 1 ? r[9] : r[10]) + j.img[1] };
         if (fresh[k]) d.day = freshDay;
+        if (r[11]) { d.day = dmy(r[11].observed); d.companySource = r[11].source; }
         if (!d.img && j.extra && Object.prototype.hasOwnProperty.call(j.extra.reviewed, d.ar)) {
           d.img = j.extra.base + '/' + j.extra.reviewed[d.ar] + j.img[1];
           d.frame = true;
@@ -128,6 +129,12 @@
       var step = function (k) {
         j.rows.slice(k, k + 600).forEach(function (r, n) { one(r, k + n); });
         if (k + 600 < j.rows.length) return setTimeout(step, 0, k + 600);
+        // 27/12/2026 مراجع العناية فقط، من غير مجموعات بدائل أو صور أو أكواد بيع.
+        if (!sup && j.care) j.care.forEach(function (c) {
+          if (c.price > 0 && /^https:\/\/(www\.)?imtenan\.com\/product\//.test(c.source)) {
+            one([c.en, c.ar, '', c.price, 0, '', 4, -1, [], 0, 0, c], all.length);
+          }
+        });
         fill(0);
       };
       var fill = function (k) { // على دفعات صغيرة عشان الكتابة ماتهنجش على الموبايل
@@ -343,7 +350,8 @@
     var d = DB[cur], alts = altsOf(d);
     panel.innerHTML = '<div class="dg-card">' + (d.img ? '<img class="dg-img' + (d.frame ? ' mw-frame' : '') + '" src="' + esc(d.img) + '" width="300" height="300" alt="' + esc(d.ar) + '" decoding="async">' : '') + '<h2 tabindex="-1" id="dgname"' + ltr(d) + '>' + esc(d.ar) + '</h2>' + heart(d) + '<p class="dg-en" dir="ltr">' + esc(d.en) + '</p>' +
       (d.st === 4 || d.old ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) ? '<span>' + per(d) + '</span>' : '') + (strip(d) ? '<p class="mw-strip">الشريط <b>' + money(strip(d)) + '</b> <span>' + pills(d.n / d.strips, d.unit) + '، والعلبة ' + sheets(d.strips) + '</span></p>' : '') + '</div>') +
-      (d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (alts.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">' + (d.old ? 'السعر اللي عندنا للصنف ده قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. السعر الأكيد هو المطبوع على العلبة.</p>' : '<p class="dg-note">سعر ' + ourDate + '.</p>') +
+      (d.companySource ? '<p class="dg-info">سعر تقريبي قبل الخصم، رُصد في ' + esc(dateOf(d)) + ' على <a rel="noreferrer" href="' + esc(d.companySource) + '">موقع امتنان</a>.</p>' :
+        d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (alts.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">' + (d.old ? 'السعر اللي عندنا للصنف ده قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. السعر الأكيد هو المطبوع على العلبة.</p>' : '<p class="dg-note">سعر ' + ourDate + '.</p>') +
       priceLog(d) + (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
       '' + (d.st || d.old ? '' : '<div class="dg-act"><button type="button" class="btn btn-solid" data-add="' + d.i + '">ضيف لحساب الروشتة</button>' + (root.mwNote ? '<button type="button" class="btn btn-outline" data-note="' + esc(d.slug) + '">ضيف لكشكول النواقص</button>' : '') + '</div>') + '<details class="mw-rep"><summary>بلّغ عن سعر أو معلومة غلط</summary>' + mwForm({ kind: 'price', item: d.en && d.en !== d.ar ? d.ar + ' | ' + d.en : d.ar, slug: d.slug, label: 'إيه التصحيح ومصدره؟', hint: 'مثال: السعر على العلبة 120 جنيه' }) + '</details><p class="dg-note"><a href="https://www.edaegypt.gov.eg/en/about-us/home-page-services/home-page-services/reporting-side-effects/" target="_blank" rel="noopener noreferrer">بلّغ هيئة الدواء المصرية عن أثر جانبي</a></p>' + (d.img && d.market ? '<p class="dg-note dg-imgnote">الصورة للتوضيح، وشكل العلبة ممكن يختلف.</p>' : '') + '<p class="dg-jump">' + jump() + '</p></div>' +
       comparePanel(d) + '<div id="dg-alternatives"></div>';
