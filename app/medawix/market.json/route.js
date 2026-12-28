@@ -5,6 +5,7 @@ import { imgBase, marketImg } from '../../../lib/catalog/guide-images.mjs';
 import { MARKET, freshDate, groupNo, marketItems, oursFor, priceDate, source } from '../../../lib/catalog/market.mjs';
 import reviewed from '../../../data/medawix-reviewed-images.json' with { type: 'json' };
 import images from '../../../data/guide-images.json' with { type: 'json' };
+import care from '../../../data/medawix-care.json' with { type: 'json' };
 
 export const dynamic = 'force-static';
 export function GET() {
@@ -20,5 +21,6 @@ export function GET() {
   // 25/12/2026 صور اتراجعت بالعين، باسم العبوة الكامل. الأولوية دايمًا للصورة الجاهزة بالإطار.
   const extra = process.env.QUANINY_GUIDE_IMAGES === '0' ? null : { base: images.base, reviewed };
   const at2 = marketItems.flatMap((m, i) => (m.date === freshDate ? [i] : [])); // صفوف سعرها أحدث من تاريخ الملف
-  return new Response(JSON.stringify({ date: priceDate, fresh: { date: freshDate, at: at2 }, source, img: imgBase, extra, rows }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
+  // 27/12/2026 عناية بسعر الشركة العادي. منفصلة عن مصدر وتاريخ السوق وعن قائمة البيع.
+  return new Response(JSON.stringify({ date: priceDate, fresh: { date: freshDate, at: at2 }, source, img: imgBase, extra, rows, care }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
 }
