@@ -267,6 +267,7 @@
 .mw .mw-head .mw-brand img{width:145px}
 .mw .mw-head nav.mi-tabs{display:flex;align-items:center;gap:3px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b8d7d6 transparent;padding-block:3px;margin:0;border:0;white-space:nowrap}
 .mw .mw-head nav.mi-tabs a{flex:none;justify-content:center;min-height:44px;width:auto;padding:0 10px;font-size:15px;color:#43205e}
+@media(min-width:1100px){.mw .mw-head nav.mi-tabs a{padding-inline:7px}} /* 28/12 التبويب التاسع «البدايل» يبان كامل */
 .mw .mw-head nav.mi-tabs a[aria-current]{color:#fff;background:#43205e}
 .mw .mw-head nav.mi-tabs a:focus-visible{outline:3px solid #008374;outline-offset:-3px}
 .mw .mw-head nav.mi-tabs a[aria-current] #rx-count{background:white;color:#43205e}

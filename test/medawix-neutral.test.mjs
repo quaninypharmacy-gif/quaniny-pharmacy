@@ -11,7 +11,7 @@ test('كل صفحات وملفات Medawix والسكربتات اللي بتح�
   const files = new Set(); let n = 0;
   for (const f of routes(join(root, 'app/medawix'))) {
     const m = await import('file:///' + f.replace(/\\/g, '/')); if (!m.GET) continue;
-    const body = await (await m.GET(new Request('https://medawix.com/'))).text(); n++;
+    const body = await (await m.GET(new Request('https://medawix.com/'), { params: m.generateStaticParams ? m.generateStaticParams()[0] : {} })).text(); n++;
     const hit = body.match(new RegExp('.{0,60}(?:' + NAME.source + ').{0,60}', 'i')); assert.equal(hit && hit[0], null, f);
     for (const x of body.matchAll(/(?:src|href)="\/([\w./-]+\.(?:js|css|svg))"/g)) files.add(x[1]);
   }

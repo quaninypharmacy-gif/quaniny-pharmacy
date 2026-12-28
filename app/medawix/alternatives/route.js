@@ -1,0 +1,4 @@
+import { altIndex } from '../../../lib/medawix/alternatives.mjs';
+import { htmlResponse } from '../../../lib/medawix/html.mjs';
+export const dynamic = 'force-static';
+export const GET = () => htmlResponse(altIndex());
