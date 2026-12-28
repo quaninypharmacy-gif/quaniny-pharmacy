@@ -59,7 +59,7 @@
   var ENG = root.MwSearch.create(); // البحث نفسه فى medawix-search.js
 
   function load() {
-    return loading || (loading = fetch('/medawix/data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    return loading || (loading = fetch('/medawix/data.json').then(function (r) { if (!r.ok) throw 0; var h = r.headers; root.mwSet = h && h.get('x-mw-set') || ''; root.mwData = h && h.get('x-mw-data') || ''; return r.json(); }).then(function (j) {
       ourDate = dmy(j.date);
       var ours = j.rows.map(function (r, i) {
         return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', strips: r[12] || 0, use: j.uses[r[8]] || '', ai: r[9] };
@@ -81,7 +81,8 @@
     // 25/12: ننزّل الملفين مع بعض، ونضيف كل واحد لوحده عشان ما يتكررش رقم الصنف.
     var files = ['market', 'market-more'].filter(function (name) { return !received[name]; });
     var pending = files.map(function (name) {
-      return fetch('/medawix/' + name + '.json').then(function (r) {
+      return fetch('/medawix/' + name + '.json' + (root.mwSet ? '?set=' + root.mwSet : '')).then( // 28/12 نفس مجموعة data.json، الصفوف مربوطة بالرقم
+        function (r) {
         if (!r.ok) throw Error(name + ' HTTP ' + r.status);
         return r.json();
       }).catch(function (error) { console.warn(error); return null; });

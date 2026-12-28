@@ -29,7 +29,7 @@
     if (bar || installed()) return;
     bar = document.createElement('div'); bar.className = 'mw-install'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'تثبيت التطبيق');
     bar.innerHTML = '<img src="/assets/medawix/app-192-any.png" alt="" width="44" height="44"><p><b>ثبّت Medawix</b><span>' +
-      (ask ? 'مجاني، ويفتح من الشاشة الرئيسية.' : 'دوس زرار المشاركة فى المتصفح، وبعده «إضافة إلى الشاشة الرئيسية».') + '</span></p>' +
+      (ask ? 'مجاني، وشغال من غير نت.' : 'دوس زرار المشاركة فى المتصفح، وبعده «إضافة إلى الشاشة الرئيسية».') + '</span></p>' +
       (ask ? '<button type="button" class="mw-install-go">ثبّت</button>' : '') + '<button type="button" class="mw-install-x" aria-label="إخفاء عرض التثبيت">✕</button>';
     if (ask) bar.querySelector('.mw-install-go').addEventListener('click', go);
     bar.querySelector('.mw-install-x').addEventListener('click', function () { snooze(); hide(); log('closed'); });

@@ -299,3 +299,10 @@
 .mw-calc .dg-summary{bottom:var(--mw-install,0px)}
 .mw #mw-fav-note:not([hidden]){bottom:calc(16px + var(--mw-install,0px))}
 @media print{.mw-install{display:none}}
+
+/* 28/12/2026 سطر «مفيش نت» (medawix-offline.js) */
+.mw-net{padding:9px 16px;background:#fff3da;color:#57270d;text-align:center;font-size:15px;line-height:1.6}
+.mw-net[hidden]{display:none}
+.mw-net button{min-height:44px;margin-inline-start:10px;padding:0 16px;border:0;border-radius:10px;background:#43205e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.mw-net button:focus-visible{outline:3px solid #008374;outline-offset:2px}
+@media print{.mw-net{display:none}}
