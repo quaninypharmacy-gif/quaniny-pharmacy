@@ -1,6 +1,6 @@
 {"_note":"أسعار أحدث من market.json، متأكدة من قوايم الموردين وبموافقة الصيدلي (25/12/2026). بتتطبق فوق ملف السوق فى lib/catalog/market.mjs، فإعادة بناؤه مابتمسحهاش.",
 "date":"2026-12-23",
-"prices":{
+"prices":{"NIDO-1 PLUS MILK 288 GM":200,"NIDO-1 PLUS MILK 576 GM":375,
 "3 FLY 300 MG 20 TABS.":140,
 "3 FLY 400 MG 20 TABS":185,
 "5-FLUOROURACIL-EBEWE 250MG/5ML I.V. VIAL":74,
