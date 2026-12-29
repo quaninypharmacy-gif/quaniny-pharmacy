@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import sharp from 'sharp';
 import {companies} from '../lib/medawix/companies.mjs';
 import {GET as manifest} from '../app/medawix/manifest.webmanifest/route.js';
@@ -74,14 +75,42 @@ test('Medawix search results flow below the field and scroll with the page', () 
 });
 
 // 28/12/2026 نفس خانة البحث تفضل في المتناول أثناء سحب الصفحة، من غير تكرار الحقل أو تثبيت النتائج.
-test('Medawix pins the single search field while the page scrolls through results', async () => {
+test('Medawix keeps one search field pinned past the results, through drug details and saved lists', async () => {
   const css = fs.readFileSync('public/medawix.css', 'utf8');
-  assert.match(css, /\.dg-search:has\([^)]*\.med-results[^{}]*\)\s*>\s*\.mw-search-bar\s*\{[^}]*position:\s*sticky\b[^}]*top:\s*0\b/);
+  // 29/12/2026 التثبيت بعد اختيار صنف لازم يشتغل حتى لما النتائج تفضى.
+  assert.match(css, /\.mw-search-slot\.mw-pinned > \.mw-search-bar\s*\{[^}]*position:\s*fixed\b[^}]*top:\s*0\b/);
+  assert.match(css, /\.mw \.dg-item\s*\{[^}]*scroll-margin-top:\s*var\(--mw-search-offset\)/);
   for (const path of ['', '/calculator', '/notebook', '/favorites']) {
     const page = await (await import('../app/medawix' + path + '/route.js')).GET().text();
     assert.equal((page.match(/id="dgq"/g) || []).length, 1, path);
     assert.match(page, /id="mw-clear" aria-label="مسح البحث"[\s\S]*?id="mw-find"/);
     assert.equal((page.match(/id="mw-clear"/g) || []).length, 1, path);
-    assert.match(page, /class="mw-search-bar">\s*<div class="mw-field"><input id="dgq"[^>]*aria-controls="dgres">[\s\S]*?id="mw-find"[\s\S]*?<\/button><\/div><\/div>\s*(?:<p id="mw-heard"[^>]*><\/p>\s*)?<div id="dgres"/);
+    assert.match(page, /class="mw-search-slot"><div class="mw-search-bar">\s*<div class="mw-field"><input id="dgq"[^>]*aria-controls="dgres">[\s\S]*?id="mw-find"[\s\S]*?<\/button><\/div><\/div><\/div>\s*(?:<p id="mw-heard"[^>]*><\/p>\s*)?<div id="dgres"/);
   }
+});
+
+test('An empty results list still allows the field to pin and return to its original place', () => {
+  let bottom = 130, onScroll, pinned;
+  const el = {addEventListener() {}};
+  const label = {getBoundingClientRect: () => ({bottom})};
+  const slot = {classList: {toggle(name, on) { assert.equal(name, 'mw-pinned'); pinned = on; }}};
+  const area = {...el, querySelector: () => label};
+  const dgq = {...el, closest: s => ({'.mw-search-slot':slot, '.dg-search':area})[s]};
+  const document = {...el, getElementById: id => ({dgq, dgres:el, dgitem:el})[id]};
+  const window = {...el, document, MwSearch:{create() {}}, mwRx:{read: () => []}};
+  window.IntersectionObserver = class {
+    constructor(fn) { onScroll = fn; }
+    observe(target) { assert.equal(target, label); }
+  };
+  runInNewContext(fs.readFileSync('public/drug-guide.js','utf8'), {
+    document, window, location:{hash:''}, navigator:{connection:{saveData:true}},
+    IntersectionObserver:window.IntersectionObserver
+  });
+  assert.equal(pinned, false);
+  bottom = -800;
+  onScroll();
+  assert.equal(pinned, true);
+  bottom = 100;
+  onScroll();
+  assert.equal(pinned, false);
 });

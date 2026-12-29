@@ -233,6 +233,8 @@
   function search(returnTo, next) {
     var v = q.value.trim();
     if (v.length < 2) { res.innerHTML = ''; return; }
+    // 29/12/2026 أول نتيجة بتغيّر ارتفاع المقدمة على الكمبيوتر، فنضبط مكانها بعد الرسم.
+    var firstResults = !res.firstElementChild && returnTo == null && next == null;
     if (!DB) res.innerHTML = '<p class="med-none">بنجهّز الدليل…</p>';
     load().then(function () {
       if (dismissed || q.value.trim() !== v) return;
@@ -248,6 +250,7 @@
         if (!hit.length) res.innerHTML = '';
         res.insertAdjacentHTML('afterbegin','<div class="med-none">جزء من الدليل ماحمّلش. النتائج ناقصة. <button type="button" data-retry>جرّب تاني</button></div>');
       }
+      if (firstResults) revealResultStart();
       if (next == null) restore();
       if (next != null) {
         var added = res.querySelectorAll('[data-pick]')[next]; if (added) added.focus();
@@ -663,13 +666,20 @@
   function closeResults() { dismissed = true; clearTimeout(t); res.innerHTML = ''; }
   // 28/12/2026 أول تعديل للبحث من آخر القائمة يرجّع أول نتيجة تحت الخانة.
   // تحميل بقية السوق والرجوع من الصنف ما يغيّروش مكان الصيدلي.
-  var searchBar = q.closest('.mw-search-bar') || q.closest('.mw-field');
+  // 29/12/2026 نهاية العنوان هي مكان بداية الشريط. بنراقب العنوان الثابت في الصفحة
+  // عشان خانة البحث ما تختفيش بعد اختيار صنف أو عند آخر سطر في الروشتة والكشكول.
+  var searchSlot = q.closest('.mw-search-slot'), searchLabel = area.querySelector('label[for="dgq"]');
+  if (searchSlot && searchLabel) {
+    function pinSearch() {
+      searchSlot.classList.toggle('mw-pinned', searchLabel.getBoundingClientRect().bottom < 0);
+    }
+    pinSearch();
+    if (root.IntersectionObserver) new IntersectionObserver(pinSearch, { rootMargin: '0px 0px 100% 0px' }).observe(searchLabel);
+    else root.addEventListener('scroll', pinSearch, { passive: true });
+  }
   function revealResultStart() {
-    if (!res.firstElementChild || !searchBar) return;
-    // 29/12/2026 رسالة السماع والاقتراحات تحت الشريط مباشرة، قبل أول صنف.
-    var heard = $('mw-heard');
-    var start = heard && !heard.hidden ? heard : res;
-    var delta = start.getBoundingClientRect().top - searchBar.offsetHeight;
+    if (!searchSlot) return;
+    var delta = searchSlot.getBoundingClientRect().top;
     if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
   }
   var clearButton = $('mw-clear'), micButton = $('mw-mic');
@@ -681,7 +691,8 @@
       q.focus({ preventScroll: true });
     });
   }
-  if (micButton) micButton.addEventListener('click', revealResultStart);
+  // بعد ظهور رسالة السماع عشان المتصفح ما يزقّهاش تحت الشريط وهو بيثبّت مكان الصفحة.
+  if (micButton) micButton.addEventListener('click', function () { requestAnimationFrame(revealResultStart); });
   // 29/12/2026 البحث بالصوت (medawix-voice.js). بيستنى باقي السوق كمان: من غيره «ماقدرتش أحدد الاسم» هتطلع على أدوية موجودة
   root.mwEngine = function () {
     return load().then(function () {
@@ -697,7 +708,7 @@
   }
   q.addEventListener('input', function () {
     resultLimit = 40;
-    revealResultStart();
+    if (res.firstElementChild) revealResultStart();
     if (q.value.trim().length < 2) { closeResults(); return; }
     // 28/12/2026 النتايج بقت جزء من الصفحة. مسحها مع كل حرف بيرجّع صورة الرئيسية ويحرّك الخانة.
     // نعطّل الصفوف القديمة لحد ما البحث يستبدلها عشان مفيش عبوة قديمة تتفتح أو تتضاف بالغلط.
