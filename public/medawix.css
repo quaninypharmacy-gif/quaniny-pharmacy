@@ -401,3 +401,18 @@
  .mw .med-results .mw-ar,.mw .dg-name .mw-ar{font-size:14px}
 }
 @media(max-width:480px){.mw .med-results{--thumb:44px}}
+.mw .mw-ddi{margin-top:16px}
+.mw .mw-ddi>.btn{width:100%;min-height:48px}
+.mw .mw-ddi h3{margin:18px 0 8px;font-size:18px;color:var(--mw-teal)}
+.mw .mw-ddi-card{margin-top:12px;padding:14px;border:1px solid rgba(64,32,95,.18);border-radius:14px;background:#fff}
+.mw .mw-ddi-card h3{margin-top:0}
+.mw .mw-ddi-pair{margin:0;font-weight:800;font-size:18px;text-align:left}
+.mw .mw-ddi-card [dir=ltr]{text-align:left;overflow-wrap:anywhere}
+.mw .mw-ddi blockquote{margin:10px 0 4px;padding:0 0 0 12px;border-left:3px solid var(--mw-teal);font-size:15px;line-height:1.6}
+.mw .mw-ddi-miss{background:#faf8fc}
+.mw .mw-ddi>.btn[hidden]{display:none}
+.mw .mw-who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mw .mw-who .btn{min-height:48px}
+.mw .mw-who [aria-pressed=true]{background:var(--mw-teal);border-color:var(--mw-teal);color:#fff}
+.mw .mw-ddi-warn{border:2px solid #b45309}
+.mw .mw-ddi summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mw-teal);font-weight:700}

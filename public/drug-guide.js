@@ -502,7 +502,12 @@
     var a = document.activeElement, f = rx.contains(a) && a.getAttribute('data-f'), k = f && a.closest('li').getAttribute('data-k');
     fn(); if (f) { var n = rx.querySelector('[data-k="' + k + '"] [data-f="' + f + '"]'); if (n) n.focus({ preventScroll: true }); }
   }
-  function drawRx() {
+  // 🆕 29/12/2026 لفحص التداخلات (medawix-interactions.js): الاسم والمادة بس، والحدث عشان النتيجة القديمة تتمسح مع أي تغيير
+  root.mwRxItems = function () { return lines.map(function (l) { var d = DB && item(l); return { name: d ? d.en || d.ar : l.slug, ing: d ? d.ing : '', ready: !!d || MK === 'ready' }; }); };
+  var rxKey = null;
+  function rxChanged() { var k = JSON.stringify(root.mwRxItems()); if (k !== rxKey) { rxKey = k; document.dispatchEvent(new Event('mw-rx')); } }
+  function drawRx() { drawLines(); if (rx) rxChanged(); }
+  function drawLines() {
     if (lines.some(function(l){return l.legacy;}) &&
         lines.every(function(l){return !l.legacy || item(l) || MK==='ready';})){
       lines.forEach(function(l){
