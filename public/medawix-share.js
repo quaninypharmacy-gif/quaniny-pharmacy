@@ -5,8 +5,8 @@
   var nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   function money(n) { return nf.format(n) + ' جنيه'; }
   function boxes(n) { return n === 1 ? 'علبة واحدة' : n === 2 ? 'علبتين' : n <= 10 ? n + ' علب' : n + ' علبة'; }
-  function sheets(n) { return n === 1 ? 'شريط واحد' : n === 2 ? 'شريطين' : n <= 10 ? n + ' شرايط' : n + ' شريط'; }
-  function qty(r) { return r.strip ? sheets(r.boxes) : boxes(r.boxes); }
+  function sheets(n, p) { p = p || 'شريط'; return n === 1 ? p + ' واحد' : n === 2 ? p + 'ين' : n + ' ' + (n > 10 ? p : p === 'شريط' ? 'شرايط' : p + 'ات'); }
+  function qty(r) { return r.strip ? sheets(r.boxes, r.part) : boxes(r.boxes); } // part: شريط أو أمبول أو فيال
   function dmy(d) { return d.split('-').reverse().map(Number).join('/'); }
   function dates(s) {
     var d = s.rows.map(function (r) { return r.date; }).filter(Boolean).sort(), a = d[0], b = d[d.length - 1];
@@ -17,7 +17,8 @@
   function name(r) { return r.ltr ? iso(r.ar) : r.ar; }
   function lasts(r) { return r.days ? 'تكفي ' + (r.days === 1 ? 'يوم' : r.days === 2 ? 'يومين' : r.days + (r.days <= 10 ? ' أيام' : ' يوم')) : ''; }
   function anyStrip(s) { return s.rows.some(function (r) { return r.strip; }); }
-  function note(s) { return 'تقدير ' + (anyStrip(s) ? 'بعلب أو شرايط كاملة' : 'بعلب كاملة') + '. السعر الأكيد هو المطبوع على العلبة.'; }
+  function anyPiece(s) { return s.rows.some(function (r) { return r.strip && r.part && r.part !== 'شريط'; }); }
+  function note(s) { return 'تقدير ' + (anyPiece(s) ? 'بعلب أو أجزاء كاملة منها' : anyStrip(s) ? 'بعلب أو شرايط كاملة' : 'بعلب كاملة') + '. السعر الأكيد هو المطبوع على العلبة.'; }
   function missing(s) { return s.out.length ? 'مش محسوب (من غير سعر): ' + s.out.join('، ') : ''; }
   function text(s) {
     return ['*' + title(s) + '*', ''].concat(s.rows.map(function (r, i) {

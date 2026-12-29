@@ -19,10 +19,32 @@ test('الأوفر بالشريط بيتقارن بشريط بس، ولنفس ا
   const alts = [{ price: 60, n: 14, strips: 0 }, { price: 80, n: 14, strips: 2 }], d = { price: 210, n: 14, strips: 2, alts };
   assert.equal(best(L(1, 1), d).cost, 40); assert.equal(best(L(1), d).cost, 60);
 });
-test('الملف: أقراص وكبسولات بس، وبيتقسم بالظبط، ومفيش حقل زيادة', () => {
+test('الملف: أقراص وكبسولات وأمبولات ولبوس بس، وبيتقسم بالظبط، ومفيش حقل زيادة', () => {
   const s = rows.filter((r) => r[12]); assert.ok(s.length > 1000, s.length); assert.ok(rows.every((r) => r.length === 13));
-  for (const r of s) { assert.match(r[6], /^(قرص|كبسولة)$/); assert.equal(r[5] % r[12], 0, r[2]); assert.ok(r[5] / r[12] >= 4 && r[5] / r[12] <= 30, r[2]); }
+  for (const r of s) {
+    if (/^(أمبول|فيال)$/.test(r[6])) { assert.equal(r[5], r[12], r[2]); assert.ok(r[5] <= 60, r[2]); continue; } // القطعة = أمبول واحد
+    if (r[6] === 'لبوسة') { const k = r[5] / r[12]; assert.ok(Number.isInteger(k) && k >= 3 && k <= 6, r[2]); continue; } // شريط لبوس
+    assert.match(r[6], /^(قرص|كبسولة)$/); assert.equal(r[5] % r[12], 0, r[2]); assert.ok(r[5] / r[12] >= 4 && r[5] / r[12] <= 30, r[2]);
+  }
   const f = JSON.parse(readFileSync('data/strips.json', 'utf8')); assert.deepEqual(Object.keys(f), ['at', 'strips']); assert.ok(Object.values(f.strips).every(Number.isInteger));
+});
+// 🆕 29/12/2026 طلب الصيدلي: علب الاستنشاق 20 أمبول كانت بتبان بسعر العلبة بس
+test('أمبولات الاستنشاق متقسمة بالأمبول', () => {
+  const list = rows.filter((r) => /^(pulmicort|atrovent|lungocort|lungotropium|pulmiside|swabivent|budexan|asmatropim)/i.test(r[2])); assert.equal(list.length, 13);
+  for (const r of list) { assert.equal(r[5], 20, r[2]); assert.equal(r[6], 'أمبول', r[2]); assert.equal(r[12], 20, r[2]); }
+  const d = { price: 586, n: 20, strips: 20, alts: [] };
+  assert.equal(costOf(L(1, 1), d), 29.3); assert.equal(costOf(L(20, 1), d), 586); assert.equal(boxesOf(L(1, 1, 2, 5), d), 10); assert.equal(boxesOf(L(1, 0, 2, 5), d), 1);
+});
+test('اللبوس بالشريط زي السيستم، وأعداد الصيدلي للأمبولات المتضاربة', () => {
+  const by = (id) => rows.find((r) => r[10] === id);
+  assert.deepEqual([2895, 1117, 689, 2274].map((i) => [by(i)[5], by(i)[12]]), [[10, 2], [8, 2], [12, 2], [30, 6]]);
+  assert.equal(by(6)[5], 5); assert.equal(by(6)[12], 0); assert.equal(by(3997)[5], 5); // علبة شريط واحد
+  for (const [i, n] of [[2990, 8], [3053, 6], [3970, 3], [4009, 3]]) { assert.equal(by(i)[5], n); assert.equal(by(i)[12], n); } // كلام الصيدلي 29/12
+  assert.equal(costOf(L(1, 1), { price: 54, n: 10, strips: 2, alts: [] }), 27);
+});
+test('المشاركة بالأمبول', () => {
+  const row = { ar: 'بولميكورت', en: '', strip: true, part: 'أمبول', price: 29.3, date: '2026-12-29', days: 0 }, t = (n) => share.text({ rows: [{ ...row, boxes: n, sum: 29.3 * n }], total: 29.3 * n, out: [], month: false });
+  assert.match(t(1), /أمبول واحد = 29.3 جنيه/); assert.match(t(2), /أمبولين/); assert.match(t(5), /5 أمبولات/); assert.match(t(12), /12 أمبول ×/); assert.doesNotMatch(t(5), /شرايط|شريط/);
 });
 test('المشاركة بالشريط', () => {
   const t = share.text({ rows: [{ ar: 'أوجمنتين', en: '', boxes: 1, strip: true, price: 105, sum: 105, date: '2026-12-26', days: 0 }], total: 105, out: [], month: false });

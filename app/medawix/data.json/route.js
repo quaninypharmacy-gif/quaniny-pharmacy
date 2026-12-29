@@ -6,7 +6,8 @@ import { ourImg } from '../../../lib/catalog/guide-images.mjs';
 import strips from '../../../data/strips.json' with { type: 'json' };
 
 export const dynamic = 'force-static';
-const stripsOf = (it, d) => { const s = strips.strips[it.id] || 0; return s > 1 && d.pack && /^(قرص|كبسولة)$/.test(d.pack.unit) && d.pack.n % s === 0 ? s : 0; };
+// 🆕 29/12/2026 الأمبولات والفيالات كمان (طلب الصيدلي): القطعة = أمبول واحد، فالعدد لازم يساوي عدد العلبة بالظبط. واللبوس بالشريط (3 لـ 6)
+const stripsOf = (it, d) => { const s = strips.strips[it.id] || 0; return s > 1 && d.pack && (/^(قرص|كبسولة)$/.test(d.pack.unit) ? d.pack.n % s === 0 : d.pack.unit === 'لبوسة' ? d.pack.n % s === 0 && d.pack.n / s >= 3 && d.pack.n / s <= 6 : /^(أمبول|فيال)$/.test(d.pack.unit) && d.pack.n === s) ? s : 0; };
 export function GET() {
   const drugs = sorted; // 23/12/2026: كل الكتالوج، أدوية وعناية
   const at = new Map(drugs.map((it, i) => [it.id, i])), uses = [], useAt = new Map();

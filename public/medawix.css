@@ -416,3 +416,4 @@
 .mw .mw-who [aria-pressed=true]{background:var(--mw-teal);border-color:var(--mw-teal);color:#fff}
 .mw .mw-ddi-warn{border:2px solid #b45309}
 .mw .mw-ddi summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mw-teal);font-weight:700}
+.dg-lt .dg-x{white-space:nowrap;flex:none}

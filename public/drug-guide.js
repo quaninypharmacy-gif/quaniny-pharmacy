@@ -52,10 +52,13 @@
   function item(l) { return DB && DB[at[l.slug]] || null; } // null = لسه بيتحمل أو مش فى الدليل
   function noPrice(d) { return !!(d.st || d.old); } // سعره مش معروض، فمابيدخلش فى الإجمالي
   function boxes(n) { return n === 1 ? 'علبة' : n === 2 ? 'علبتين' : n + (n <= 10 ? ' علب' : ' علبة'); }
-  function sheets(n) { return n === 1 ? 'شريط' : n === 2 ? 'شريطين' : n + (n <= 10 ? ' شرايط' : ' شريط'); }
-  function amount(l, d, n) { return inStrips(l, d) ? sheets(n) : boxes(n); }
+  // 🆕 29/12/2026 الجزء اللي بيتباع من العلبة: شريط، أو أمبول/فيال لوحده (d.strips = d.n)
+  function partOf(d) { return /^(أمبول|فيال)$/.test(d.unit) ? d.unit : 'شريط'; }
+  function partsOf(d) { return partOf(d) === 'شريط' ? 'شرايط' : d.unit + 'ات'; }
+  function sheets(n, d) { var p = partOf(d); return n === 1 ? p : n === 2 ? p + 'ين' : n + ' ' + (n <= 10 ? partsOf(d) : p); }
+  function amount(l, d, n) { return inStrips(l, d) ? sheets(n, d) : boxes(n); }
   function strip(d) { return d.strips > 1 && !noPrice(d) ? d.price / d.strips : 0; } // 0 = مش مؤكد، فمابيتعرضش
-  function pills(n, unit) { return n + ' ' + (n > 10 ? unit : unit === 'قرص' ? 'أقراص' : unit === 'كبسولة' ? 'كبسولات' : unit); }
+  function pills(n, unit) { return n + ' ' + (n > 10 ? unit : unit === 'قرص' ? 'أقراص' : unit === 'كبسولة' ? 'كبسولات' : unit === 'لبوسة' ? 'لبوسات' : unit); }
   var ENG = root.MwSearch.create(); // البحث نفسه فى medawix-search.js
 
   function load() {
@@ -164,7 +167,12 @@
   }
   function dateOf(d) { return d.day || (d.sup ? mkDate2 : d.market ? mkDate : ourDate); }
   function ltr(d) { return d.market && !d.sup ? ' dir="ltr"' : ''; } // أصناف Drug Eye عنوانها إنجليزي
-  function rowPrice(x) { return x.st === 4 || x.old ? '' : money(x.price) + (strip(x) ? '<small>الشريط ' + currency.format(strip(x)) + '</small>' : ''); }
+  // الأمبول واللبوس: لو العلبة مابتتقسمش عندنا، سعر الواحدة للمعرفة بس
+  function rowPrice(x) {
+    if (x.st === 4 || x.old) return '';
+    var s = strip(x), one = !s && !noPrice(x) && x.n > 1 && /^(أمبول|فيال|لبوسة)$/.test(x.unit);
+    return money(x.price) + (s || one ? '<small>ال' + (s ? partOf(x) : x.unit) + ' ' + currency.format(s || x.price / x.n) + '</small>' : '');
+  }
   function thumb(x) {
     return x.img ? '<img class="mw-thumb' + (x.frame ? ' mw-frame' : '') + '" loading="lazy" decoding="async" width="52" height="52" alt="" src="' + esc(x.img) + '">' : '';
   }
@@ -265,7 +273,8 @@
     });
   }
 
-  function per(d) { return d.n && d.n !== 1 ? money(d.price / d.n) + ' ' + 'لل' + d.unit : ''; }
+  function per(d) { return d.n && d.n !== 1 ? money(d.price / d.n) + ' لل' + (d.unit.charAt(0) === 'ل' ? d.unit.slice(1) : d.unit) : ''; } // «للبوسة» مش «لللبوسة»
+  function piece(d) { return strip(d) > 0 && d.strips === d.n; } // سعر الأمبول مكتوب باسمه، فمايتكررش «للأمبول»
   function altRow(d, a) {
     var tag = '';
     if (d.n && a.n && !d.market && !a.market) { // مقارنة الأسعار بين أسعار من نفس التاريخ بس
@@ -273,7 +282,7 @@
       tag = p >= 2 ? '<span class="dg-less">أرخص ' + p + '%</span>' : p <= -2 ? '<span class="dg-more">أغلى ' + -p + '%</span>' : '<span class="dg-same">نفس السعر تقريبًا</span>';
     }
     return '<li><button type="button" class="dg-name" data-pick="' + a.i + '">' + nameHtml(a) + '</button>' +
-      '<div class="dg-cost"><strong>' + money(a.price) + '</strong><span>' + per(a) + '</span>' + (strip(a) ? '<span class="mw-su">الشريط ' + money(strip(a)) + '</span>' : '') + '<span class="dg-when">سعر ' + dateOf(a) + '</span></div>' + '<div class="dg-tag">' + tag + '</div></li>';
+      '<div class="dg-cost"><strong>' + money(a.price) + '</strong><span>' + (piece(a) ? '' : per(a)) + '</span>' + (strip(a) ? '<span class="mw-su">ال' + partOf(a) + ' ' + money(strip(a)) + '</span>' : '') + '<span class="dg-when">سعر ' + dateOf(a) + '</span></div>' + '<div class="dg-tag">' + tag + '</div></li>';
   }
   var observations;
   function priceLog(d) {
@@ -383,7 +392,7 @@
     if (cur < 0) { panel.innerHTML = ''; return; }
     var d = DB[cur], alts = altsOf(d);
     panel.innerHTML = '<div class="dg-card mw-product">' + (d.img ? '<img class="dg-img' + (d.frame ? ' mw-frame' : '') + '" src="' + esc(d.img) + '" width="300" height="300" alt="' + esc(d.ar) + '" decoding="async">' : '') + nameHtml(d, true) + heart(d) +
-      (d.st === 4 || d.old ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) ? '<span>' + per(d) + '</span>' : '') + (strip(d) ? '<p class="mw-strip">الشريط <b>' + money(strip(d)) + '</b> <span>' + pills(d.n / d.strips, d.unit) + '، والعلبة ' + sheets(d.strips) + '</span></p>' : '') + '</div>') +
+      (d.st === 4 || d.old ? '' : '<div class="dg-price"><strong>' + money(d.price) + '</strong>' + (d.st ? '<span>آخر سعر فى الملف</span>' : per(d) && !piece(d) ? '<span>' + per(d) + '</span>' : '') + (strip(d) ? '<p class="mw-strip">ال' + partOf(d) + ' <b>' + money(strip(d)) + '</b> <span>' + (piece(d) ? 'و' : pills(d.n / d.strips, d.unit) + '، و') + 'العلبة ' + sheets(d.strips, d) + '</span></p>' : '') + '</div>') +
       (d.companySource ? '<p class="dg-info">سعر تقريبي قبل الخصم، رُصد في ' + esc(dateOf(d)) + ' على <a rel="noreferrer" href="' + esc(d.companySource) + '">موقع امتنان</a>.</p>' :
         d.st ? '<p class="dg-info"><b>' + ST[d.st] + '</b> حسب بيانات ' + mkDate + '. الصفحة دي للمعرفة بس.' + (alts.length ? ' تحت هتلاقي أسماء تانية بنفس المادة والتركيز.' : '') + '</p>' : d.market ? '<p class="dg-info">' + (d.old ? 'السعر اللي عندنا للصنف ده قديم فمش معروض' : 'السعر تقريبي بتاريخ ' + dateOf(d) + (d.sup ? ' من قايمة موزع، وممكن يكون سعر قديم' : '')) + '. السعر الأكيد هو المطبوع على العلبة.</p>' : '<p class="dg-note">سعر ' + ourDate + '.</p>') +
       (d.ing ? '<p class="dg-ing">المادة الفعالة: <bdi>' + esc(d.ing) + '</bdi></p>' : '') + (d.use ? '<p>' + esc(d.use) + '</p>' : '') +
@@ -443,7 +452,7 @@
   });
 
   function issue(l) {
-    if (l.s && item(l) && !inStrips(l,item(l))) return 'عدد الشرائط مبقاش مؤكد. احذف الصنف وضيفه بالعلبة لو مناسب.';
+    if (l.s && item(l) && !inStrips(l,item(l))) return 'تقسيم العلبة مبقاش مؤكد. احذف الصنف وضيفه بالعلبة لو مناسب.';
     if (l.bad || l.perDay < 0 || l.perDay > 50 || (l.perDay * 2) % 1) return 'راجع الكمية اليومية. الحد ٥٠ وبزيادات نصف وحدة.';
     if (l.days < 0 || l.days > 365 || l.days % 1) return 'اكتب عدد أيام صحيح من ١ إلى ٣٦٥.';
     if (!!l.days !== !!l.perDay) return 'كمّل الكمية اليومية وعدد الأيام، أو امسح الخانتين لحساب العلب يدويًا.';
@@ -458,8 +467,8 @@
     var b = boxesOf(l, d), course = l.perDay > 0 && l.days > 0 && d.n, w = best(l, d), solid = d.n && !/^(مل|جم)$/.test(d.unit);
     return '<li data-k="' + k + '"><div class="dg-lt">' + name + del(d.ar) + '</div>' + en +
       '<p class="dg-warning" role="status"' + (issue(l) ? '' : ' hidden') + '>' + issue(l) + '</p>' +
-      '<div class="dg-lr"' + (issue(l) ? ' hidden' : '') + '><div class="dg-step" role="group" aria-label="' + (inStrips(l, d) ? 'عدد الشرايط' : 'عدد العلب') + '"><button type="button" data-step="-1" aria-label="' + (inStrips(l, d) ? 'شريط' : 'علبة') + ' أقل"' + (course || b <= 1 ? ' disabled' : '') + '>−</button><output>' + amount(l, d, b) + '</output><button type="button" data-step="1" aria-label="' + (inStrips(l, d) ? 'شريط' : 'علبة') + ' زيادة"' + (course || b >= 99 ? ' disabled' : '') + '>+</button></div>' + (strip(d) ? '<div class="mw-by" role="group" aria-label="الحساب بالعلبة أو الشريط"><button type="button" data-by="0" aria-pressed="' + !inStrips(l, d) + '">علبة</button><button type="button" data-by="1" aria-pressed="' + inStrips(l, d) + '">شريط</button></div>' : '') + '<strong>' + money(costOf(l, d)) + '</strong></div>' +
-      '<p class="dg-note">سعر العلبة ' + money(d.price) + (strip(d) ? ' والشريط ' + money(strip(d)) : '') + ' بتاريخ ' + dateOf(d) + (d.market ? '، للتقدير بس' : '') + '.</p>' +
+      '<div class="dg-lr"' + (issue(l) ? ' hidden' : '') + '><div class="dg-step" role="group" aria-label="' + (inStrips(l, d) ? 'عدد ال' + partsOf(d) : 'عدد العلب') + '"><button type="button" data-step="-1" aria-label="' + (inStrips(l, d) ? partOf(d) : 'علبة') + ' أقل"' + (course || b <= 1 ? ' disabled' : '') + '>−</button><output>' + amount(l, d, b) + '</output><button type="button" data-step="1" aria-label="' + (inStrips(l, d) ? partOf(d) : 'علبة') + ' زيادة"' + (course || b >= 99 ? ' disabled' : '') + '>+</button></div>' + (strip(d) ? '<div class="mw-by" role="group" aria-label="الحساب بالعلبة أو ال' + partOf(d) + '"><button type="button" data-by="0" aria-pressed="' + !inStrips(l, d) + '">علبة</button><button type="button" data-by="1" aria-pressed="' + inStrips(l, d) + '">' + partOf(d) + '</button></div>' : '') + '<strong>' + money(costOf(l, d)) + '</strong></div>' +
+      '<p class="dg-note">سعر العلبة ' + money(d.price) + (strip(d) ? ' وال' + partOf(d) + ' ' + money(strip(d)) : '') + ' بتاريخ ' + dateOf(d) + (d.market ? '، للتقدير بس' : '') + '.</p>' +
       (solid ? '<div class="dg-dose"><label>كام ' + esc(d.unit) + ' فى اليوم<input type="number" inputmode="decimal" min="0" max="50" step="0.5" data-f="perDay" value="' + (l.perDay || '') + '"></label><label>كام يوم<input type="number" inputmode="numeric" min="0" max="365" step="1" data-f="days" value="' + (l.days || '') + '"></label><button type="button" class="mw-month" data-month="' + k + '" aria-pressed="' + (l.days === 30) + '">شهر<small>30 يوم</small></button></div>' : '') +
       (!issue(l) && w ? '<p class="dg-save">' + esc(w.alt.ar) + (w.boxes > 1 || inStrips(l, d) ? ' (' + amount(l, d, w.boxes) + ')' : '') + ' بـ ' + money(w.cost) + '، أوفر ' + money(w.save) + ' <button type="button" data-swap="' + k + '" data-to="' + w.alt.i + '">احسب بيه</button></p>' : '') + '</li>';
   }
@@ -485,7 +494,7 @@
     var rows = known.map(function (l) {
       var d = item(l), b = boxesOf(l, d), sum = costOf(l, d), days = unitsNeeded(l, d) ? l.days : 0;
       total += sum; if (days === 30) courses++;
-      return { ar: d.ar, en: d.en || '', ltr: !!ltr(d), boxes: b, strip: inStrips(l, d), price: packOf(l, d).price, sum: sum, days: days, approx: !!d.market, date: dateOf(d).split('/').reverse().map(function (x) { return x.padStart(2, '0'); }).join('-') };
+      return { ar: d.ar, en: d.en || '', ltr: !!ltr(d), boxes: b, strip: inStrips(l, d), part: partOf(d), price: packOf(l, d).price, sum: sum, days: days, approx: !!d.market, date: dateOf(d).split('/').reverse().map(function (x) { return x.padStart(2, '0'); }).join('-') };
     });
     return { rows: rows, total: Math.round(total * 100) / 100, month: courses === known.length && known.length === lines.length,
       out: lines.filter(function (l) { return known.indexOf(l) < 0; }).map(function (l) { var d = item(l); return d ? d.ar : l.slug.replace(/^[xs]-/, '').replace(/-/g, ' '); }) };
