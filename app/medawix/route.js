@@ -7,7 +7,7 @@ import { items, meta } from '../../lib/catalog/data.mjs';
 import { MARKET, freshDate, marketItems, priceDate as marketDate, source } from '../../lib/catalog/market.mjs';
 import { moreItems, moreDate } from '../../lib/catalog/market-more.mjs';
 import { priceDate, DISCLAIMER } from '../../lib/catalog/html.mjs';
-import { MW, mwPage, htmlResponse, searchField } from '../../lib/medawix/html.mjs';
+import { MW, mwPage, htmlResponse, MIC, HEARD } from '../../lib/medawix/html.mjs';
 
 export const dynamic = 'force-static';
 const N = (n) => n.toLocaleString('en-US');
@@ -36,7 +36,7 @@ export function GET() {
 <div class="dg-search" role="search" data-market="${MARKET ? 1 : 0}">
 <label for="dgq">اسم الدوا أو المنتج أو المادة الفعالة</label>
 <div class="mw-field"><input id="dgq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="مثال: بانادول أو Panadol" aria-controls="dgres">
-<button type="button" id="mw-find" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>بحث</span></button></div>
+${MIC}<button type="button" id="mw-find" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>بحث</span></button></div>${HEARD}
 <div id="dgres" class="med-results" aria-live="polite"></div>
 <p class="mw-tip">الاسم مش واضح؟ جرّب حروف متقطعة زي <button type="button" dir="ltr" data-try="a g m n 457">a g m n 457</button></p></div>
 <details class="mw-src"><summary><span>ابحث في <bdi>${N(all)}</bdi> صنف</span><u>مصادر الأسعار وتواريخها</u></summary><ul>
