@@ -13,6 +13,7 @@ import { GET as arrivals } from '../arrivals/route.js';
 import { GET as favorites } from '../favorites/route.js';
 import { GET as indicators } from '../indicators/route.js';
 import { GET as alternatives } from '../alternatives/route.js';
+import { GET as interactions } from '../interactions/route.js';
 import { GET as about } from '../about/route.js';
 import { GET as contact } from '../contact/route.js';
 import { GET as privacy } from '../privacy/route.js';
@@ -23,7 +24,7 @@ import { GET as compare } from '../compare.json/route.js';
 import { GET as watch } from '../watch.json/route.js';
 export const dynamic = 'force-static';
 const PAGES = { '/': home, '/calculator': calculator, '/notebook': notebook, '/insights': insights, '/shortages': shortages, '/arrivals': arrivals,
-  '/favorites': favorites, '/indicators': indicators, '/alternatives': alternatives, '/about': about, '/contact': contact, '/privacy': privacy };
+  '/favorites': favorites, '/indicators': indicators, '/alternatives': alternatives, '/interactions': interactions, '/about': about, '/contact': contact, '/privacy': privacy };
 const DATA = { data, ...(MARKET ? { market, 'market-more': more } : {}), compare, watch };
 const all = async (o, key) => Object.fromEntries(await Promise.all(Object.entries(o).map(async ([k, get]) => [key(k), await (await get()).text()])));
 export async function GET() {

@@ -1,0 +1,21 @@
+{
+ "_doc": "صفحات /interactions على Medawix (29/12/2026). ar = اسم المادة بالعربي، brand = الاسم المشهور في مصر. groups = تقسيم المواد في الصفحة للقراية بس، مش كلام طبي.",
+ "pages": [
+  { "slug": "warfarin", "key": "warfarin", "ar": "الوارفارين", "brand": "ماريفان" },
+  { "slug": "clarithromycin", "key": "clarithromycin", "ar": "الكلاريثرومايسين", "brand": "كلاسيد" },
+  { "slug": "ibuprofen", "key": "ibuprofen", "ar": "الإيبوبروفين", "brand": "بروفين" }
+ ],
+ "groups": [
+  ["أدوية السيولة", "warfarin aspirin clopidogrel rivaroxaban apixaban cilostazol"],
+  ["المسكنات وأدوية المفاصل والنقرس", "paracetamol diclofenac ibuprofen ketoprofen etoricoxib meloxicam piroxicam celecoxib lornoxicam tramadol colchicine allopurinol febuxostat methotrexate alendronate"],
+  ["المضادات الحيوية والفطريات والفيروسات", "amoxicillin azithromycin levofloxacin ceftriaxone ciprofloxacin metronidazole clarithromycin fluconazole moxifloxacin cephalexin cefadroxil linezolid cefdinir trimethoprim sulfamethoxazole clindamycin acyclovir nitazoxanide rifaximin cefixime cefuroxime tinidazole rifampicin erythromycin itraconazole doxycycline"],
+  ["أدوية الضغط والقلب", "hydrochlorothiazide amlodipine valsartan olmesartan bisoprolol perindopril digoxin amiodarone spironolactone ramipril irbesartan losartan furosemide candesartan atenolol carvedilol indapamide nebivolol telmisartan captopril ivabradine doxazosin enalapril verapamil torsemide lisinopril diltiazem metoprolol propranolol"],
+  ["أدوية الكوليسترول", "rosuvastatin ezetimibe atorvastatin simvastatin"],
+  ["أدوية السكر", "metformin empagliflozin glimepiride pioglitazone linagliptin vildagliptin dapagliflozin alogliptin glibenclamide sitagliptin repaglinide gliclazide"],
+  ["أدوية الصرع والأعصاب والنفسية", "pregabalin gabapentin levetiracetam olanzapine quetiapine carbamazepine aripiprazole risperidone escitalopram atomoxetine fluoxetine venlafaxine duloxetine alprazolam donepezil valproate topiramate lamotrigine sertraline levodopa citalopram paroxetine phenytoin lithium"],
+  ["أدوية المعدة والهضم والكبد", "esomeprazole omeprazole pantoprazole vonoprazan ondansetron famotidine metoclopramide ursodeoxycholic_acid lansoprazole rabeprazole"],
+  ["أدوية الصدر والحساسية والبرد", "salbutamol montelukast pseudoephedrine chlorpheniramine fexofenadine desloratadine dextromethorphan loratadine diphenhydramine theophylline cetirizine levocetirizine"],
+  ["الهرمونات والكورتيزون والمناعة", "prednisolone dexamethasone levothyroxine ethinyl_estradiol azathioprine cyclosporine"],
+  ["أدوية المسالك والضعف الجنسي والجلد", "sildenafil tadalafil vardenafil solifenacin tamsulosin isotretinoin"]
+ ]
+}

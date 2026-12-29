@@ -39,7 +39,7 @@ test('medawix.com موقع لوحده: صفحاته بهويته ومن غير �
     if (p === '/privacy') assert.match(h, /href="\/contact"/);
     if (p === '/' || p === '/about') assert.match(h, /كتالوج صيدلية محلية/);
     for (const [x] of h.matchAll(/\/assets\/medawix\/[\w.-]+/g)) assert.ok(existsSync(new URL('../public' + x, import.meta.url)), x); }
-  const sm = await (await get('../app/medawix/sitemap.xml/route.js')).text(); assert.equal(sm.match(/<loc>https:\/\/medawix\.com\//g).length, mwPaths.length + (await import('../lib/medawix/alternatives.mjs')).altPaths.length);
+  const sm = await (await get('../app/medawix/sitemap.xml/route.js')).text(); assert.equal(sm.match(/<loc>https:\/\/medawix\.com\//g).length, mwPaths.length + (await import('../lib/medawix/alternatives.mjs')).altPaths.length + (await import('../lib/medawix/interaction-pages.mjs')).interPaths.length);
   assert.match(await (await get('../app/medawix/robots.txt/route.js')).text(), /Sitemap: https:\/\/medawix\.com\/sitemap\.xml/);
   assert.doesNotMatch(await (await get('../app/products-sitemap.xml/route.js')).text(), /medawix/);
 });

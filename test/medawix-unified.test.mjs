@@ -7,7 +7,7 @@ import {companies} from '../lib/medawix/companies.mjs';
 import {GET as manifest} from '../app/medawix/manifest.webmanifest/route.js';
 
 test('Medawix unified routes and install identity', async()=>{
-  const paths=['/','/calculator','/notebook','/insights','/shortages','/arrivals','/favorites','/indicators','/alternatives'];
+  const paths=['/','/calculator','/notebook','/insights','/shortages','/arrivals','/favorites','/indicators','/alternatives','/interactions'];
   const config=(await import('../next.config.mjs')).default;
   const rewrites=await config.rewrites();
   for(const path of paths){
