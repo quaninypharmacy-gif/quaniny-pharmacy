@@ -75,7 +75,7 @@
       else if (FWORD.test(w) && (o.words.length || tk.length === 1 ? tk.length > 1 : false)) o.form = o.form.concat(forms(w));
       else o.words.push(w);
     });
-    o.units = measures(value);
+    o.units = measures(value, true);
     o.single = o.words.some(function (w) { return w.length === 1; });
     o.len = o.words.join('').length;
     return o;
@@ -155,16 +155,16 @@
     if (/^(iu|وحده)$/.test(unit)) return +n + 'iu';
     return +n + unit;
   }
-  function measures(t) {
+  function measures(t, typed) { // «5 ملي» فى كلام الزائر = مجم أو مل (الاتنين بيتقالوا كده)، وفى اسم الصنف = مل
     var out = [], re = /(\d+(?:\.\d+)?)\s*([a-zء-ي]+)/g, m;
-    while ((m = re.exec(t))) if (UNIT.test(m[2])) out.push(measure(m[1], m[2]));
+    while ((m = re.exec(t))) if (UNIT.test(m[2])) out.push(typed && /^(ملي|مللي)$/.test(m[2]) ? +m[1] + '?' : measure(m[1], m[2]));
     return out;
   }
   function numCost(Q, x) {
     for (var i = 0; i < Q.nums.length; i++) if (x.no.indexOf(Q.nums[i]) < 0) return Infinity;
     if (Q.units.length) {
       if (!x.units) x.units = measures(x.tx);
-      for (i = 0; i < Q.units.length; i++) if (x.units.indexOf(Q.units[i]) < 0) return Infinity;
+      for (i = 0; i < Q.units.length; i++) if (/\?$/.test(Q.units[i]) ? x.units.indexOf(Q.units[i].replace('?', 'mg')) < 0 && x.units.indexOf(Q.units[i].replace('?', 'ml')) < 0 : x.units.indexOf(Q.units[i]) < 0) return Infinity;
     }
     return 0;
   }
@@ -269,17 +269,13 @@
     best = o[l[0]]; l = l.filter(function (h) { return o[h] <= best + .5; });
     return l.map(function (h) { return { name: h[0].toUpperCase() + h.slice(1), q: [h].concat(Q.nums).join(' ') }; });
   }
-  function starts(st, v) { // أول كلمة = اسم صنف كامل، مش أوله بس
-    var w = parse(v).words[0]; if (!w || w.length < 4) return false; w += ' ';
-    return st.list.some(function (u) { return (u.e + ' ').indexOf(w) === 0 || (u.a + ' ').indexOf(w) === 0; });
-  }
   function create() {
     var st = { list: [], names: {}, ing: {}, fam: {}, say: {} };
     return {
       add: function (x) { return index(st, x); },
       // 26/12/2026 نفس العلبة باسم تاني فى مصدر تاني: البحث بالاسم التاني يوصل لنفس الصنف، ويظهر مرة واحدة
       alias: function (x, d) { return index(st, { as: x, i: x.i, slug: x.slug, en: d.sup ? d.en : d.ar, ar: d.sup ? d.ar : d.find, ing: d.ing, aliasOnly: !d.sup }); },
-      sound: function (v) { return sound(st, v); }, starts: function (v) { return starts(st, v); },
+      sound: function (v) { return sound(st, v); },
       search: function (v) {
         var r = search(st, v), seen = {};
         r.hits = r.hits.filter(function (h) { if (h.x.as) h.x = h.x.as; if (seen[h.x.i]) return false; return (seen[h.x.i] = true); });
