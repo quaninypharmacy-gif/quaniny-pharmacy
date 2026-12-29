@@ -46,6 +46,13 @@ test('اسم اتسمع غلط: اقتراح بالنطق والتركيز، و�
   const k = V.resolve(['كرام 1 جرام'], E); assert.equal(k.text, 'كرام 1 جرام'); assert.ok(E.search(k.text).hits.slice(0, 3).some((h) => /^Curam 1 g/.test(h.x.en)));
   assert.deepEqual(V.resolve(['كونكور خمسة'], E).near, []); // الاسم الصح مايطلعش جنبه اقتراحات
 });
+test('ج/ق وب/ف: المقارنة بالاسم العربي، والاسم القصير بالتركيز بس (29/12)', () => {
+  const near = (q) => V.resolve([q], E).near.map((x) => x.name);
+  for (const [said, want] of [['بورسيقا 10', 'Forxiga'], ['ميفو 0.25', 'Mebo'], ['موفيك 15', 'Mobic'], ['توقيو 300', 'Toujeo']]) { assert.ok(near(said).includes(want), said + ' ← ' + near(said)); }
+  assert.ok(!near('ميفو').includes('Mebo')); // قصير من غير تركيز = كل الأسماء القصيرة
+  assert.ok(!near('منادول اكسترا').some((n) => /White|Fiona|Fine/.test(n))); // «مناديل» نوع مش اسم
+  for (const q of ['بورسيقا 10', 'موفيك 15', 'توقيو 300', 'قلبظ 50 1000', 'منادول اكسترا']) assert.ok(near(q).length <= 4);
+});
 test('كلام مالوش علاقة: ولا نتيجة ولا اقتراح', () => { const r = V.resolve(['الجو حر النهارده'], E); assert.deepEqual([r.text, r.near], ['', []]); assert.deepEqual(V.resolve([], E), { text: '', heard: '', near: [] }); });
 test('الزرار مخفي لحد ما المتصفح يدعمه، والخصوصية مكتوبة، والملف جوه نسخة الأوفلاين', async () => {
   const page = async (p) => (await import(`../app/medawix/${p}route.js`)).GET().text();

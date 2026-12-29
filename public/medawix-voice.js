@@ -67,8 +67,8 @@
     var rank = function (v) { var h = eng.search(v).hits[0]; return h ? h.tier * 100 + h.c : Infinity; };
     var all = list.map(spoken).filter(Boolean), heard = choose(list, rank), text = heard && rank(heard) < Infinity ? heard : '', near = [], seen = {}, i, top;
     for (i = 0; !text && i < all.length; i++) text = inside(all[i], eng);
-    top = text ? eng.search(text).hits.slice(0, 12) : [];
-    if (!text || top[0].tier > 6) all.forEach(function (t) { eng.sound(t).forEach(function (x) {
+    top = text ? eng.search(text).hits.slice(0, 4) : [];
+    if (!text || top[0].tier > 5 || top[0].tier === 2 || top[0].tier === 3) all.forEach(function (t) { eng.sound(t).forEach(function (x) {
       if (seen[x.q] || top.some(function (h) { return h.x.head === x.name.toLowerCase(); })) return;
       seen[x.q] = true; near.push(x);
     }); });
