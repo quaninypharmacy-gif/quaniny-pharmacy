@@ -1,6 +1,6 @@
 {"_note":"أسعار أحدث من market.json، متأكدة من قوايم الموردين وبموافقة الصيدلي (25/12/2026). بتتطبق فوق ملف السوق فى lib/catalog/market.mjs، فإعادة بناؤه مابتمسحهاش.",
 "date":"2026-12-23",
-"prices":{"OCUGUARD AREDS2 30 H.G. CAPS.":250,"NIDO-1 PLUS MILK 288 GM":200,"NIDO-1 PLUS MILK 576 GM":375,
+"prices":{"SINUPRET SYRUP 100 ML":200,"BROLEAVES SYRUP 120 ML":80,"RAME-ZITHRO 500 MG 6 F.C.TABS.":108,"TEARS GUARD 0.3% EYE DROPS 20 X 0.4 ML SDU":35,"OCUGUARD AREDS2 30 H.G. CAPS.":250,"NIDO-1 PLUS MILK 288 GM":200,"NIDO-1 PLUS MILK 576 GM":375,
 "3 FLY 300 MG 20 TABS.":140,
 "3 FLY 400 MG 20 TABS":185,
 "5-FLUOROURACIL-EBEWE 250MG/5ML I.V. VIAL":74,
