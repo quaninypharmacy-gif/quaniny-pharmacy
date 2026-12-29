@@ -9,7 +9,7 @@
   put(20, 'عشرين عشرون'); put(30, 'تلاتين ثلاثين'); put(40, 'اربعين'); put(50, 'خمسين'); put(60, 'ستين'); put(70, 'سبعين'); put(80, 'تمانين ثمانين'); put(90, 'تسعين');
   put(100, 'ميه مايه'); put(200, 'ميتين مايتين'); put(300, 'تلتميه تلتمايه تلاتميه ثلاثميه ثلاثمايه'); put(400, 'ربعميه ربعمايه اربعميه اربعمايه'); put(500, 'خمسميه خمسمايه'); put(600, 'ستميه ستمايه'); put(700, 'سبعميه سبعمايه'); put(800, 'تمنميه تمنمايه تمانميه ثمانميه ثمانمايه'); put(900, 'تسعميه تسعمايه');
   put(1000, 'الف'); put(2000, 'الفين');
-  var LEAD = /^(عايز|عاوز|عايزه|عاوزه|محتاج|هات|هاتلي|شوف|شوفلي|دور|دورلي|ابحث|على|عن|سعر|تمن|بكام|كام|دوا|دواء|علاج|علبه|لو|سمحت)$/, TAIL = /^(بكام|بكم|لو|سمحت|كام)$/;
+  var LEAD = /^(عايز|عاوز|عايزه|عاوزه|عايزك|عاوزك|محتاج|محتاجه|ممكن|هات|هاتلي|جيب|جيبلي|تجيب|تجيبلي|سجل|سجلي|سجللي|تسجل|تسجللي|اكتب|اكتبلي|تكتب|لي|ليا|شوف|شوفلي|دور|دورلي|ابحث|اعرف|على|عن|فيه|عندك|عندكم|سعر|تمن|بكام|كام|دوا|دواء|علاج|علبه|لو|سمحت|فضلك|يا|دكتور|دكتوره)$/, TAIL = /^(بكام|بكم|لو|سمحت|كام|من|فضلك|يا|دكتور|دكتوره)$/;
   function key(w) { return w.replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة$/g, 'ه').replace(/ئ/g, 'ي').replace(/ى$/g, 'ي'); }
   function num(w) { return Object.prototype.hasOwnProperty.call(N, w) ? N[w] : 0; }
   // رقم أصغر من خانة اللي قبله بس: 400 + 7 + 50 صح، و5 ثم 20 من غير «و» رقمين منفصلين
@@ -53,12 +53,33 @@
     list.map(spoken).forEach(function (t) { var s = t ? rank(t) : Infinity; if (!best || s < score) { if (t) { best = t; score = s; } } });
     return best;
   }
-  var api = { spoken: spoken, choose: choose };
+  // مفيش نتيجة خالص ← ندوّر جوه الجملة على اسم صنف مكتوب كامل: «… اوجمنتين 1 جرام …»
+  function inside(t, eng) {
+    var w = t.split(' '), n = w.length, best = '', tier = 9, i, end, s, h;
+    if (n > 14) return '';
+    for (i = 0; i < n; i++) if (eng.starts(w[i])) for (end = n; end > i; end--) { // الأقرب للاسم الأول، والتعادل للجملة الأطول عشان التركيز مايضيعش
+      s = w.slice(i, end).join(' '); h = eng.search(s).hits[0]; if (h && h.tier < tier) { best = s; tier = h.tier; }
+    }
+    return best;
+  }
+  // {text: اللي يتبحث بيه أو '', heard: اللي اتسمع، near: أسماء قريبة فى النطق للاختيار بالإيد. عمرها ما بتتختار لوحدها}
+  function resolve(list, eng) {
+    var rank = function (v) { var h = eng.search(v).hits[0]; return h ? h.tier * 100 + h.c : Infinity; };
+    var all = list.map(spoken).filter(Boolean), heard = choose(list, rank), text = heard && rank(heard) < Infinity ? heard : '', near = [], seen = {}, i, top;
+    for (i = 0; !text && i < all.length; i++) text = inside(all[i], eng);
+    top = text ? eng.search(text).hits.slice(0, 12) : [];
+    if (!text || top[0].tier > 6) all.forEach(function (t) { eng.sound(t).forEach(function (x) {
+      if (seen[x.q] || top.some(function (h) { return h.x.head === x.name.toLowerCase(); })) return;
+      seen[x.q] = true; near.push(x);
+    }); });
+    return { text: text, heard: heard, near: near.slice(0, 4) };
+  }
+  var api = { spoken: spoken, choose: choose, resolve: resolve };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var SR = root.SpeechRecognition || root.webkitSpeechRecognition, b = document.getElementById('mw-mic'), q = document.getElementById('dgq'), say = document.getElementById('mw-heard');
   if (!SR || !b || !q || !say || !root.isSecureContext) return;
-  var rec = null, heard = [], failed = '', KEYBOARD = ' تقدر تستعمل ميكروفون الكيبورد أو تكتب الاسم.';
+  var rec = null, heard = [], failed = '', CHECK = 'راجع الاسم والتركيز قبل ما تختار.', KEYBOARD = ' تقدر تستعمل ميكروفون الكيبورد أو تكتب الاسم.';
   var WHY = {
     'not-allowed': 'الميكروفون مقفول للموقع ده. افتحه من إعدادات المتصفح وجرّب تاني.',
     'service-not-allowed': 'البحث بالصوت مش شغال على المتصفح ده.' + KEYBOARD,
@@ -67,18 +88,26 @@
     network: 'البحث بالصوت محتاج نت، والخدمة ماردتش.' + KEYBOARD,
     'no-speech': 'ماسمعتش حاجة. قرّب من الموبايل وجرّب تاني.'
   };
-  function tell(t) { say.textContent = t; say.hidden = !t; }
+  function tell(t, near) {
+    say.textContent = t; say.hidden = !t;
+    (near || []).forEach(function (x) { var a = document.createElement('button'); a.type = 'button'; a.dir = 'ltr'; a.textContent = x.name; a.onclick = function (e) { e.stopPropagation(); /* الزرار بيتشال بعد الضغطة، فالدليل يفتكرها ضغطة برة البحث ويقفل النتايج */ look(x.q); tell('اخترت: ' + x.name + '. راجع الاسم والتركيز قبل ما تختار.'); }; say.append(' ', a); });
+  }
+  function look(t) { q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); } // من غير focus عشان الكيبورد مايغطيش النتايج
   function state(on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'وقف التسجيل' : 'ابحث بالصوت'); }
   function done() {
     var list = heard; rec = null; state(false);
     if (!list.length) { tell(failed === 'aborted' ? '' : WHY[failed] || WHY['no-speech']); return; }
-    var put = function (rank) {
-      var t = choose(list, rank); if (!t) { tell(WHY['no-speech']); return; }
-      q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); // من غير focus عشان الكيبورد مايغطيش النتايج
-      tell('سمعت: «' + t + '». راجع الاسم والتركيز قبل ما تختار.');
-    };
-    var same = function () { return 0; };
-    if (root.mwRank) root.mwRank().then(put, function () { put(same); }); else put(same);
+    var plain = function () { var t = choose(list, function () { return 0; }); if (!t) return tell(WHY['no-speech']); look(t); tell('سمعت: «' + t + '». ' + CHECK); };
+    if (!root.mwEngine) return plain();
+    q.value = ''; look(''); // نتيجة قديمة تحت جملة جديدة = غلط فى الاختيار
+    root.mwEngine().then(function (g) {
+      if (rec || q.value) return; // بدأ يسجل تاني أو يكتب وإحنا بنحمّل
+      var r = resolve(list, g.eng);
+      if (r.text) { look(r.text); tell('سمعت: «' + r.text + '». ' + CHECK + (r.near.length ? ' ممكن تقصد:' : ''), r.near); }
+      else if (r.near.length) tell('سمعت: «' + r.heard + '». ممكن تقصد:', r.near);
+      else if (!g.full) plain();
+      else tell(r.heard ? 'سمعت: «' + r.heard + '». ماقدرتش أحدد الاسم، قوله تاني.' : WHY['no-speech']);
+    }, plain);
   }
   function start() {
     var r = rec = new SR(); heard = []; failed = '';
@@ -92,6 +121,7 @@
     r.onerror = function (e) { if (r === rec) failed = e.error; };
     r.onend = function () { if (r === rec) done(); };
     try { r.start(); } catch (e) { rec = null; tell(WHY['service-not-allowed']); return; }
+    if (root.mwEngine) root.mwEngine().catch(function () {}); // نجهز الدليل وهو بيتكلم
     state(true); tell('بسمعك… قول اسم الدواء والتركيز');
   }
   b.addEventListener('click', function () { if (rec) rec.stop(); else start(); });

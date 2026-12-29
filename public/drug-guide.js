@@ -661,8 +661,13 @@
   // آخر بحث في ذاكرة الصفحة بس. مابيتحفظش في الرابط أو التخزين المحلي.
   var t, lastSearch = null, area = q.closest('.dg-search');
   function closeResults() { dismissed = true; clearTimeout(t); res.innerHTML = ''; }
-  // 29/12/2026 البحث بالصوت (medawix-voice.js): المتصفح بيرجّع كذا احتمال، ودي درجة كل واحد فى الدليل
-  root.mwRank = function () { return load().then(function () { return function (v) { var h = ENG.search(v).hits[0]; return h ? h.tier * 100 + h.c : Infinity; }; }); };
+  // 29/12/2026 البحث بالصوت (medawix-voice.js). بيستنى باقي السوق كمان: من غيره «ماقدرتش أحدد الاسم» هتطلع على أدوية موجودة
+  root.mwEngine = function () {
+    return load().then(function () {
+      loadMarket(); var end = Date.now() + 8000;
+      return new Promise(function (ok) { (function wait() { if (MK === 'loading' && Date.now() < end) return setTimeout(wait, 60); ok({ eng: ENG, full: MK === 'ready' }); })(); });
+    });
+  };
   function runSearch() {
     dismissed = false; clearTimeout(t); q.focus();
     if (q.value.trim().length < 2) { res.innerHTML = '<p class="med-none">اكتب حرفين على الأقل عشان تبدأ البحث.</p>'; return; }

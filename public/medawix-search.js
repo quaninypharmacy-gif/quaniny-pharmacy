@@ -248,12 +248,31 @@
     }
     return finish(out);
   }
+  // 29/12/2026 البحث بالصوت: جوجل بيكتب «جلفس» «قلبظ». نطق متساهل: ف=ب وج=ق ومن غير متحركات. اقتراح أسماء بس، مابيدخلش فى ترتيب البحث
+  function loose(w) { return say(w).replace(/f/g, 'b').replace(/g/g, 'k').replace(/[aoi]/g, '').replace(/(.)\1+/g, '$1'); }
+  function sound(st, v) {
+    var Q = parse(v), a = loose(Q.words[0] || ''), b = Q.words[1] ? loose(Q.words[0] + Q.words[1]) : '', o = {}, l;
+    if (a.length < 3 && b.length < 4) return [];
+    st.list.forEach(function (u) {
+      if (!/^[a-z]{3}/.test(u.head) || o[u.head]) return;
+      if (u.lo === undefined) u.lo = loose(u.head);
+      if (!((a.length > 2 && u.lo === a) || (b.length > 3 && u.lo === b))) return;
+      if (u.x.some(function (x) { return !x.st && numCost(Q, x) < Infinity && !formCost(Q, x); })) o[u.head] = st.fam[u.head];
+    });
+    l = Object.keys(o).sort(function (x, y) { return o[y] - o[x] || (x < y ? -1 : 1); });
+    return l.map(function (h) { return { name: h[0].toUpperCase() + h.slice(1), q: [h].concat(Q.nums).join(' ') }; });
+  }
+  function starts(st, v) { // أول كلمة = اسم صنف كامل، مش أوله بس
+    var w = parse(v).words[0]; if (!w || w.length < 4) return false; w += ' ';
+    return st.list.some(function (u) { return (u.e + ' ').indexOf(w) === 0 || (u.a + ' ').indexOf(w) === 0; });
+  }
   function create() {
     var st = { list: [], names: {}, ing: {}, fam: {}, say: {} };
     return {
       add: function (x) { return index(st, x); },
       // 26/12/2026 نفس العلبة باسم تاني فى مصدر تاني: البحث بالاسم التاني يوصل لنفس الصنف، ويظهر مرة واحدة
       alias: function (x, d) { return index(st, { as: x, i: x.i, slug: x.slug, en: d.sup ? d.en : d.ar, ar: d.sup ? d.ar : d.find, ing: d.ing, aliasOnly: !d.sup }); },
+      sound: function (v) { return sound(st, v); }, starts: function (v) { return starts(st, v); },
       search: function (v) {
         var r = search(st, v), seen = {};
         r.hits = r.hits.filter(function (h) { if (h.x.as) h.x = h.x.as; if (seen[h.x.i]) return false; return (seen[h.x.i] = true); });

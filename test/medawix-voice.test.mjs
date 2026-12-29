@@ -37,10 +37,21 @@ test('الكلام المنطوق بيوصل للصنف والتركيز الص�
   for (const [said, want] of [['كونكور خمسة', /^Concor 5 mg/], ['كونكور اتنين ونص', /^Concor Cor 2\.5/], ['أوجمنتين ربعمية سبعة وخمسين', /^Augmentin 457/], ['أوجمنتين واحد جرام', /^Augmentin 1 g/], ['عايز بانادول إكسترا', /^Panadol Extra/i], ['كتافلام خمسين', /^Cataflam 50/], ['ليبيتور أربعين', /^Lipitor 40/], ['زاريلتو خمستاشر', /^Xarelto 15/i], ['فوناسبير عشرين', /^Vonaspire 20/]])
     assert.match(E.search(V.spoken(said)).hits[0]?.x.en || '-', want, said);
 });
+test('كلام زيادة حوالين الاسم: بنوصل للصنف نفسه بتركيزه (صور الصيدلي 29/12)', () => {
+  for (const [said, want] of [['عايزك تسجل لي اوجمنتين 1 جرام', 'اوجمنتين 1 جرام'], ['بص يا باشا اوجمنتين 1 جرام الله يخليك', 'اوجمنتين 1 جرام'], ['عايز اعرف كونكور خمسة بكام النهارده', 'كونكور 5'], ['فيه عندك بروفين ستمية', 'بروفين 600'], ['عايزك تسجل لي زاريلتو خمستاشر', 'زاريلتو 15']]) assert.equal(V.resolve([said], E).text, want, said);
+});
+test('اسم اتسمع غلط: اقتراح بالنطق والتركيز، ومابيتختارش لوحده', () => {
+  const r = V.resolve(['قلبظ 50 1000'], E); assert.equal(r.text, ''); assert.deepEqual(r.near, [{ name: 'Galvus', q: 'galvus 50 1000' }]);
+  assert.match(E.search(r.near[0].q).hits[0].x.en, /^Galvus Met 50\/1000/);
+  const k = V.resolve(['كرام 1 جرام'], E); assert.equal(k.text, 'كرام 1 جرام'); assert.ok(E.search(k.text).hits.slice(0, 3).some((h) => /^Curam 1 g/.test(h.x.en)));
+  assert.deepEqual(V.resolve(['كونكور خمسة'], E).near, []); // الاسم الصح مايطلعش جنبه اقتراحات
+});
+test('كلام مالوش علاقة: ولا نتيجة ولا اقتراح', () => { const r = V.resolve(['الجو حر النهارده'], E); assert.deepEqual([r.text, r.near], ['', []]); assert.deepEqual(V.resolve([], E), { text: '', heard: '', near: [] }); });
 test('الزرار مخفي لحد ما المتصفح يدعمه، والخصوصية مكتوبة، والملف جوه نسخة الأوفلاين', async () => {
   const page = async (p) => (await import(`../app/medawix/${p}route.js`)).GET().text();
   for (const p of ['', 'calculator/', 'notebook/', 'favorites/']) { const h = await page(p); assert.match(h, /id="mw-mic"[^>]* hidden>/); assert.match(h, /id="mw-heard" role="status" hidden/); assert.match(h, /medawix-voice\.js/); }
   assert.doesNotMatch(await page('about/'), /medawix-voice/); assert.match(await page('privacy/'), /<h2>البحث بالصوت<\/h2>/);
   const src = readFileSync(new URL('../public/medawix-voice.js', import.meta.url), 'utf8');
+  assert.match(src, /a\.onclick = function \(e\) \{ e\.stopPropagation\(\)/); // من غيرها الضغط على الاسم المقترح بيقفل النتايج
   assert.doesNotMatch(src, /fetch\(|track\(|localStorage|sendBeacon/); // لا الصوت ولا الكلام بيروحوا لأي مكان من عندنا
 });
