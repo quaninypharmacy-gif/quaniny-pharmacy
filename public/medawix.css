@@ -36,17 +36,34 @@
 .mw .dg-search{width:100%;margin:22px 0 0;align-self:end}
 .mw-field{display:flex;align-items:center;border:1px solid #cdbfdc;background:white;padding:6px;border-radius:16px;box-shadow:0 6px 18px #42205f0e}
 .mw-field:focus-within{outline:2px solid var(--purple);outline-offset:2px}
+/* 28/12/2026 نخلي خانة البحث وحدها فوق لحد آخر بديل، بنفس تمرير الصفحة ومن غير ما تغطي الصف اللي عليه التركيز. */
+.mw .dg-search:has(>.med-results:not(:empty))>.mw-search-bar{
+  position:sticky;top:0;z-index:5;
+  background:#fff;padding-block:8px;margin-top:-8px;
+  box-shadow:0 5px 10px -8px #40205f55
+}
+.mw .med-results :is(button,input,textarea,a){scroll-margin-top:88px}
 .mw .mw-field input{min-width:0;padding-inline:12px;border:0;outline:none;min-height:50px;font-size:17px}
 #mw-find{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding-inline:24px;border-radius:10px;font:700 17px Cairo,sans-serif;background:var(--purple-deep);border:0;color:white;cursor:pointer}
 #mw-find:hover{background:var(--purple)}
-/* 29/12/2026 البحث بالصوت */
-#mw-mic{margin-inline-end:6px;display:grid;place-items:center;flex:none;width:46px;height:50px;padding:0;border:0;border-radius:10px;background:none;color:var(--purple-deep);cursor:pointer}
-#mw-mic[hidden]{display:none}
-#mw-mic:hover{background:#f3eef8}
+/* 29/12/2026 زر المسح مستقل عن الميكروفون، وبيتبع النص حتى لو اتكتب بالصوت أو رجع من التفاصيل. */
+.mw-field #dgq::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+#mw-clear,#mw-mic{display:grid;place-items:center;flex:none;width:46px;height:50px;padding:0;border:0;border-radius:10px;cursor:pointer}
+#mw-clear{background:transparent;color:#eeeaf3}
+#mw-clear svg{width:25px;height:25px}
+#mw-clear path{stroke:#57456c;stroke-width:2.3}
+#mw-clear:hover{color:#dfd7eb}
+#mw-mic{margin-inline-end:6px;background:#e3f5f1;color:#006d61}
+#mw-mic svg{width:26px;height:26px}
+#mw-mic:hover{background:#ceede6}
+#mw-mic[hidden],#mw-clear[hidden],#dgq:placeholder-shown + #mw-clear,
+#mw-mic .mw-stop,#mw-mic.on .mw-record{display:none}
+#mw-mic.on .mw-stop{display:block}
+.mw-field button:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
 #mw-mic.on{background:var(--mw-teal);color:#fff;animation:mw-listen 1.2s ease-in-out infinite}
 @keyframes mw-listen{50%{box-shadow:0 0 0 6px #00a49133}}
 @media(prefers-reduced-motion:reduce){#mw-mic.on{animation:none}}
-#mw-heard{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--ink)}
+#mw-heard{margin:0;padding-top:8px;font-size:15px;line-height:1.7;color:var(--ink)}
 #mw-heard[hidden]{display:none}
 #mw-heard button{min-height:44px;margin:6px 0 0 8px;padding:0 16px;border:1px solid var(--mw-teal);border-radius:22px;background:#fff;color:var(--mw-teal);font:700 16px Cairo,sans-serif;cursor:pointer}
 .mw-home svg,.mw-field svg,.mw-rx-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -56,7 +73,7 @@
 /* 28/12/2026 الصيدلي بيسحب الصفحة نفسها لحد آخر عبوة وبعدها البدايل.
    catalog.css بيعمل قائمة عايمة لبحث المتجر. هنا النتائج جزء من الصفحة. */
 .mw .dg-search .med-results{position:static;margin-top:0;overflow-wrap:anywhere}
-.mw .med-results:not(:empty){padding-block:12px}
+.mw .med-results:not(:empty){padding-block:4px 12px}
 .mw .med-results ul{max-height:none;overflow:visible;margin:0;box-shadow:none;border:0;border-radius:0}
 .mw .med-results:not(:empty)+.mw-tip{display:none}
 .mw-intro:has(.med-results>*){grid-template-columns:minmax(0,1fr)}
@@ -138,6 +155,7 @@
   .mw .dg-search label{font-size:15px}
   .mw .mw-field input{padding-inline:6px;font-size:16px}
   #mw-find{padding-inline:14px}
+  #mw-clear,#mw-mic{width:44px}
   #mw-find span{display:none}
   .mw-src{font-size:13px}
   .mw-src summary{gap:8px}

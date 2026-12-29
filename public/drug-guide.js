@@ -661,6 +661,27 @@
   // آخر بحث في ذاكرة الصفحة بس. مابيتحفظش في الرابط أو التخزين المحلي.
   var t, lastSearch = null, area = q.closest('.dg-search');
   function closeResults() { dismissed = true; clearTimeout(t); res.innerHTML = ''; }
+  // 28/12/2026 أول تعديل للبحث من آخر القائمة يرجّع أول نتيجة تحت الخانة.
+  // تحميل بقية السوق والرجوع من الصنف ما يغيّروش مكان الصيدلي.
+  var searchBar = q.closest('.mw-search-bar') || q.closest('.mw-field');
+  function revealResultStart() {
+    if (!res.firstElementChild || !searchBar) return;
+    // 29/12/2026 رسالة السماع والاقتراحات تحت الشريط مباشرة، قبل أول صنف.
+    var heard = $('mw-heard');
+    var start = heard && !heard.hidden ? heard : res;
+    var delta = start.getBoundingClientRect().top - searchBar.offsetHeight;
+    if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
+  }
+  var clearButton = $('mw-clear'), micButton = $('mw-mic');
+  if (clearButton) {
+    clearButton.hidden = false;
+    clearButton.addEventListener('click', function () {
+      q.value = '';
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      q.focus({ preventScroll: true });
+    });
+  }
+  if (micButton) micButton.addEventListener('click', revealResultStart);
   // 29/12/2026 البحث بالصوت (medawix-voice.js). بيستنى باقي السوق كمان: من غيره «ماقدرتش أحدد الاسم» هتطلع على أدوية موجودة
   root.mwEngine = function () {
     return load().then(function () {
@@ -669,12 +690,14 @@
     });
   };
   function runSearch() {
+    revealResultStart();
     dismissed = false; clearTimeout(t); q.focus();
     if (q.value.trim().length < 2) { res.innerHTML = '<p class="med-none">اكتب حرفين على الأقل عشان تبدأ البحث.</p>'; return; }
     up(); search();
   }
   q.addEventListener('input', function () {
     resultLimit = 40;
+    revealResultStart();
     if (q.value.trim().length < 2) { closeResults(); return; }
     // 28/12/2026 النتايج بقت جزء من الصفحة. مسحها مع كل حرف بيرجّع صورة الرئيسية ويحرّك الخانة.
     // نعطّل الصفوف القديمة لحد ما البحث يستبدلها عشان مفيش عبوة قديمة تتفتح أو تتضاف بالغلط.
@@ -686,7 +709,7 @@
     if (!area.contains(e.target) && !e.target.closest('[data-find],[data-next-results],[data-try],[data-retry],[data-pick],[data-back]')) closeResults();
   });
   area.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeResults(); q.focus(); return; }
+    if (e.key === 'Escape') { revealResultStart(); closeResults(); q.focus(); return; }
     if (e.target === q && e.key === 'Enter') { e.preventDefault(); runSearch(); return; }
     if (!['ArrowDown','ArrowUp'].includes(e.key) || (e.target !== q && !e.target.matches('[data-pick],[data-next-results]'))) return;
     var opts = Array.from(res.querySelectorAll('[data-pick],[data-next-results]'));

@@ -113,7 +113,7 @@
     state(true); tell('بسمعك… قول اسم الدواء والتركيز');
   }
   b.addEventListener('click', function () { if (rec) rec.stop(); else start(); });
-  q.addEventListener('input', function (e) { if (e.isTrusted) { if (rec) { var r = rec; rec = null; r.abort(); state(false); } tell(''); } });
+  q.addEventListener('input', function (e) { if (e.isTrusted || !q.value) { if (rec) { var r = rec; rec = null; r.abort(); state(false); } tell(''); } });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-pick],[data-try]')) tell(''); }); // اختار صنف ← جملة «سمعت» خلصت
   document.addEventListener('visibilitychange', function () { if (document.hidden && rec) { heard = []; failed = 'aborted'; rec.abort(); } });
   b.hidden = false;
