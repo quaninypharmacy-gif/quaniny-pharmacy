@@ -36,13 +36,21 @@
 .mw .dg-search{width:100%;margin:22px 0 0;align-self:end}
 .mw-field{display:flex;align-items:center;border:1px solid #cdbfdc;background:white;padding:6px;border-radius:16px;box-shadow:0 6px 18px #42205f0e}
 .mw-field:focus-within{outline:2px solid var(--purple);outline-offset:2px}
-/* 28/12/2026 نخلي خانة البحث وحدها فوق لحد آخر بديل، بنفس تمرير الصفحة ومن غير ما تغطي الصف اللي عليه التركيز. */
-.mw .dg-search:has(>.med-results:not(:empty))>.mw-search-bar{
-  position:sticky;top:0;z-index:5;
-  background:#fff;padding-block:8px;margin-top:-8px;
-  box-shadow:0 5px 10px -8px #40205f55
+/* 29/12/2026 خانة واحدة طول الصفحة، حتى بعد قفل النتايج وفتح الصنف أو إضافة سطر للروشتة والكشكول.
+   مكانها محجوز عشان انتقالها لأعلى الشاشة ما يحرّكش الصفوف. */
+.mw{--mw-search-height:80px;--mw-search-offset:calc(var(--mw-search-height) + 8px)}
+.mw-search-slot{margin-block:-8px;min-height:var(--mw-search-height)}
+.mw-search-bar{padding-block:8px}
+@media screen{
+  .mw-search-slot.mw-pinned > .mw-search-bar{
+    position:fixed;top:0;inset-inline:0;z-index:5;
+    background:#fff;box-shadow:0 5px 10px -8px #40205f55
+  }
+  .mw .mw-search-slot.mw-pinned .mw-field{max-width:var(--mw-field-width,860px);margin-inline:auto;width:calc(100% - 40px)}
+  .mw-calc{--mw-field-width:720px}
+  .mw-home:has(.med-results>*){--mw-field-width:1116px}
+  .mw :is(.med-results,.dg-item,.mw-calc) :is(button,input,textarea,a,summary,details,select){scroll-margin-top:var(--mw-search-offset)}
 }
-.mw .med-results :is(button,input,textarea,a){scroll-margin-top:88px}
 .mw .mw-field input{min-width:0;padding-inline:12px;border:0;outline:none;min-height:50px;font-size:17px}
 #mw-find{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding-inline:24px;border-radius:10px;font:700 17px Cairo,sans-serif;background:var(--purple-deep);border:0;color:white;cursor:pointer}
 #mw-find:hover{background:var(--purple)}
@@ -73,7 +81,7 @@
 /* 28/12/2026 الصيدلي بيسحب الصفحة نفسها لحد آخر عبوة وبعدها البدايل.
    catalog.css بيعمل قائمة عايمة لبحث المتجر. هنا النتائج جزء من الصفحة. */
 .mw .dg-search .med-results{position:static;margin-top:0;overflow-wrap:anywhere}
-.mw .med-results:not(:empty){padding-block:4px 12px}
+.mw .med-results:not(:empty){padding-block:12px}
 .mw .med-results ul{max-height:none;overflow:visible;margin:0;box-shadow:none;border:0;border-radius:0}
 .mw .med-results:not(:empty)+.mw-tip{display:none}
 .mw-intro:has(.med-results>*){grid-template-columns:minmax(0,1fr)}
@@ -364,7 +372,7 @@
 .mw-alt-h bdi{display:block;font:700 17px/1.45 Cairo,sans-serif;color:var(--purple-deep)}
 .mw-alt-h small{font-size:14px;font-weight:500}
 .mw .med-results .mw-all{display:block;min-height:48px;text-align:center;color:var(--mw-teal);font-weight:700}
-.mw .dg-item{scroll-margin-top:10px;max-width:860px;margin-inline:auto}
+.mw .dg-item{scroll-margin-top:var(--mw-search-offset);max-width:860px;margin-inline:auto}
 .mw .mw-product{display:flow-root;padding:18px 22px}
 .mw .mw-product .dg-img{--photo:140px;float:right;width:var(--photo);margin:0 0 6px 18px}
 .mw #dgname{margin:0;font-size:clamp(21px,2.4vw,29px);text-wrap:balance;line-height:1.35;font-weight:800}
