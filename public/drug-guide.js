@@ -666,9 +666,29 @@
   var searchBar = q.closest('.mw-search-bar') || q.closest('.mw-field');
   function revealResultStart() {
     if (!res.firstElementChild || !searchBar) return;
-    var delta = res.getBoundingClientRect().top - searchBar.offsetHeight;
+    // 29/12/2026 رسالة السماع والاقتراحات تحت الشريط مباشرة، قبل أول صنف.
+    var heard = $('mw-heard');
+    var start = heard && !heard.hidden ? heard : res;
+    var delta = start.getBoundingClientRect().top - searchBar.offsetHeight;
     if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
   }
+  var clearButton = $('mw-clear'), micButton = $('mw-mic');
+  if (clearButton) {
+    clearButton.hidden = false;
+    clearButton.addEventListener('click', function () {
+      q.value = '';
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      q.focus({ preventScroll: true });
+    });
+  }
+  if (micButton) micButton.addEventListener('click', revealResultStart);
+  // 29/12/2026 البحث بالصوت (medawix-voice.js). بيستنى باقي السوق كمان: من غيره «ماقدرتش أحدد الاسم» هتطلع على أدوية موجودة
+  root.mwEngine = function () {
+    return load().then(function () {
+      loadMarket(); var end = Date.now() + 8000;
+      return new Promise(function (ok) { (function wait() { if (MK === 'loading' && Date.now() < end) return setTimeout(wait, 60); ok({ eng: ENG, full: MK === 'ready' }); })(); });
+    });
+  };
   function runSearch() {
     revealResultStart();
     dismissed = false; clearTimeout(t); q.focus();

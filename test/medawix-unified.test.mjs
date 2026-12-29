@@ -80,6 +80,8 @@ test('Medawix pins the single search field while the page scrolls through result
   for (const path of ['', '/calculator', '/notebook', '/favorites']) {
     const page = await (await import('../app/medawix' + path + '/route.js')).GET().text();
     assert.equal((page.match(/id="dgq"/g) || []).length, 1, path);
-    assert.match(page, /class="mw-search-bar">\s*<div class="mw-field"><input id="dgq"[^>]*aria-controls="dgres">[\s\S]*?id="mw-find"[\s\S]*?<\/button><\/div><\/div>\s*<div id="dgres"/);
+    assert.match(page, /id="mw-clear" aria-label="مسح البحث"[\s\S]*?id="mw-find"/);
+    assert.equal((page.match(/id="mw-clear"/g) || []).length, 1, path);
+    assert.match(page, /class="mw-search-bar">\s*<div class="mw-field"><input id="dgq"[^>]*aria-controls="dgres">[\s\S]*?id="mw-find"[\s\S]*?<\/button><\/div><\/div>\s*(?:<p id="mw-heard"[^>]*><\/p>\s*)?<div id="dgres"/);
   }
 });

@@ -1,5 +1,7 @@
 {
-  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر». الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
-  "names": { "POLYFRESH EXTRA EYE DROPS 30 X 0.4 ML SDU": "polyfresh-extra-0-4ml-eye-drops" },
+  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر» (وفينتال كومبوزيتم 29/12: 80 ج قديم، والحالي 94. وريتروميراس: 130 قديم، والحالي 160). الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
+  "names": { "POLYFRESH EXTRA EYE DROPS 30 X 0.4 ML SDU": "polyfresh-extra-0-4ml-eye-drops",
+    "VENTAL COMPOSITUM 200 DOSES SPRAY": "vental-compositum-200-dose-inhaler",
+    "RETROMERAS 34000 DU": "retromeras-34000" },
   "codes": { "25014": "polyfresh-40-unit-dose-eye-drops", "25683": "polyfresh-extra-0-4ml-eye-drops", "i603869": "polyfresh-extra-0-4ml-eye-drops", "31918": "polyfresh-advanced-10ml-eye-drops" }
 }

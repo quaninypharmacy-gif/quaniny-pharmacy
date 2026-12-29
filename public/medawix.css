@@ -46,6 +46,26 @@
 .mw .mw-field input{min-width:0;padding-inline:12px;border:0;outline:none;min-height:50px;font-size:17px}
 #mw-find{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding-inline:24px;border-radius:10px;font:700 17px Cairo,sans-serif;background:var(--purple-deep);border:0;color:white;cursor:pointer}
 #mw-find:hover{background:var(--purple)}
+/* 29/12/2026 زر المسح مستقل عن الميكروفون، وبيتبع النص حتى لو اتكتب بالصوت أو رجع من التفاصيل. */
+.mw-field #dgq::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+#mw-clear,#mw-mic{display:grid;place-items:center;flex:none;width:46px;height:50px;padding:0;border:0;border-radius:10px;cursor:pointer}
+#mw-clear{background:transparent;color:#eeeaf3}
+#mw-clear svg{width:25px;height:25px}
+#mw-clear path{stroke:#57456c;stroke-width:2.3}
+#mw-clear:hover{color:#dfd7eb}
+#mw-mic{margin-inline-end:6px;background:#e3f5f1;color:#006d61}
+#mw-mic svg{width:26px;height:26px}
+#mw-mic:hover{background:#ceede6}
+#mw-mic[hidden],#mw-clear[hidden],#dgq:placeholder-shown + #mw-clear,
+#mw-mic .mw-stop,#mw-mic.on .mw-record{display:none}
+#mw-mic.on .mw-stop{display:block}
+.mw-field button:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
+#mw-mic.on{background:var(--mw-teal);color:#fff;animation:mw-listen 1.2s ease-in-out infinite}
+@keyframes mw-listen{50%{box-shadow:0 0 0 6px #00a49133}}
+@media(prefers-reduced-motion:reduce){#mw-mic.on{animation:none}}
+#mw-heard{margin:0;padding-top:8px;font-size:15px;line-height:1.7;color:var(--ink)}
+#mw-heard[hidden]{display:none}
+#mw-heard button{min-height:44px;margin:6px 0 0 8px;padding:0 16px;border:1px solid var(--mw-teal);border-radius:22px;background:#fff;color:var(--mw-teal);font:700 16px Cairo,sans-serif;cursor:pointer}
 .mw-home svg,.mw-field svg,.mw-rx-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mw-src summary{gap:14px;flex-wrap:wrap}
 .mw-src summary u{text-underline-offset:4px}
@@ -63,7 +83,7 @@
 .mw-home:has(.med-results>*)+.dg .dg-item{display:none}
 @media(max-width:820px){
   .mw-home .mw-intro:has(.med-results>*){padding-inline:0}
-  .mw-intro:has(.med-results>*) :is(.mw-title,.dg-search>label,.mw-field,.mw-src){margin-inline:20px}
+  .mw-intro:has(.med-results>*) :is(.mw-title,.dg-search>label,.mw-field,#mw-heard,.mw-src){margin-inline:20px}
   .mw-home .med-results>ul{border-top:1px solid var(--line)}
   .mw-home .med-results li>button[data-pick]{padding-inline-start:16px}
 }
@@ -135,6 +155,7 @@
   .mw .dg-search label{font-size:15px}
   .mw .mw-field input{padding-inline:6px;font-size:16px}
   #mw-find{padding-inline:14px}
+  #mw-clear,#mw-mic{width:44px}
   #mw-find span{display:none}
   .mw-src{font-size:13px}
   .mw-src summary{gap:8px}

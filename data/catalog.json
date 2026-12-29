@@ -31528,7 +31528,7 @@
    "strength": "0.25 mg/mL",
    "category": "Inhaled corticosteroid",
    "usage": "بوديزونيد للاستنشاق ضمن خطة السيطرة على الربو؛ ليس موسع شعب سريعًا.",
-   "price": 564,
+   "price": 586,
    "rx": false
   },
   {
@@ -39536,7 +39536,7 @@
    "strength": "5MG/2ML",
    "category": "Antispasmodic",
    "usage": "علاج تقلصات البطن",
-   "price": 90,
+   "price": 102,
    "rx": false
   },
   {
@@ -43876,7 +43876,7 @@
    "strength": "18g",
    "category": "Dermatologicals",
    "usage": "يساعد على تقشير البشرة وإزالة خلايا الجلد الميتة، مما يساهم في تفتيح البقع الداكنة وتوحيد لون البشرة وعلاج حب الشباب.",
-   "price": 25,
+   "price": 30,
    "rx": false
   },
   {

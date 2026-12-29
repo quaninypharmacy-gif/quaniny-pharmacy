@@ -75,7 +75,7 @@
       else if (FWORD.test(w) && (o.words.length || tk.length === 1 ? tk.length > 1 : false)) o.form = o.form.concat(forms(w));
       else o.words.push(w);
     });
-    o.units = measures(value);
+    o.units = measures(value, true);
     o.single = o.words.some(function (w) { return w.length === 1; });
     o.len = o.words.join('').length;
     return o;
@@ -155,16 +155,16 @@
     if (/^(iu|وحده)$/.test(unit)) return +n + 'iu';
     return +n + unit;
   }
-  function measures(t) {
+  function measures(t, typed) { // «5 ملي» فى كلام الزائر = مجم أو مل (الاتنين بيتقالوا كده)، وفى اسم الصنف = مل
     var out = [], re = /(\d+(?:\.\d+)?)\s*([a-zء-ي]+)/g, m;
-    while ((m = re.exec(t))) if (UNIT.test(m[2])) out.push(measure(m[1], m[2]));
+    while ((m = re.exec(t))) if (UNIT.test(m[2])) out.push(typed && /^(ملي|مللي)$/.test(m[2]) ? +m[1] + '?' : measure(m[1], m[2]));
     return out;
   }
   function numCost(Q, x) {
     for (var i = 0; i < Q.nums.length; i++) if (x.no.indexOf(Q.nums[i]) < 0) return Infinity;
     if (Q.units.length) {
       if (!x.units) x.units = measures(x.tx);
-      for (i = 0; i < Q.units.length; i++) if (x.units.indexOf(Q.units[i]) < 0) return Infinity;
+      for (i = 0; i < Q.units.length; i++) if (/\?$/.test(Q.units[i]) ? x.units.indexOf(Q.units[i].replace('?', 'mg')) < 0 && x.units.indexOf(Q.units[i].replace('?', 'ml')) < 0 : x.units.indexOf(Q.units[i]) < 0) return Infinity;
     }
     return 0;
   }
@@ -248,12 +248,34 @@
     }
     return finish(out);
   }
+  // 29/12/2026 البحث بالصوت: جوجل بيكتب «جلفس» «قلبظ». نطق متساهل: ف=ب وج=ق ومن غير متحركات. اقتراح أسماء بس، مابيدخلش فى ترتيب البحث
+  function soft(w) { return say(w).replace(/f/g, 'b').replace(/g/g, 'k'); }
+  function loose(w) { return soft(w).replace(/[aoi]/g, '').replace(/(.)\1+/g, '$1'); }
+  var KIND = /^(مناديل|منديل|كريم|شامبو|صابون|صابونه|معجون|فرشه|فرشاه|غسول|لوشن|زيت|سيروم|ماسك|بلسم|حفاضات|حفاضه|فوط|قطن|شاش|لبن|حليب|مزيل|عطر|واقي|مرطب|جهاز)$/;
+  function sound(st, v) {
+    var Q = parse(v), a = loose(Q.words[0] || ''), b = Q.words[1] ? loose(Q.words[0] + Q.words[1]) : '', o = {}, l, best, said = soft(Q.words[0] || '');
+    var min = Q.nums.length ? 2 : 3; // اسم قصير (ميبو) مابيتقترحش غير لو التركيز اتقال، وإلا كل الأسماء القصيرة هتطلع
+    if (a.length < min && b.length < 4) return [];
+    if (st.arN !== st.list.length) { // «مناديل وايت»: أول كلمة عربي نوع مش اسم. كلمة على أكتر من 3 أسماء إنجليزي = مش اسم صنف
+      st.arN = st.list.length; st.arW = {}; st.list.forEach(function (u) { var w = u.a.split(' ')[0]; if (w) (st.arW[w] = st.arW[w] || {})[u.head] = 1; });
+    }
+    st.list.forEach(function (u) {
+      if (!/^[a-z]{3}/.test(u.head) || o[u.head]) return;
+      if (u.lo === undefined) { u.lo = loose(u.head); u.a1 = u.a.split(' ')[0]; if (u.a1 && (Object.keys(st.arW[u.a1]).length > 3 || KIND.test(u.a1))) u.a1 = ''; u.la = loose(u.a1); } // والاسم العربي: Forxiga مكتوبة بـ x ومنطوقة ج
+      if (!((a.length >= min && (u.lo === a || u.la === a)) || (b.length > 3 && (u.lo === b || u.la === b)))) return;
+      if (u.x.some(function (x) { return !x.st && numCost(Q, x) < Infinity && !formCost(Q, x); })) o[u.head] = Math.min(dist(said, soft(u.head), 9), u.a1 ? dist(said, soft(u.a1), 9) : 9);
+    });
+    l = Object.keys(o).sort(function (x, y) { return o[x] - o[y] || st.fam[y] - st.fam[x] || (x < y ? -1 : 1); }); // الأقرب نطقًا بالمتحركات
+    best = o[l[0]]; l = l.filter(function (h) { return o[h] <= best + .5; });
+    return l.map(function (h) { return { name: h[0].toUpperCase() + h.slice(1), q: [h].concat(Q.nums).join(' ') }; });
+  }
   function create() {
     var st = { list: [], names: {}, ing: {}, fam: {}, say: {} };
     return {
       add: function (x) { return index(st, x); },
       // 26/12/2026 نفس العلبة باسم تاني فى مصدر تاني: البحث بالاسم التاني يوصل لنفس الصنف، ويظهر مرة واحدة
       alias: function (x, d) { return index(st, { as: x, i: x.i, slug: x.slug, en: d.sup ? d.en : d.ar, ar: d.sup ? d.ar : d.find, ing: d.ing, aliasOnly: !d.sup }); },
+      sound: function (v) { return sound(st, v); },
       search: function (v) {
         var r = search(st, v), seen = {};
         r.hits = r.hits.filter(function (h) { if (h.x.as) h.x = h.x.as; if (seen[h.x.i]) return false; return (seen[h.x.i] = true); });
