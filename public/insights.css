@@ -104,3 +104,4 @@
 .mi section{scroll-margin-top:90px}.mi-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin:12px 0}.insights .mi-card h3{margin:0 0 10px;font-size:18px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .mi-drug small{font-weight:400;color:var(--muted,#6b6480);font-size:14px}.mi-q{margin:10px 0 0;padding:2px 12px;border-left:4px solid #00796b;font-size:15px;line-height:1.7;overflow-wrap:anywhere;text-align:left}.mi-src{margin:4px 0 0;font-size:14px;color:var(--muted,#6b6480)}.ma-list li.mi-row{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:560px){.mi-toc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}.mi-toc a{flex:none;white-space:nowrap}}
+.mi-drug a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;display:inline-block;padding:6px 0}
