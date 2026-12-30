@@ -107,6 +107,13 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "epoetin-sedico-4000iu-ml-vial",
+   "name_ar": "إيبوئيتين سيديكو 4000 وحدة/مل فيال",
+   "name_en": "Epoetin Sedico 4000 IU/mL vial",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "farcolin-120ml-syrup",
    "name_ar": "فاركولين 120 مل شراب",
    "name_en": "Farcolin 120 mL syrup",
@@ -205,6 +212,13 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "oseltamivir-75mg-10-cap",
+   "name_ar": "أوسيلتاميفير 75 مجم 10 كبسولة",
+   "name_en": "Oseltamivir 75 mg 10 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "paragesic-500mg-5-supp",
    "name_ar": "باراجيسيك 500 مجم 5 لبوس",
    "name_en": "Paragesic 500 mg 5 supp",
@@ -289,6 +303,13 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "x-tamiflu-75mg-10-caps",
+   "name_ar": "تاميفلو 75 مجم 10 كبسولة",
+   "name_en": "TAMIFLU 75MG 10 CAPS.",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "tobrin-0-3-pct-5g-eye-oint",
    "name_ar": "توبرين 0.3% 5 جرام مرهم للعين",
    "name_en": "Tobrin 0.3% 5 g eye oint",
@@ -310,10 +331,24 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "zithromax-1200mg-30ml-30ml-susp",
+   "name_ar": "زيثروماكس 1200 مجم/30 مل 30 مل معلق",
+   "name_en": "Zithromax 1200 mg/30 mL 30 mL susp",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "zithromax-600mg-15ml-15ml-susp",
    "name_ar": "زيثروماكس 600 مجم/15 مل 15 مل معلق",
    "name_en": "Zithromax 600 mg/15 mL 15 mL susp",
    "since": "2026-11-12",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "zithromax-900mg-22-5ml-22-5ml-susp",
+   "name_ar": "زيثروماكس 900 مجم/22.5 مل 22.5 مل معلق",
+   "name_en": "Zithromax 900 mg/22.5 mL 22.5 mL susp",
+   "since": "2026-12-30",
    "checked": "2026-12-30"
   },
   {
