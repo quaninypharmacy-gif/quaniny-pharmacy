@@ -16,10 +16,87 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "adwiflam-1-pct-50g-gel",
+   "name_ar": "أدويفلام 1% 50 جرام جل",
+   "name_en": "Adwiflam 1% 50 g gel",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "atometaflozine-12-5-1000mg-30-tab",
+   "name_ar": "اتوميتافلوزين 12.5/1000 مجم 30 قرص",
+   "name_en": "Atometaflozine 12.5/1000 mg 30 tab",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-baloxdot-10-mg-2-tabs",
+   "name_ar": "بالوكسدوت 10 مجم 2 قرص",
+   "name_en": "BALOXDOT 10 MG 2 TABS",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "baloxdot-20mg-2-tab",
+   "name_ar": "بالوكسدوت 20 مجم 2 قرص",
+   "name_en": "Baloxdot 20 mg 2 tab",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-baloxdot-40-mg-2-f-c-tabs",
+   "name_ar": "بالوكسدوت 40 مجم 2 قرص",
+   "name_en": "BALOXDOT 40 MG 2 F.C. TABS",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "brufen-200mg-30-tab",
+   "name_ar": "بروفين 200 مجم 30 قرص",
+   "name_en": "Brufen 200 mg 30 tab",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-budecort-200mcg-dose-inhaler",
+   "name_ar": "بوديكورت بخاخ 200 مكجم",
+   "name_en": "BUDECORT 200MCG/DOSE INHALER",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-budecort-400-dp-30-caps-inhaler",
+   "name_ar": "بوديكورت 400 كبسول استنشاق + جهاز",
+   "name_en": "BUDECORT 400 DP 30 CAPS+INHALER",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "decancit-sr-120-5mg-20-tab",
+   "name_ar": "ديكانسيت أس ار 120/5 مجم 20 قرص",
+   "name_en": "Decancit SR 120/5 mg 20 tab",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "dermovate-0-05-pct-25g-cream",
    "name_ar": "ديرموفيت 0.05% 25 جرام كريم",
    "name_en": "Dermovate 0.05% 25 g cream",
    "since": "2026-11-12",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "dexatrol-eye-ear-5ml-drop",
+   "name_ar": "ديكساترول قطرة عين وأذن 5 مل",
+   "name_en": "DEXATROL EYE /EAR 5 mL Drop",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "diacerein-50mg-30-cap",
+   "name_ar": "دياسيرين 50 مجم 30 كبسولة",
+   "name_en": "Diacerein 50 mg 30 cap",
+   "since": "2026-12-30",
    "checked": "2026-12-30"
   },
   {
@@ -30,10 +107,66 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "farcolin-120ml-syrup",
+   "name_ar": "فاركولين 120 مل شراب",
+   "name_en": "Farcolin 120 mL syrup",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "flopadex-8mg-30-cap",
+   "name_ar": "فلوبادكس 8 مجم 30 كبسولة",
+   "name_en": "Flopadex 8 mg 30 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "foradil-12mcg-60-cap",
+   "name_ar": "فوراديل 12 ميكروجرام 60 كبسولة",
+   "name_en": "Foradil 12 mcg 60 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "itranox-100mg-15-cap",
+   "name_ar": "إيترانوركس 100 مجم 15 كبسولة",
+   "name_en": "Itranox 100 mg 15 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "lelipel-4mg-14-sachet",
+   "name_ar": "ليليبل حبيبات 4 مجم 14 كيس",
+   "name_en": "Lelipel 4 mg 14 sachet",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "librax-30-tab",
    "name_ar": "ليبراكس 30 قرص",
    "name_en": "Librax 30 tab",
    "since": "2026-11-12",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "lungocort-0-25mg-2ml-amp",
+   "name_ar": "لونجوكورت 0.25 مجم/2مل 20 أمبول معلق",
+   "name_en": "LUNGOCORT 0.25MG /2ML Amp",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "lungocort-0-5mg-2ml-20amp",
+   "name_ar": "لونجوكورت 0.5 مجم/2مل 20 أمبول معلق",
+   "name_en": "LUNGOCORT 0.5MG/2ML 20Amp",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "lungocort-1mg-2ml-20amp",
+   "name_ar": "لونجوكورت 1 مجم/2 مل 20 أمبول معلق",
+   "name_en": "LUNGOCORT 1 mg/2 mL 20 Amp",
+   "since": "2026-12-30",
    "checked": "2026-12-30"
   },
   {
@@ -44,10 +177,45 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "muco-sr-75mg-20-cap",
+   "name_ar": "ميوكو ممتد المفعول 75 مجم 20 كبسولة",
+   "name_en": "Muco SR 75 mg 20 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "mucogel-180ml-susp",
+   "name_ar": "موكوجيل 180 مل معلق",
+   "name_en": "Mucogel 180 mL susp",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "nasonex-0-05-pct-120-dose-nasal-spray",
    "name_ar": "نازونيكس 0.05% 120 جرعة بخاخ للأنف",
    "name_en": "Nasonex 0.05% 120 dose nasal spray",
    "since": "2026-11-15",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "olfen-1-pct-50g-gel",
+   "name_ar": "أولفين 1% 50 جرام جل",
+   "name_en": "Olfen 1% 50 g gel",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "paragesic-500mg-5-supp",
+   "name_ar": "باراجيسيك 500 مجم 5 لبوس",
+   "name_en": "Paragesic 500 mg 5 supp",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "parofen-30-tab",
+   "name_ar": "باروفين 30 قرص",
+   "name_en": "Parofen 30 tab",
+   "since": "2026-12-30",
    "checked": "2026-12-30"
   },
   {
@@ -58,10 +226,101 @@
    "checked": "2026-12-30"
   },
   {
+   "slug": "prost-ade-30-cap",
+   "name_ar": "بروست إيد 30 كبسولة",
+   "name_en": "Prost Ade 30 cap",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "pulmicort-0-25mg-ml-20-vial",
+   "name_ar": "بولميكورت 0.25 مجم/مل 20 أمبولة للاستنشاق",
+   "name_en": "PULMICORT 0.25MG / ML 20 Vial",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "pulmicort-0-5mg-ml-20-vial",
+   "name_ar": "بولميكورت 0.5 مجم/مل 20 أمبولة للاستنشاق",
+   "name_en": "PULMICORT 0.5MG / ML 20 Vial",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-pulmicort-100mcg-dose-turbuhaler",
+   "name_ar": "بولميكورت توربوهيلر 100 مكجم",
+   "name_en": "PULMICORT 100MCG/DOSE TURBUHALER",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "x-pulmicort-200mcg-dose-turbohaler",
+   "name_ar": "بولميكورت توربوهيلر 200 مكجم",
+   "name_en": "PULMICORT 200MCG/DOSE TURBOHALER",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "s-56536",
+   "name_ar": "بولميسايد 1 مجم/2 مل معلق استنشاق 20 جرعة",
+   "name_en": "PULMISIDE 1 MG/2ML NEBULIZER 20 DOSES",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "rametax-1g-vial",
+   "name_ar": "راميتاكس 1 جرام فيال",
+   "name_en": "Rametax 1 g vial",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "rhinocalm-125-0-75-15mg-120ml-syrup",
+   "name_ar": "رينوكالم 125/0.75/15 مجم 120 مل شراب",
+   "name_en": "Rhinocalm 125/0.75/15 mg 120 mL syrup",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "rosuvastatin-20mg-14-tab",
+   "name_ar": "روسوفاستاتين 20 مجم 14 قرص",
+   "name_en": "Rosuvastatin 20 mg 14 tab",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "tobrin-0-3-pct-5g-eye-oint",
+   "name_ar": "توبرين 0.3% 5 جرام مرهم للعين",
+   "name_en": "Tobrin 0.3% 5 g eye oint",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "uralyt-u-280mg-sach",
+   "name_ar": "يوراليت يو حبيبات فوارة 280 مجم",
+   "name_en": "URALYT U 280 mg Sach",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "wincef-1g-vial",
+   "name_ar": "وينسيف 1 جرام فيال",
+   "name_en": "Wincef 1 g vial",
+   "since": "2026-12-30",
+   "checked": "2026-12-30"
+  },
+  {
    "slug": "zithromax-600mg-15ml-15ml-susp",
    "name_ar": "زيثروماكس 600 مجم/15 مل 15 مل معلق",
    "name_en": "Zithromax 600 mg/15 mL 15 mL susp",
    "since": "2026-11-12",
+   "checked": "2026-12-30"
+  },
+  {
+   "slug": "zovirax-5-pct-10g-cream",
+   "name_ar": "زوفيراكس 5% 10 جرام كريم",
+   "name_en": "Zovirax 5% 10 g cream",
+   "since": "2026-12-30",
    "checked": "2026-12-30"
   }
  ],

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { shortages, arrivals } from '../lib/medawix/moves.mjs';
 import { items } from '../lib/catalog/data.mjs';
-const d = JSON.parse(readFileSync('data/medawix-market.json', 'utf8')), slugs = new Set(items.map((x) => x.slug));
+import { marketId } from '../lib/catalog/market-clean.mjs';
+const d = JSON.parse(readFileSync('data/medawix-market.json', 'utf8')), J = (f) => JSON.parse(readFileSync(f, 'utf8')).items,
+  slugs = new Set([...items.map((x) => x.slug), ...J('data/market.json').map((r) => marketId(r[0])), ...J('data/market-more.json').map((r) => 's-' + r[0])]);  // 30/12: نواقص أصناف الدليل كمان
 test('الملف العام: حقول مسموحة بس، وروابط شغالة، وتواريخ منطقية', () => {
   assert.deepEqual(Object.keys(d).sort(), ['arrivals', 'shortages', 'updated_at']);
   for (const [l, k, last] of [[d.shortages, 'checked,name_ar,name_en,since,slug', 'checked'], [d.arrivals, 'arrived,name_ar,name_en,since,slug', 'arrived']])
