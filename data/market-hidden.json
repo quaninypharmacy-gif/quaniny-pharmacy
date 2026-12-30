@@ -1,7 +1,15 @@
 {
-  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر» (وفينتال كومبوزيتم 29/12: 80 ج قديم، والحالي 94. وريتروميراس: 130 قديم، والحالي 160). الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
+  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر» (وفينتال كومبوزيتم 29/12: 80 ج قديم، والحالي 94. وريتروميراس: 130 قديم، والحالي 160. و8 جلسات استنشاق 30/12: بدايلها اشتغلت فكان المكرر هيظهر بسعر قديم). الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
   "names": { "POLYFRESH EXTRA EYE DROPS 30 X 0.4 ML SDU": "polyfresh-extra-0-4ml-eye-drops",
     "VENTAL COMPOSITUM 200 DOSES SPRAY": "vental-compositum-200-dose-inhaler",
-    "RETROMERAS 34000 DU": "retromeras-34000" },
+    "RETROMERAS 34000 DU": "retromeras-34000",
+    "ATROVENT 250MCG/2ML 20 UNIT DOSE INH. VIAL.": "atrovent-250mcg-2ml-20-amp",
+    "ATROVENT 500 MCG/2ML 20 UNIT DOSE INH. VIAL.": "atrovent-500mcg-2ml-20-amp",
+    "ASMATROPIM 500MCG/2ML 20 NEBULIZER VIAL SOLN.": "asmatropim-500mcg-2ml-20-vial",
+    "BUDEXAN 0.5 MG/2ML 20 SUSP. AMP. FOR INH.": "budexan-0-5mg-2ml-20-amp",
+    "LUNGOCORT 0.25 MG/2ML 20 SUSP. AMP. FOR INH.": "lungocort-0-25mg-2ml-amp",
+    "LUNGOCORT 0.5 MG/2ML 20 SUSP. AMP. FOR INH.": "lungocort-0-5mg-2ml-20amp",
+    "LUNGOCORT 1 MG/2ML 20 SUSP. AMP. FOR INH.": "lungocort-1mg-2ml-20amp",
+    "SWABIVENT NEBULIZER SOLN. 20 AMP. 2.5ML": "swabivent-500mcg-20-amp" },
   "codes": { "25014": "polyfresh-40-unit-dose-eye-drops", "25683": "polyfresh-extra-0-4ml-eye-drops", "i603869": "polyfresh-extra-0-4ml-eye-drops", "31918": "polyfresh-advanced-10ml-eye-drops" }
 }
