@@ -1,5 +1,5 @@
 {
-  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر» (وفينتال كومبوزيتم 29/12: 80 ج قديم، والحالي 94. وريتروميراس: 130 قديم، والحالي 160. و8 جلسات استنشاق 30/12: بدايلها اشتغلت فكان المكرر هيظهر بسعر قديم). الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
+  "_note": "28/12/2026 سطور مكررة لصنف موجود فى كتالوجنا، اتشالت بطلب الصيدلي «امسح المكرر» (وفينتال كومبوزيتم 29/12: 80 ج قديم، والحالي 94. وريتروميراس: 130 قديم، والحالي 160. و8 جلسات استنشاق 30/12: بدايلها اشتغلت فكان المكرر هيظهر بسعر قديم، و7 سطور تانية 30/12 مع البدايل المستخبية). الملف منفصل عشان market.json بيتبني من جديد. الشمال = المكرر، واليمين = صنفنا اللي بيبان مكانه.",
   "names": { "POLYFRESH EXTRA EYE DROPS 30 X 0.4 ML SDU": "polyfresh-extra-0-4ml-eye-drops",
     "VENTAL COMPOSITUM 200 DOSES SPRAY": "vental-compositum-200-dose-inhaler",
     "RETROMERAS 34000 DU": "retromeras-34000",
@@ -11,5 +11,12 @@
     "LUNGOCORT 0.5 MG/2ML 20 SUSP. AMP. FOR INH.": "lungocort-0-5mg-2ml-20amp",
     "LUNGOCORT 1 MG/2ML 20 SUSP. AMP. FOR INH.": "lungocort-1mg-2ml-20amp",
     "SWABIVENT NEBULIZER SOLN. 20 AMP. 2.5ML": "swabivent-500mcg-20-amp" },
-  "codes": { "25014": "polyfresh-40-unit-dose-eye-drops", "25683": "polyfresh-extra-0-4ml-eye-drops", "i603869": "polyfresh-extra-0-4ml-eye-drops", "31918": "polyfresh-advanced-10ml-eye-drops" }
+  "codes": { "25014": "polyfresh-40-unit-dose-eye-drops", "25683": "polyfresh-extra-0-4ml-eye-drops", "i603869": "polyfresh-extra-0-4ml-eye-drops", "31918": "polyfresh-advanced-10ml-eye-drops",
+    "22398": "trexotaz-1000mg-500mg-im-iv-1-vial",
+    "22399": "trexotaz-1000mg-1000mg-im-iv-1-vial",
+    "i634470": "gastropexy-10mg-30-tab",
+    "792": "gynozol-400mg-3-supp",
+    "824": "gynozol-2-pct-40g-cream",
+    "5607": "gynoconazol-0-8-pct-30g-cream",
+    "34382": "marevan-1mg-102-tab" }
 }

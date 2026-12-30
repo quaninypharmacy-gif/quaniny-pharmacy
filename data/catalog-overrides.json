@@ -3,7 +3,8 @@
  "by_id": {
   "32": {
    "name_ar": "أدول إكسترا 24 كابليت",
-   "name_en": "Adol Extra 24 caplet"
+   "name_en": "Adol Extra 24 caplet",
+   "strength": "500/65 mg"
   },
   "33": {
    "name_ar": "أدول 500 مجم 24 كابليت",
@@ -306,7 +307,7 @@
    "name_ar": "سيرفيتولكا كو فموي 60 مل محلول",
    "name_en": "Cervetolka Co 60ml solution",
    "active_ingredient": "Citicoline + Omega-3 + Ginkgo Biloba",
-   "form": "Solution",
+   "form": "Oral solution",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يدعم وظائف المخ الطبيعية."
   },
@@ -320,7 +321,7 @@
    "name_ar": "سيرفيتولكا فموي 250 مجم/5 مل 60 مل محلول",
    "name_en": "Cervetolka 250mg/5ml 60ml solution",
    "active_ingredient": "Citicoline",
-   "form": "Solution",
+   "form": "Oral solution",
    "category": "Dietary Supplement",
    "usage": "مكمل غذائي يدعم وظائف المخ الطبيعية."
   },
@@ -367,7 +368,8 @@
    "usage": "مكمل غذائي ضمن برامج التحكم في الوزن. كل كبسولة تحتوي على كروميوم بيكولينات 200 ميكروجرام (يعادل 24.85 ميكروجرام كروميوم عنصري)."
   },
   "1651": {
-   "strength": "600MG"
+   "strength": "600MG",
+   "active_ingredient": "Palmitoylethanolamide + Boswellia + Luteolin"
   },
   "1162": {
    "active_ingredient": "Finerenone",
@@ -1411,6 +1413,429 @@
   },
   "3118": {
    "alternative_exclude_ids": [1905, 3196]
+  },
+  "21": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "22": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "175": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release tablet"
+  },
+  "250": {
+   "strength": "125/50 mcg"
+  },
+  "251": {
+   "strength": "40/1100 mg"
+  },
+  "260": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "261": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "288": {
+   "form": "Topical antiseptic solution"
+  },
+  "289": {
+   "form": "Topical antiseptic solution"
+  },
+  "298": {
+   "form": "Topical antiseptic solution"
+  },
+  "378": {
+   "strength": "7.5 mg/mL"
+  },
+  "425": {
+   "strength": "50/25 mg"
+  },
+  "436": {
+   "name_en": "Carelyte 2.4 g/2.5 g granules, 280 g",
+   "strength": "2.4 g"
+  },
+  "453": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "454": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "455": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "559": {
+   "form": "Ear drops"
+  },
+  "561": {
+   "form": "Eye drops"
+  },
+  "599": {
+   "form": "Topical solution"
+  },
+  "631": {
+   "active_ingredient": "Mebeverine + Sulpiride",
+   "strength": "100/25 mg"
+  },
+  "641": {
+   "strength": "10/25 mg"
+  },
+  "761": {
+   "strength": "50/250 mg",
+   "active_ingredient": "Diclofenac potassium + Chlorzoxazone"
+  },
+  "762": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "763": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "764": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "790": {
+   "form": "Oral drops",
+   "strength": "21 mg/2.5 mL"
+  },
+  "849": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release tablet"
+  },
+  "853": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release tablet"
+  },
+  "855": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "856": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "857": {
+   "form": "Gel",
+   "active_ingredient": "Diclofenac diethylamine"
+  },
+  "858": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release tablet"
+  },
+  "859": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "886": {
+   "active_ingredient": "Divalproex sodium"
+  },
+  "887": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "906": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "908": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "909": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "910": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "912": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "945": {
+   "name_en": "Duphalac 667 mg/mL 200 mL syrup"
+  },
+  "958": {
+   "form": "Lotion"
+  },
+  "959": {
+   "form": "Lotion"
+  },
+  "990": {
+   "strength": "228.5 mg/5 mL"
+  },
+  "992": {
+   "strength": "457 mg/5 mL"
+  },
+  "1031": {
+   "form": "Eye drops"
+  },
+  "1036": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "1037": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "1091": {
+   "active_ingredient": "Torasemide",
+   "category": "Diuretic"
+  },
+  "1144": {
+   "strength": "0.03/0.075 mg"
+  },
+  "1178": {
+   "form": "Gel",
+   "active_ingredient": "Diclofenac epolamine"
+  },
+  "1183": {
+   "strength": "50 mcg"
+  },
+  "1189": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "1223": {
+   "form": "Oral drops"
+  },
+  "1387": {
+   "strength": "500/20/500 mg"
+  },
+  "1406": {
+   "strength": "642.9 mg/5 mL"
+  },
+  "1458": {
+   "strength": "1 g/100 mL"
+  },
+  "1486": {
+   "form": "Lotion"
+  },
+  "1519": {
+   "strength": "1620 mg"
+  },
+  "1677": {
+   "active_ingredient": "Ezetimibe + Simvastatin"
+  },
+  "1691": {
+   "name_en": "Lolawest Concentrate 5 g/10 mL 5 amp",
+   "strength": "5 g/10 mL"
+  },
+  "1700": {
+   "form": "Eye drops"
+  },
+  "1716": {
+   "form": "Nasal drops"
+  },
+  "1756": {
+   "strength": "200 IU/mL"
+  },
+  "1776": {
+   "strength": "642.9 mg/5 mL"
+  },
+  "1820": {
+   "strength": "30/150 mcg"
+  },
+  "1925": {
+   "active_ingredient": "Fluticasone furoate"
+  },
+  "1927": {
+   "strength": "125/50 mcg",
+   "form": "Nasal spray"
+  },
+  "2043": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2045": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release capsule"
+  },
+  "2056": {
+   "active_ingredient": "Levodropropizine"
+  },
+  "2062": {
+   "active_ingredient": "Omega-3 + Omega-6 + Omega-9"
+  },
+  "2126": {
+   "form": "Nasal drops"
+  },
+  "2127": {
+   "form": "Nasal drops"
+  },
+  "2132": {
+   "form": "Nasal drops"
+  },
+  "2140": {
+   "strength": "500/65 mg"
+  },
+  "2158": {
+   "strength": "1 g/100 mL"
+  },
+  "2186": {
+   "strength": "20/500/500 mg"
+  },
+  "2208": {
+   "form": "Oral drops"
+  },
+  "2231": {
+   "strength": "2.4 g",
+   "active_ingredient": "Potassium Sodium Hydrogen Citrate"
+  },
+  "2259": {
+   "form": "Extended-release capsule"
+  },
+  "2260": {
+   "form": "Extended-release capsule"
+  },
+  "2282": {
+   "active_ingredient": "Diclofenac sodium",
+   "form": "Extended-release tablet"
+  },
+  "2349": {
+   "form": "Nasal drops"
+  },
+  "2350": {
+   "form": "Nasal drops"
+  },
+  "2357": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2369": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2452": {
+   "strength": "400/80 mg"
+  },
+  "2453": {
+   "strength": "800/160 mg"
+  },
+  "2454": {
+   "strength": "200/40 mg/5 mL"
+  },
+  "2486": {
+   "form": "Oral drops"
+  },
+  "2612": {
+   "strength": "6/0.4 mg",
+   "form": "Extended-release tablet"
+  },
+  "2669": {
+   "strength": "125/50 mcg",
+   "form": "Nasal spray"
+  },
+  "2720": {
+   "name_en": "Trexotaz 2 g (1000/1000 mg) IM/IV 1 vial"
+  },
+  "2760": {
+   "active_ingredient": "Levodropropizine"
+  },
+  "2844": {
+   "active_ingredient": "Paracetamol + Caffeine"
+  },
+  "2891": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2892": {
+   "active_ingredient": "Diclofenac diethylamine"
+  },
+  "2893": {
+   "active_ingredient": "Diclofenac diethylamine"
+  },
+  "2894": {
+   "active_ingredient": "Diclofenac diethylamine"
+  },
+  "2895": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2896": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2897": {
+   "active_ingredient": "Diclofenac sodium"
+  },
+  "2971": {
+   "active_ingredient": "Zinc gluconate"
+  },
+  "3096": {
+   "form": "Oint"
+  },
+  "3315": {
+   "form": "Cap"
+  },
+  "3532": {
+   "form": "Topical antiseptic solution",
+   "strength": "10%"
+  },
+  "3533": {
+   "form": "Topical antiseptic solution",
+   "strength": "10%"
+  },
+  "3535": {
+   "form": "Gel"
+  },
+  "3536": {
+   "form": "Cap"
+  },
+  "3789": {
+   "name_en": "Trexotaz 1.5 g (1000/500 mg) IM/IV 1 vial"
+  },
+  "3826": {
+   "strength": "457 mg/5 mL"
+  },
+  "3828": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "3859": {
+   "strength": "40/1680 mg"
+  },
+  "3860": {
+   "strength": "20/1100 mg"
+  },
+  "3870": {
+   "form": "Oral drops"
+  },
+  "3879": {
+   "form": "Oral drops"
+  },
+  "3970": {
+   "name_ar": "فاموتيفلكس 20 مجم/2 مل 3 فيال"
+  },
+  "3997": {
+   "active_ingredient": "Diclofenac potassium"
+  },
+  "3999": {
+   "strength": "0.1%"
+  },
+  "4017": {
+   "form": "Topical powder",
+   "strength": "2%"
+  },
+  "4035": {
+   "strength": "0.75%"
+  },
+  "4061": {
+   "strength": "0.05%"
+  },
+  "4072": {
+   "strength": "2.5%"
+  },
+  "4097": {
+   "strength": "1 g/100 mL"
+  },
+  "4123": {
+   "strength": "2%"
+  },
+  "4167": {
+   "strength": "15 mg/5 mL"
+  },
+  "4229": {
+   "form": "Gel",
+   "strength": "0.05%"
+  },
+  "4242": {
+   "strength": "2%"
+  },
+  "4263": {
+   "strength": "4 IU"
+  },
+  "4276": {
+   "form": "Oral suspension"
+  },
+  "4292": {
+   "form": "Topical antiseptic solution"
+  },
+  "3794": {
+   "name_en": "Lacritears Forte 15 mL eye drops",
+   "name_ar": "لاكريتيرز فورت 15 مل قطرة عين",
+   "strength": ""
   }
  }
 }

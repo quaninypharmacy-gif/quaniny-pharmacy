@@ -46,7 +46,7 @@ test('أول نتيجة لها معاينة بعد العبوات (tier 0): كل
 });
 test('السعر الشاذ مايتعرضش كبديل، ومايقفلش المجموعة، وهو نفسه بيعرض البدايل', () => {
   const s = priceSpread([1, 6, 6, 7, 8, 9, 60], 'a|tab|1'); assert.equal(s.block, false); assert.ok(s.odd(1)); assert.ok(!s.odd(60)); assert.ok(s.odd(200)); assert.ok(!s.odd(null));
-  assert.equal(priceSpread([1, 10], 'a|tab|1').block, true, 'أقل من 4 أسعار'); assert.equal(priceSpread([1, 6, 7, 8, 90], 'a|inj-vial|1').block, true, 'حقن'); assert.equal(priceSpread([1, 7], 'a|tab|1').block, false);
+  assert.equal(priceSpread([1, 10], 'a|tab|1').block, true, 'أقل من 4 أسعار'); assert.equal(priceSpread([1, 6, 7, 8, 90], 'a|inj-vial|1mg/1ml').block, true, 'حقن بالمل من غير حجم'); assert.equal(priceSpread([1, 7], 'a|tab|1').block, false);
   const odd = marketItems.filter((m) => m.odd); assert.ok(odd.length > 5 && odd.length < 80, String(odd.length));
   for (const o of G.DB) if (o.odd) assert.ok(G.alts(o).length, o.ar);
   for (const o of G.DB) if (o.mk && o.mk.length) assert.ok(!o.mk.some((a) => a.odd || a.st || a.old || a.twin), o.ar);
