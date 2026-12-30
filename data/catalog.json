@@ -3472,7 +3472,7 @@
    "strength": "40MG",
    "category": "Proton Pump Inhibitor",
    "usage": "علاج قرحة المعدة وارتجاع المريء",
-   "price": 47,
+   "price": 47.5,
    "rx": false
   },
   {
@@ -26964,7 +26964,7 @@
    "strength": "5MG",
    "category": "Antihypertensive",
    "usage": "علاج ارتفاع ضغط الدم",
-   "price": 148,
+   "price": 148.5,
    "rx": false
   },
   {
@@ -37814,7 +37814,7 @@
    "strength": "50MG",
    "category": "Dopamine Agonist",
    "usage": "علاج مرض باركنسون",
-   "price": 47,
+   "price": 47.5,
    "rx": false
   },
   {
