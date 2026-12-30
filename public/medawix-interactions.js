@@ -80,15 +80,21 @@
   }
   function items() { return root.mwRxItems ? root.mwRxItems() : []; }
   function press(b) { who.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
-  function refresh() { var l = items(), wait = l.some(function (x) { return !x.ready; }); turn++; box.hidden = !l.length; btn.hidden = l.length < 2; out.replaceChildren(); whoOut.replaceChildren(); press(null); btn.disabled = wait; who.forEach(function (x) { x.disabled = wait; }); } // الروشتة اتغيرت ← النتيجة القديمة تتمسح
+  // 30/12/2026 إعادة اختيار نفس الزر ماتحييش رد قديم، حتى لو الرد خطأ. عدّاد مستقل عن فحص التداخلات.
+  var whoTurn = 0;
+  function refresh() { var l = items(), wait = l.some(function (x) { return !x.ready; }); turn++; whoTurn++; box.hidden = !l.length; btn.hidden = l.length < 2; out.replaceChildren(); whoOut.replaceChildren(); press(null); btn.disabled = wait; who.forEach(function (x) { x.disabled = wait; }); } // الروشتة اتغيرت ← النتيجة القديمة تتمسح
   btn.addEventListener('click', function () {
     var my = ++turn; btn.disabled = true; out.replaceChildren(el('p', 'بنفحص…', 'dg-note'));
     get('interactions').then(function (d) { if (my === turn) { draw(check(items(), d)); btn.disabled = false; } }, function () { if (my === turn) { out.replaceChildren(el('p', 'الفحص محتاج نت أول مرة. جرّب تاني.', 'dg-warning')); btn.disabled = false; } });
   });
   who.forEach(function (b) { b.addEventListener('click', function () {
+    var my = ++whoTurn;
     if (b.getAttribute('aria-pressed') === 'true') { press(null); whoOut.replaceChildren(); return; }
-    press(b); var w = b.getAttribute('data-who'), l = items(), on = function () { return b.getAttribute('aria-pressed') === 'true'; }; whoOut.replaceChildren(el('p', 'بنجيب كلام النشرات…', 'dg-note'));
-    get('pregnancy').then(function (d) { if (on()) drawWho(about(l, d, w), w); }, function () { if (on()) whoOut.replaceChildren(el('p', 'محتاج نت أول مرة. جرّب تاني.', 'dg-warning')); });
+    press(b);
+    var w = b.getAttribute('data-who');
+    function on() { return my === whoTurn && b.getAttribute('aria-pressed') === 'true'; }
+    whoOut.replaceChildren(el('p', 'بنجيب كلام النشرات…', 'dg-note'));
+    get('pregnancy').then(function (d) { if (on()) drawWho(about(items(), d, w), w); }, function () { if (on()) whoOut.replaceChildren(el('p', 'محتاج نت أول مرة. جرّب تاني.', 'dg-warning')); });
   }); });
   document.addEventListener('mw-rx', refresh); refresh();
 })(typeof window !== 'undefined' ? window : globalThis);
