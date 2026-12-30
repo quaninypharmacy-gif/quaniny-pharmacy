@@ -34,3 +34,8 @@ test('بخاخ الأنف مش بديل لبخاخ الصدر حتى لو مكت
   assert.match(mk('FLIXONASE 50 MCG/METERED NASAL SPRAY 120 DOSE', 'FLUTICASONE'), /\|nasal-spray\|/);
   assert.match(mk('FLIXOTIDE EVOHALER 50MCG/ACTUATION INHALER', 'FLUTICASONE'), /\|inhal-mdi\|/);
 });
+test('مراجعة الـ 16 صنف: المادة الحقيقية ظاهرة (مسكن أو مضاد حيوي ماكانش مكتوب)', () => {
+  const ing = (id) => by.get(id).active_ingredient;
+  for (const [id, re] of [[1181, /Ketoprofen/], [508, /Ibuprofen/], [143, /Ibuprofen/], [330, /Metronidazole \+ Tetracycline/], [1029, /Fluorometholone/], [876, /Methocarbamol/]]) assert.match(ing(id), re);
+  assert.doesNotMatch(ing(2934), /Melatonin/); assert.doesNotMatch(ing(1728), /Povidone/);
+});

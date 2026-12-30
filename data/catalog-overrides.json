@@ -1836,6 +1836,80 @@
    "name_en": "Lacritears Forte 15 mL eye drops",
    "name_ar": "لاكريتيرز فورت 15 مل قطرة عين",
    "strength": ""
+  },
+  "143": {
+   "active_ingredient": "Ibuprofen + Pseudoephedrine + Chlorpheniramine + Caffeine",
+   "strength": "200/60/3/25 mg"
+  },
+  "330": {
+   "active_ingredient": "Bismuth Subcitrate + Metronidazole + Tetracycline",
+   "strength": "140/125/125 mg"
+  },
+  "507": {
+   "active_ingredient": "Piracetam + Vincamine",
+   "strength": "400/20 mg"
+  },
+  "508": {
+   "active_ingredient": "Ibuprofen + Paracetamol + Caffeine",
+   "category": "Analgesic and Antipyretic",
+   "usage": "تسكين الألم وخفض الحرارة",
+   "strength": "400/500/65 mg"
+  },
+  "521": {
+   "active_ingredient": "Folic Acid + Vitamin B12",
+   "category": "Supplement",
+   "usage": "مكمل غذائي يساهم في التكوين الطبيعي لخلايا الدم الحمراء"
+  },
+  "669": {
+   "active_ingredient": "Vitamin D3 + Vitamin C"
+  },
+  "876": {
+   "active_ingredient": "Diclofenac Potassium + Methocarbamol",
+   "strength": "50/500 mg"
+  },
+  "1029": {
+   "active_ingredient": "Fluorometholone + Sodium Cromoglicate",
+   "category": "Corticosteroid + Mast Cell Stabilizer",
+   "usage": "علاج التهاب وحساسية العين حسب وصف الطبيب (يحتوي على كورتيزون)"
+  },
+  "1181": {
+   "active_ingredient": "Ketoprofen + Chlorzoxazone",
+   "category": "Muscle Relaxant and Analgesic",
+   "strength": "50/250 mg"
+  },
+  "1313": {
+   "active_ingredient": "Ginkgo biloba + Vitamin B1 + Vitamin B6 + Vitamin B12 + Glutamic Acid",
+   "category": "Supplement",
+   "usage": "مكمل غذائي يساهم في وظائف الجهاز العصبي والوظائف الإدراكية الطبيعية"
+  },
+  "1636": {
+   "active_ingredient": "Alpha Amylase"
+  },
+  "1728": {
+   "active_ingredient": "Malva Extract + Chlorhexidine Gluconate + Thymol + Menthol + Chlorocresol + Chamazulene",
+   "category": "Feminine Cleanser",
+   "usage": "غسول للعناية الشخصية النسائية"
+  },
+  "1729": {
+   "active_ingredient": "Malva Extract + Chlorhexidine Gluconate + Thymol + Menthol + Chlorocresol + Chamazulene",
+   "category": "Feminine Cleanser",
+   "usage": "غسول للعناية الشخصية النسائية"
+  },
+  "1848": {
+   "active_ingredient": "Mometasone + Miconazole + Gentamicin",
+   "category": "Topical Corticosteroid/Anti-infective",
+   "usage": "علاج التهابات الجلد المختلطة"
+  },
+  "1849": {
+   "active_ingredient": "Miconazole + Nystatin + Neomycin + Hydrocortisone"
+  },
+  "2081": {
+   "active_ingredient": "Palmitoylethanolamide + Vitamin B1 + Vitamin B6 + Vitamin B12"
+  },
+  "2934": {
+   "active_ingredient": "Vitamin B12 + Vitamin B6 + Folic Acid",
+   "category": "Multivitamin",
+   "usage": "مكمل غذائي لتعويض نقص فيتامين ب12 وفيتامين ب6 وحمض الفوليك"
   }
  }
 }
