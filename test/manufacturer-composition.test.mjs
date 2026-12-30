@@ -14,7 +14,7 @@ const render = async slug => {
 };
 
 test('manufacturer composition appears in product facts and schema, while preserving URL, pack and price', async () => {
-  for (const [slug, id, active, price, size] of [[chest,534,activeChest,65,'120 مل'],[joint,3462,activeJoint,380,'20 قرص']]) {
+  for (const [slug, id, active, price, size] of [[chest,534,activeChest,69,'120 مل'],[joint,3462,activeJoint,380,'20 قرص']]) {
     const it = getItem(slug);
     assert.equal(it.id, id);
     assert.equal(it.price, price);

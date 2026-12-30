@@ -7322,7 +7322,7 @@
    "strength": "120ML",
    "category": "Expectorant",
    "usage": "علاج الكحة وطارد للبلغم",
-   "price": 65,
+   "price": 69,
    "rx": false
   },
   {
@@ -25214,7 +25214,7 @@
    "strength": "",
    "category": "Multivitamin",
    "usage": "مكمل فيتامينات ومعادن",
-   "price": 120,
+   "price": 130,
    "rx": false
   },
   {
@@ -50708,7 +50708,7 @@
    "strength": "",
    "category": "Vitamin B Complex",
    "usage": "يستخدم لدعم صحة الجهاز العصبي وعلاج التهاب الأعصاب الطرفية ونقص فيتامينات ب المركبة.",
-   "price": 94,
+   "price": 100,
    "rx": false
   },
   {
