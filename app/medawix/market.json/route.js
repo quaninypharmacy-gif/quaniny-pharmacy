@@ -4,6 +4,7 @@ import { sorted, identOf } from '../../../lib/catalog/data.mjs';
 import { imgBase, marketImg } from '../../../lib/catalog/guide-images.mjs';
 import { MARKET, freshDate, groupNo, marketItems, oursFor, priceDate, source } from '../../../lib/catalog/market.mjs';
 import { sameItem } from '../../../lib/catalog/same-item.mjs';
+import { marketFamily } from '../../../lib/catalog/family.mjs';
 import reviewed from '../../../data/medawix-reviewed-images.json' with { type: 'json' };
 import images from '../../../data/guide-images.json' with { type: 'json' };
 import care from '../../../data/medawix-care.json' with { type: 'json' };
@@ -23,5 +24,5 @@ export function GET() {
   const extra = process.env.QUANINY_GUIDE_IMAGES === '0' ? null : { base: images.base, reviewed };
   const at2 = marketItems.flatMap((m, i) => (m.date === freshDate ? [i] : [])); // صفوف سعرها أحدث من تاريخ الملف
   // 27/12/2026 عناية بسعر الشركة العادي. منفصلة عن مصدر وتاريخ السوق وعن قائمة البيع.
-  return new Response(JSON.stringify({ date: priceDate, fresh: { date: freshDate, at: at2 }, source, img: imgBase, extra, same: marketItems.flatMap((m, i) => { const it = sameItem(m.en, m.price, m.status); return it ? [[i, at.get(it.id), identOf(it).key ? 0 : 1]] : []; }), rows, care }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
+  return new Response(JSON.stringify({ date: priceDate, fresh: { date: freshDate, at: at2 }, source, img: imgBase, extra, same: marketItems.flatMap((m, i) => { const it = sameItem(m.en, m.price, m.status); return it ? [[i, at.get(it.id), identOf(it).key ? 0 : 1]] : []; }), rows, fam: marketFamily, care }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
 }

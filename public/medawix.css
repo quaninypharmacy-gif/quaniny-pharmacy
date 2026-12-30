@@ -417,3 +417,6 @@
 .mw .mw-ddi-warn{border:2px solid #b45309}
 .mw .mw-ddi summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mw-teal);font-weight:700}
 .dg-lt .dg-x{white-space:nowrap;flex:none}
+/* 30/12/2026 نفس المادة بتركيز أو شكل تاني: منفصلة عن البدايل بخط وتحذير */
+.mw .mw-fam{margin-top:16px;border-top:1px solid var(--line,#ddd);padding-top:4px}
+.mw .mw-fam>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--purple-deep)}

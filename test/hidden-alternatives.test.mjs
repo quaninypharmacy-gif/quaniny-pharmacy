@@ -39,3 +39,32 @@ test('مراجعة الـ 16 صنف: المادة الحقيقية ظاهرة (�
   for (const [id, re] of [[1181, /Ketoprofen/], [508, /Ibuprofen/], [143, /Ibuprofen/], [330, /Metronidazole \+ Tetracycline/], [1029, /Fluorometholone/], [876, /Methocarbamol/]]) assert.match(ing(id), re);
   assert.doesNotMatch(ing(2934), /Melatonin/); assert.doesNotMatch(ing(1728), /Povidone/);
 });
+// 🆕 30/12/2026 المراجعة التانية («عدد البدايل قليله مش مريح»)
+test('تركيبة بتركيز واحد في السوق: البديل يظهر حتى لو الاسم مش كاتب التركيز', () => {
+  assert.equal(mk('COSOPT EYE DROPS 5 ML', 'DORZOLAMIDE+TIMOLOL'), mk('TWINZOL 20/5 MG/ML EYE DROPS 5 ML', 'TIMOLOL+DORZOLAMIDE'));
+  assert.equal(mk('TOBRADEX EYE DROPS 5 ML', 'TOBRAMYCIN+DEXAMETHASONE'), mk('X 0.3%/0.1% EYE DROPS 5 ML', 'TOBRAMYCIN+DEXAMETHASONE'));
+  assert.ok(mk('DAKTACORT CREAM 15 GM', 'MICONAZOLE+HYDROCORTISONE'));
+  assert.equal(mk('X EYE DROPS 5 ML', 'DORZOLAMIDE+LATANOPROST'), null); // مش في القايمة
+  assert.equal(mk('X 1% CREAM 15 GM (5%)', 'LIDOCAINE+PRILOCAINE'), null); // رقم غير المعروف = تناقض
+  assert.equal(mk('X PLUS 20 TAB', 'PARACETAMOL+CAFFEINE'), null); // ليها أكتر من تركيز
+});
+test('وحدات وأشكال كانت بتضيع: MIU، I.U.، وحدة بعد كل رقم، ومحاليل بحجمها', async () => {
+  const { cleanName } = await import('../lib/catalog/market-clean.mjs'), c = (en, ing) => mk(cleanName(en), ing);
+  assert.equal(c('ROVAC 3 M.I.U. 10 F.C.TAB.', 'SPIRAMYCIN'), 'spiramycin|tab|3000000iu');
+  assert.equal(c('BERIATE P 250I.U. VIAL', 'BLOOD-COAGULATION FACTOR VIII'), 'blood-coagulation factor viii|inj-vial|250iu');
+  assert.equal(c('CLIDIASPASM 5MG/2.5MG 30 F.C. TABS.', 'CHLORDIAZEPOXIDE+CLIDINIUM BROMIDE'), 'chlordiazepoxide+clidinium|tab|2500mcg+5000mcg');
+  const g = (n) => c(n, 'GLUCOSE (DEXTROSE)');
+  assert.equal(g('GLUCOSE 5% (OTSUKA) I.V. INF. 500 ML (RUBBER CAP)'), g('DEXTROSE 5% (ALLMED) I.V. INF. 500 ML'));
+  assert.notEqual(g('GLUCOSE 5% (OTSUKA) I.V. INF. 500 ML'), g('GLUCOSE 5% (OTSUKA) I.V. INF. 250 ML'));
+  assert.ok(!/%/.test(c('ZOCILLIN 2 GM / 0.25 GM VIAL', 'PIPERACILLIN+TAZOBACTAM') || '')); // كانت بتتقري 800%
+  assert.doesNotMatch(c('DELESTRA RECTAL OINT. 30 GM', 'POLICRESULEN+CINCHOCAINE') || '', /\|supp/);
+});
+test('«نفس المادة بتركيز أو شكل تاني» منفصلة عن البدايل ومابتكررهاش', async () => {
+  const { readFileSync } = await import('node:fs'), m = { exports: {} };
+  new Function('module', readFileSync(new URL('../public/drug-guide.js', import.meta.url), 'utf8'))(m); const { familyOf } = m.exports;
+  const d = { i: 0, en: 'A 500 mg 20 tab' }, alt = { i: 1, en: 'B 500 mg 20 tab' }, syr = { i: 2, en: 'C 250 mg/5 mL syrup' }, tab = { i: 3, en: 'Z 1 g 10 tab' }, off = { i: 4, en: 'D 1 g 10 tab', st: 3 }, old = { i: 5, en: 'E 1 g 10 tab', old: true };
+  assert.deepEqual(familyOf(d, [d, alt, syr, tab, off, old], [alt]).map((x) => x.i), [3, 2]); // نفس الشكل الأول، والملغي والقديم لأ
+  const F = await import('../lib/catalog/family.mjs'), { extras } = await import('../lib/catalog/extra.mjs');
+  assert.equal(F.oursFamily(by.get(nm(/^Cataflam 50 mg 20 tab/))) >= 0, true);
+  assert.ok(!extras.some((x) => x.byBrand && x.ingredient)); // المواد المتكمّلة مابتفتحش صفحات على quaniny.com
+});

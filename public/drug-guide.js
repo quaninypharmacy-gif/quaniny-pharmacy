@@ -36,7 +36,15 @@
     if(!cents)return null;
     return {boxes:boxes, spare:boxes*d.n-need, total:boxes*cents, each:cents/d.n};
   }
-  var calc = { quote:quote, boxesOf: boxesOf, costOf: costOf, inStrips: inStrips, best: best, altsOf: altsOf };
+  // 🆕 30/12/2026 نفس المادة بتركيز أو شكل تاني: مش بديل، فبيتعرض لوحده. نفس شكل الصنف المفتوح الأول
+  var KIND = [/\b(eye|ophth\w*|ear|otic|nasal)\b/i, /\b(cream|oint\w*|gel|lotion|spray|patch\w*|topical|top)\b/i, /\b(supp\w*|ovules?|vag\w*)\b/i, /\b(amps?|ampoules?|vials?|inj\w*|syringes?|pen|cartridges?|inf|infusion)\b/i, /\b(syrup|syr|syp|susp\w*|drops?|dps|oral sol\w*)\b/i, /\b(sach\w*|eff\w*)\b/i, /(tab|cap|caplet|lozenge|softgel)/i];
+  function kind(d) { var s = d.en || d.ar; for (var i = 0; i < KIND.length; i++) if (KIND[i].test(s)) return i; return -1; }
+  function familyOf(d, list, alts) {
+    var skip = {}, k = kind(d), name = function (x) { return String(x.en || x.ar).toLowerCase(); }; alts.forEach(function (a) { skip[a.i] = 1; });
+    return (list || []).filter(function (x) { return x !== d && x !== d.twin && !skip[x.i] && !x.st && !x.old && !x.odd && !x.twin; })
+      .sort(function (a, b) { return (kind(b) === k) - (kind(a) === k) || (name(a) < name(b) ? -1 : 1); });
+  }
+  var calc = { quote:quote, boxesOf: boxesOf, costOf: costOf, inStrips: inStrips, best: best, altsOf: altsOf, familyOf: familyOf };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calc; return; }
   root.MedawixCalc = calc;
   if (!root.document) return;
@@ -44,7 +52,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = $('dgq'), res = $('dgres'), panel = $('dgitem'), rx = $('dgrx'), fav = $('dgfav'), note = $('dgnote');
   if (!q) return;
-  var DB = null, loading = null, MK = null, ourDate = '', mkDate = '', mkDate2 = '', cur = -1, lines = root.mwRx.read(), showAll = false, at = {};
+  var DB = null, loading = null, MK = null, ourDate = '', mkDate = '', mkDate2 = '', cur = -1, lines = root.mwRx.read(), showAll = false, showFam = false, at = {};
   var ST = ['', 'غير متوفر فى السوق', 'لسه مانزلش السوق', 'ملغي', 'مستورد غير مسجل فى مصر']; // حالة صنف السوق، من الملف
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var currency = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
@@ -65,7 +73,7 @@
     return loading || (loading = fetch('/medawix/data.json').then(function (r) { if (!r.ok) throw 0; var h = r.headers; root.mwSet = h && h.get('x-mw-set') || ''; root.mwData = h && h.get('x-mw-data') || ''; return r.json(); }).then(function (j) {
       ourDate = dmy(j.date);
       var ours = j.rows.map(function (r, i) {
-        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', strips: r[12] || 0, use: j.uses[r[8]] || '', ai: r[9] };
+        return { i: i, slug: r[0], ar: r[1] || r[2], en: r[2], ing: r[3], price: r[4], n: r[5], unit: r[6], sensitive: !!(r[7] & 1), rx: !!(r[7] & 2), care: !!(r[7] & 4), st: 0, cid: 'm' + r[10], img: r[11] || '', strips: r[12] || 0, use: j.uses[r[8]] || '', ai: r[9], fam: j.fam ? j.fam[i] : -1 };
       });
       ours.forEach(function (d) { d.alts = d.ai.map(function (k) { return ours[k]; }); d.mk = []; });
       return new Promise(function (ok) { (function part(k) { // التجهيز على دفعات عشان الكتابة ماتهنجش
@@ -117,7 +125,7 @@
       var base = DB.length, sup = name !== 'market', touched = {}, all = [];
       if (sup) mkDate2 = dmy(j.date); else mkDate = dmy(j.date);
       // 26/12/2026 نفس العلبة موجودة فى الكتالوج الأول باسم تاني: بتظهر مرة واحدة، والبحث والمفضلة القديمة بيوصلوا لها
-      var twin = {}, join = {}; (j.same || []).forEach(function (p) { twin[p[0]] = p[1]; join[p[0]] = p[2]; }); // p[2]: صنفنا مالوش مجموعة، فبياخد مجموعة توأمه
+      var twin = {}, joins = {}; (j.same || []).forEach(function (p) { twin[p[0]] = p[1]; joins[p[0]] = p[2]; }); // p[2]: صنفنا مالوش مجموعة، فبياخد مجموعة توأمه
       var fresh = {}, freshDay = j.fresh ? dmy(j.fresh.date) : ''; // 25/12/2026 أصناف سعرها أحدث من تاريخ الملف
       if (j.fresh) j.fresh.at.forEach(function (n) { fresh[n] = 1; });
       var one = function (r, k) {
@@ -130,8 +138,9 @@
         }
         d.odd = !!(r[6] & 8); // 26/12/2026 سعره بعيد عن المجموعة: بيعرض البدايل ومابيتعرضش كبديل
         if (twin[k] != null) d.twin = DB[twin[k]];
+        d.fam = j.fam && !r[11] ? j.fam[k] : -1;
         if (r[7] >= 0 && !d.st && !d.old && !d.odd) {
-          if (d.twin) { if (join[k]) { (by[r[7]] = by[r[7]] || []).push(d.twin); touched[r[7]] = 1; } all.push(d); return; }
+          if (d.twin) { if (joins[k]) { (by[r[7]] = by[r[7]] || []).push(d.twin); touched[r[7]] = 1; } all.push(d); return; }
           (by[r[7]] = by[r[7]] || []).push(d); touched[r[7]] = 1; }
         all.push(d);
       }, put = function (d) {
@@ -417,12 +426,21 @@
         (fresh.length ? '<h4 class="dg-sub">أسعار محدّثة</h4>' + rows(fresh) : '') +
         (old.length ? '<h4 class="dg-sub">أسعار تقريبية</h4><p class="dg-note">السعر فى السوق دلوقتي ممكن يكون أعلى. اعتمد على المطبوع على العلبة.</p>' + rows(old) : '') +
         (hidden > 0 ? '<button type="button" class="btn btn-outline" data-more>اعرض الـ ' + alts.length + ' بديل</button>' : '')
-        : d.care || MK === 'partial' ? '' : MK === 'loading' ? '<p class="dg-note">بنجهّز البدايل…</p>' : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. اسأل الصيدلي أو الدكتور.</p>');
+        : d.care || MK === 'partial' ? '' : MK === 'loading' ? '<p class="dg-note">بنجهّز البدايل…</p>' : '<p class="dg-note">مفيش بديل مؤكد فى الدليل للصنف ده. اسأل الصيدلي أو الدكتور.</p>') +
+      (d.care || !(d.fam >= 0) ? '' : family(d, familyOf(d, DB.filter(function (x) { return x.fam === d.fam; }), alts), !alts.length));
     restore();
+  }
+  function family(d, list, open) { // من غير «أرخص/أغلى»: تركيز مختلف مابيتقارنش بالسعر
+    if (!list.length) return '';
+    var cut = showFam ? list : list.slice(0, 10);
+    return '<details class="mw-fam"' + (open || showFam ? ' open' : '') + '><summary>نفس المادة بتركيز أو شكل تاني (' + list.length + ')</summary>' +
+      '<p class="dg-warn">دول مش بدايل مباشرة: التركيز أو الشكل مختلف، أو مش مكتوب فى بياناتنا. راجع العلبة والجرعة قبل أي تبديل.</p>' +
+      '<ul class="dg-alts">' + cut.map(function (a) { return altRow({}, a); }).join('') + '</ul>' +
+      (list.length > cut.length ? '<button type="button" class="btn btn-outline" data-fam>اعرض الـ ' + list.length + ' صنف</button>' : '') + '</details>';
   }
   function jump() { return lines.length ? '<a href="/calculator">افتح روشتتي (' + lines.length + ')</a>' : ''; }
   function pick(i, quiet) { cur = i; if (window.track) track('guide_item', { source: DB[i].sup ? 'distributor' : DB[i].market ? 'market' : 'ours', photo: DB[i].img ? 1 : 0 }); // العدد والنوع بس، من غير اسم الصنف
-     showAll = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); panel.scrollIntoView({ block: 'start' }); } }
+     showAll = showFam = false; res.innerHTML = ''; q.value = ''; draw(); if (!quiet) { var h = $('dgname'); h.focus({ preventScroll: true }); panel.scrollIntoView({ block: 'start' }); } }
 
   // 25/12/2026 حالة البحث في ذاكرة التبويب فقط. السجل بيحفظ رقم ترتيب محلي.
   var nav = [], currentStep = -1;
@@ -581,6 +599,10 @@
       if (rx && rx.contains(b)) startRx(); else if (panel.contains(b)) drawAlternatives(); else runSearch();
     }
     else if (g('data-find') != null || b.id === 'mw-find') runSearch();
+    else if (g('data-fam') != null) {
+      showFam = true; drawAlternatives();
+      var extra = panel.querySelectorAll('.mw-fam .dg-name')[10]; if (extra) extra.focus();
+    }
     else if (g('data-more') != null) {
       var visible = Array.from(panel.querySelectorAll('.dg-name')).map(function (el) { return el.dataset.pick; });
       showAll = true; drawAlternatives();

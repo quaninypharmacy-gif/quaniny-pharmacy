@@ -3,6 +3,7 @@
 // صف: [slug, اسم عربي, اسم إنجليزي, المادة, السعر, عدد الوحدات, الوحدة, علامات (1 حساس · 2 بروشتة · 4 عناية), رقم الاستخدام, أرقام صفوف البدائل, رقم الصنف للسلة, رابط الصورة أو 0، عدد الشرايط أو 0]
 import { sorted, alternativesOf, identOf, meta } from '../../../lib/catalog/data.mjs';
 import { ourImg } from '../../../lib/catalog/guide-images.mjs';
+import { oursFamily } from '../../../lib/catalog/family.mjs';
 import strips from '../../../data/strips.json' with { type: 'json' };
 
 export const dynamic = 'force-static';
@@ -17,5 +18,5 @@ export function GET() {
     return [it.slug, it.name_ar, it.name_en, it.active_ingredient || '', it.price, d.pack ? d.pack.n : 0, d.pack ? d.pack.unit : '',
       (d.sensitive ? 1 : 0) | (it.rx ? 2 : 0) | (it.type === 'drug' ? 0 : 4), use(it.usage), alternativesOf(it, 40).map((a) => at.get(a.id)), it.id, ourImg(it), stripsOf(it, d)];
   });
-  return new Response(JSON.stringify({ date: meta.price_updated_at, uses, rows }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
+  return new Response(JSON.stringify({ date: meta.price_updated_at, uses, rows, fam: drugs.map(oursFamily) }), { headers: { 'content-type': 'application/json; charset=utf-8', 'x-robots-tag': 'noindex' } });
 }

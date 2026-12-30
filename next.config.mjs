@@ -51,6 +51,8 @@ export default {
       { source: '/products.html', destination: '/products', permanent: true },
       { source: '/product.html', destination: '/products', permanent: true },
       { source: '/product', destination: '/products', permanent: true },
+      // 30/12/2026 نفس العلبة كانت بصفحتين (قايمة الموزع وكتالوجنا) لحد ما الحجم اتصلح 5 مل
+      { source: '/products/epicrom-plus-eye-susp-drop-5-ml', destination: '/products/epicrom-plus-4-pct-10ml-eye-drops', permanent: true },
       { source: '/medicine', destination: '/products', permanent: true },
       { source: '/medicine/:path*', destination: '/products/:path*', permanent: true },
       // 🆕 24/12/2026 الدليل بقى Medawix. :path* عشان صفحة قديمة مفتوحة تفضل تجيب ملفات البيانات.
