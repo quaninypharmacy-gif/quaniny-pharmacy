@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 process.env.TG_BOT_TOKEN='test'; process.env.TG_CHAT_ID='test';
 process.env.SUPABASE_URL='https://db.invalid'; process.env.SUPABASE_SERVICE_KEY='test';
+let storageDown=false;
 const db = new Map();
 let sends = 0, failure = false;
 globalThis.fetch = async (url, options) => {
@@ -16,6 +17,7 @@ globalThis.fetch = async (url, options) => {
       const row = db.get(u.searchParams.get('order_no').slice(3));
       return { ok: true, json: async () => row ? [row] : [] };
     }
+    if(storageDown)return {ok:false,status:503};
     const row = JSON.parse(options.body);
     if (db.has(row.order_no)) return { status: 409, ok: false };
     db.set(row.order_no, row);
@@ -60,4 +62,18 @@ test('فشل إشعار طلب محفوظ يرجع إيصال مع طلب الا
   const replay=await order({...body,retry:true});
   assert.equal(replay.data.orderNo,res.data.orderNo);assert.ok(replay.data.replay);
   assert.equal(db.size,before+1);
+});
+
+test('Q01 manual review, then same receipt on recovery and replay',async()=>{
+ const b=payload(),n=db.size;storageDown=true;
+ const r=await order(b);storageDown=false;
+ assert.equal(r.code,202);assert.equal(r.data.ok,false);assert(r.data.manualReview&&r.data.contactRequired);assert.equal(db.size,n);
+ const saved=await order({...b,retry:true}), replay=await order({...b,retry:true});
+ assert.equal(r.data.orderNo,saved.data.orderNo);assert.equal(saved.data.orderNo,replay.data.orderNo);
+ assert(replay.data.replay);assert.equal(db.size,n+1);
+});
+test('Q01 both channels fail: do not display successful receipt',async()=>{
+ const b=payload(),n=db.size;storageDown=true;failure=true;
+ const r=await order(b);failure=storageDown=false;
+ assert.equal(r.code,502);assert(!r.data.ok);assert(r.data.orderNo);assert.equal(db.size,n);
 });

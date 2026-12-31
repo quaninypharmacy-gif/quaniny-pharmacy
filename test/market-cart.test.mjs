@@ -19,7 +19,7 @@ test('رقم السلة لصنف السوق مابيتكررش، ونفس الس
 test('طلب صنف سوق: السعر من الملف مش من المتصفح، والصيدلي بيتنبّه إنه تقريبي', async () => {
   sent = []; const m = market.find((r) => r[0] === 'MOXEN 15 MG 20 TABS.');
   const r = await call([{ id: marketId(m[0]), name: 'أي اسم', qty: 2, price: 1 }]);
-  assert.equal(r.code, 200); assert.equal(r.out.total, m[4] * 2); assert.equal(r.out.estimated, true);
+  assert.equal(r.code, 202); assert.equal(r.out.manualReview, true); assert.equal(r.out.ok, false); assert.equal(r.out.total, m[4] * 2); assert.equal(r.out.estimated, true);
   assert.match(sent[0], /MOXEN 15 MG 20 TABS\. \(سوق: أكّد السعر والتوفر\)/); assert.match(sent[0], /فيه 1 صنف من باقي السوق/);
 });
 test('أدوية الجدول والمخدرات مابتتطلبش من السلة حتى بطلب مباشر', async () => {
