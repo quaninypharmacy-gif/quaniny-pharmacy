@@ -7,6 +7,7 @@ import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/con
 import { extras, getExtra } from '../../../lib/catalog/extra.mjs';
 import { extraPage } from '../../../lib/catalog/extra-page.mjs';
 import { videoBlock, videoLd } from '../../../lib/catalog/video.mjs';
+import { descriptionOf } from '../../../lib/catalog/descriptions.mjs';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -58,6 +59,11 @@ export async function GET(_req, { params }) {
     ...guidesOf(it).map((g) => `<a href="/guides/${g.slug}">${esc(g.link_text || g.name)}</a>`),
     ...comparisonsOf(it).map((c) => `<a href="/compare/${c.slug}">${esc(c.link_text || c.name)}</a>`),
   ];
+  // 🆕 31/12/2026 الوصف الأطول (lib/catalog/descriptions.mjs) تحت سطر الاستخدام — مفيش جرعات.
+  const desc = descriptionOf(it.slug);
+  const about = desc ? `<div class="med-about">${desc.draft ? '<p class="med-draft">مسودة وصف — مستنية مراجعة الصيدلي، ومش ظاهرة على الموقع الحقيقي.</p>' : ''}
+<h2 class="med-h2">عن ${esc(nameAr)}</h2>${desc.about.map((p) => `<p>${esc(p)}</p>`).join('')}
+${desc.notes.length ? `<h3>قبل ما تستخدمه</h3><ul>${desc.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>` : '';
   const learn = links.length ? `<p class="learn-more">اعرف أكتر: ${links.join(' · ')}</p>` : '';
 
   const rows = [
@@ -75,6 +81,7 @@ export async function GET(_req, { params }) {
 ${vids.map((v) => videoBlock(v)).join('')}
 ${it.usage ? `<p class="med-usage">${esc(it.usage)}</p>` : ''}
 ${rows.length ? `<dl class="med-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+${about}
 ${learn}
 <div class="disclaimer">${DISCLAIMER}</div>
 </div>
@@ -95,7 +102,7 @@ ${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنف
     '@context': 'https://schema.org',
     '@type': isDrug ? ['Product', 'Drug'] : 'Product',
     name: it.name_en, alternateName: it.name_ar || undefined,
-    description: it.usage || undefined, category: it.category || undefined, url: `${SITE}/products/${it.slug}`,
+    description: (desc ? desc.about.join(' ') : it.usage) || undefined, category: it.category || undefined, url: `${SITE}/products/${it.slug}`,
     ...(isDrug && it.active_ingredient ? { activeIngredient: it.active_ingredient, nonProprietaryName: it.active_ingredient } : {}),
     ...(isDrug && it.form ? { dosageForm: it.form } : {}),
     ...(imgOf(it) ? { image: [imgOf(it).l] } : {}),

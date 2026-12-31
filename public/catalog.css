@@ -180,3 +180,10 @@
 .dg .btn.added{background:var(--green)}.dg-out{align-self:center;font-weight:700;color:var(--danger)}
 .dg-link{text-align:center;margin:0 0 var(--s5)}.dg-link a{display:inline-flex;align-items:center;min-height:44px}
 .dg-st{font-style:normal;font-weight:700;color:#9a3412}
+/* 31/12/2026 الوصف الأطول لصفحة الصنف (data/descriptions.json) — نفس التوكنز، من غير ألوان جديدة */
+.med-about{margin:var(--s5) 0}
+.med-about p{line-height:1.9}
+.med-about h3{font-size:var(--fs-md);margin:var(--s4) 0 var(--s2)}
+.med-about ul{margin:0;padding-inline-start:1.2em;line-height:1.9}
+.med-about li+li{margin-top:var(--s2)}
+.med-draft{padding:var(--s2) var(--s3);background:#fff4d6;color:#6b4a00;border:1px solid #f0d58a;border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:700}
