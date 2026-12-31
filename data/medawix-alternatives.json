@@ -103,6 +103,26 @@
   {"slug": "eraloner-25-tab", "id": 1051, "name": "إيرالونر 25 مجم", "en": "Eraloner 25 mg", "note": "c"},
   {"slug": "dolphin-25-supp", "id": 910, "name": "دولفين 25 مجم", "en": "Dolphin 25 mg"},
   {"slug": "mebo-ointment", "id": 1764, "name": "ميبو", "en": "Mebo 0.25%"},
-  {"slug": "flopadex-8-cap", "id": 1187, "name": "فلوبادكس 8 مجم", "en": "Flopadex 8 mg"}
+  {"slug": "flopadex-8-cap", "id": 1187, "name": "فلوبادكس 8 مجم", "en": "Flopadex 8 mg"},
+  {"slug": "cataflam-50-tab", "id": 455, "name": "كتافلام 50 مجم", "en": "Cataflam 50 mg"},
+  {"slug": "panadol-extra-tab", "id": 2140, "name": "بانادول إكسترا", "en": "Panadol Extra 500/65 mg"},
+  {"slug": "kenacomb-cream", "id": 1532, "name": "كيناكومب", "en": "Kenacomb", "note": "d"},
+  {"slug": "dermofix-cream", "id": 4123, "name": "ديرموفيكس", "en": "Dermofix 2%"},
+  {"slug": "betadine-antiseptic-solution", "id": 288, "name": "بيتادين مطهر 10%", "en": "Betadine 10%"},
+  {"slug": "tobradex-eye-drops", "id": 2683, "name": "توبراديكس", "en": "Tobradex", "note": "d"},
+  {"slug": "diprosalic-ointment", "id": 881, "name": "ديبروساليك", "en": "Diprosalic", "note": "d"},
+  {"slug": "muco-syrup", "id": 1879, "name": "ميوكو شراب 15 مجم/5 مل", "en": "Muco 15 mg/5 mL"},
+  {"slug": "telfast-180-tab", "id": 2647, "name": "تلفاست 180 مجم", "en": "Telfast 180 mg"},
+  {"slug": "aspirin-protect-100-tab", "id": 183, "name": "أسبرين بروتكت 100 مجم", "en": "Aspirin Protect 100 mg", "note": "b"},
+  {"slug": "risperdal-2-tab", "id": 2362, "name": "ريسبيردال 2 مجم", "en": "Risperdal 2 mg", "note": "c"},
+  {"slug": "lustral-50-tab", "id": 1714, "name": "لوسترال 50 مجم", "en": "Lustral 50 mg", "note": "c"},
+  {"slug": "nebilet-5-tab", "id": 3209, "name": "نيبيليت 5 مجم", "en": "Nebilet 5 mg", "note": "c"},
+  {"slug": "tamiflu-75-cap", "id": 4473, "name": "تاميفلو 75 مجم", "en": "Tamiflu 75 mg", "note": "d"},
+  {"slug": "xolamol-eye-drops", "id": 2943, "name": "زولامول", "en": "Xolamol", "note": "c"},
+  {"slug": "cymbatex-60-cap", "id": 724, "name": "سيمباتكس 60 مجم", "en": "Cymbatex 60 mg", "note": "c"},
+  {"slug": "otrivin-adult-nasal-drops", "id": 2127, "name": "أوتريفين للكبار 0.1%", "en": "Otrivin 0.1%"},
+  {"slug": "examide-10-tab", "id": 1088, "name": "إكزاميد 10 مجم", "en": "Examide 10 mg", "note": "c"},
+  {"slug": "hyfresh-eye-drops", "id": 1435, "name": "هاي فريش 0.2%", "en": "Hyfresh 0.2%"},
+  {"slug": "bepra-20-tab", "id": 3160, "name": "بيبرا 20 مجم", "en": "Bepra 20 mg"}
  ]
 }
