@@ -5,7 +5,7 @@
 import { getGuide, guides, guideVideos, isDraft, relatedOf } from '../../../lib/catalog/content.mjs';
 import { getIngredient } from '../../../lib/catalog/data.mjs';
 import { page, htmlResponse, esc, card, breadcrumb, ORG, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
-import { videoBlock, videoLd, DRAFT_BANNER } from '../../../lib/catalog/video.mjs';
+import { videoBlock, videoLd, thumbsOf, DRAFT_BANNER } from '../../../lib/catalog/video.mjs';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -43,13 +43,14 @@ ${cta}
 <div class="disclaimer">${DISCLAIMER}</div>
 </div></section>`;
 
+  const pics = vids.length ? thumbsOf(vids[0]) : []; // 31/12/2026 صورة للـ Article ولمعاينة المشاركة بدل اللوجو
   const article = {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: g.name, description: g.description, url: SITE + path, inLanguage: 'ar',
-    author: ORG, publisher: ORG, ...(g.updated ? { dateModified: g.updated, datePublished: g.published || g.updated } : {}),
+    author: ORG, publisher: ORG, ...(pics.length ? { image: pics } : {}), ...(g.updated ? { dateModified: g.updated, datePublished: g.published || g.updated } : {}),
     ...(g.keywords && g.keywords.length ? { keywords: g.keywords.join(', ') } : {}),
     ...(g.about ? { about: { '@type': 'Thing', name: g.about } } : {}),
   };
-  return htmlResponse(page({ path, active: sec.href, title: g.title, description: g.description, robots: draft ? 'noindex,nofollow' : 'index,follow', body,
+  return htmlResponse(page({ path, active: sec.href, title: g.title, description: g.description, image: pics[0], imageSize: null, robots: draft ? 'noindex,nofollow' : 'index,follow', body,
     jsonld: [article, breadcrumb([['الرئيسية', '/'], [sec.name, sec.href], ...(inLib ? [['المكتبة', '/guides']] : []), [g.name, path]]), ...vids.map((v) => videoLd(v, path))] }));
 }

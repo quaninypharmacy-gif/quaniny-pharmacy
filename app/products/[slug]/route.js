@@ -7,6 +7,7 @@ import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/con
 import { extras, getExtra } from '../../../lib/catalog/extra.mjs';
 import { extraPage } from '../../../lib/catalog/extra-page.mjs';
 import { videoBlock, videoLd } from '../../../lib/catalog/video.mjs';
+import { relatedCare } from '../../../lib/catalog/related.mjs';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -18,6 +19,13 @@ const formAr = (f) => FORM_AR[String(f || '').toLowerCase().replace(/[^a-z]/g, '
 
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
+
+// 31/12/2026 العنوان الطويل كان بيتقص من الآخر، فاسم الصيدلية كان بيضيع من 1058 صفحة. دلوقتي المادة هي اللي بتتقص، والاسمين كاملين.
+const BRAND = ' | صيدلية كوانيني';
+const titleOf = (name, ingredient) => {
+  const room = 70 - BRAND.length - name.length - 3;
+  return name + (ingredient && (ingredient.length <= room || room >= 12) ? ` — ${cut(ingredient, room)}` : '') + BRAND;
+};
 
 // عناوين الأصناف بكلام البحث: الاسم التجاري عربي كامل + الإنجليزي المختصر + «السعر» (تجربة ١٠ أصناف بموافقة الصيدلي ٢٣/١١ قبل التعميم).
 // جوجل مالهاش حد بعدد الحروف — القص بيحصل في العرض على قد الجهاز، فبنخلي هوية الصنف (الاسم الكامل) في الأول واسم الصيدلية في الآخر.
@@ -34,6 +42,7 @@ export async function GET(_req, { params }) {
   if (!it) return new Response('Not found', { status: 404 });
   const ing = ingredientOf(it);
   const alts = alternativesOf(it);
+  const related = relatedCare(it);
   const nameAr = it.name_ar || it.name_en;
   const isDrug = it.type === 'drug';
 
@@ -48,7 +57,7 @@ export async function GET(_req, { params }) {
   const metaOverride = META_OVERRIDES[it.slug];
   const title = metaOverride ? metaOverride.title : TITLE_PILOT.has(it.slug)
     ? `${nameAr} (${shortEnName(it.name_en)}) — السعر | صيدلية كوانيني`
-    : cut(isDrug && it.active_ingredient ? `${nameAr} — ${it.active_ingredient} | صيدلية كوانيني` : `${nameAr} | صيدلية كوانيني`, 70);
+    : titleOf(nameAr, isDrug && it.active_ingredient);
   const description = metaOverride ? metaOverride.description(it) : cut(`${it.usage ? it.usage + ' ' : ''}${nameAr} (${it.name_en}) بسعر ${price(it.price)} من صيدلية كوانيني — توصيل في شبين القناطر والقليوبية.`, 158);
 
   // 🆕 27/11/2026 فيديو الصنف فوق الوصف (على الموبايل بيبقى تحت السعر وزرار السلة — .med-buy order:-1)،
@@ -88,7 +97,7 @@ ${it.rx ? '<p class="med-note">الصنف ده بيتصرف بروشتة — ص�
 <a class="text-link" href="https://wa.me/201036181518?text=${encodeURIComponent('عايز أسأل عن ' + it.name_en)}" target="_blank" rel="noopener">اسأل الصيدلي على واتساب</a>
 </aside>
 </div></section>
-${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنفس المادة والتركيز والشكل</h2><p class="med-alt-note">${identOf(it).sensitive ? 'الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.' : 'اسأل الصيدلي أو الدكتور قبل التبديل.'}</p><div class="prod-grid med-grid">${alts.map(card).join('')}</div></div></section>` : ''}`;
+${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنفس المادة والتركيز والشكل</h2><p class="med-alt-note">${identOf(it).sensitive ? 'الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.' : 'اسأل الصيدلي أو الدكتور قبل التبديل.'}</p><div class="prod-grid med-grid">${alts.map(card).join('')}</div></div></section>` : ''}${related.length ? `<section><div class="wrap"><h2 class="med-h2">منتجات تانية من نفس القسم</h2><div class="prod-grid med-grid">${related.map(card).join('')}</div></div></section>` : ''}`;
 
   const offer = { '@type': 'Offer', price: String(it.price), priceCurrency: 'EGP', url: `${SITE}/products/${it.slug}`, seller: ORG, priceValidUntil: undefined };
   const product = {
