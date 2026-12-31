@@ -27,7 +27,7 @@ test('العناية من غير مادة فعالة: المتراجع بس، و
     else if (!/^(Corega|Victadint)|cream|shampoo|mask/i.test(x.en)) assert.doesNotMatch(x.en, /\b(tabs?|tablets?|caps?|capsules?|syrup|infusion|softgels?|sachets?)\b|aprovel|propofol|voluven|juvederm|aptamil|bebelac|s-26|\bnan \d/i, x.en); }
   for (const x of c) assert.doesNotMatch(x.en, /\bpills\b|hiro|gratitude/i, x.en); // ترجمة المورد الغلط (8 pills = 8 حبوب)
   assert.equal(c.filter((x) => foods.has(String(x.code))).length, foods.size);
-  const h = extraPage(c[0]); assert.doesNotMatch(h.replace(/<script[\s\S]*?<\/script>/g, ''), /المكونات|undefined|>null/); assert.match(h, /السعر والصورة/);
+  const h = extraPage(c[0]); assert.doesNotMatch(h.replace(/<script[\s\S]*?<\/script>/g, ''), /المكونات|undefined|>null/); assert.match(h, /<title>[^<]*السعر حوالي [\d.,]+ جنيه/);
   for (const n of ['APROVEL 300MG 28 TAB.', 'PROPOFOL 2% MCT 50 ML']) assert.ok(rest.some((m) => m.en === n), n);
 });
 // 25/12/2026 قرار الصيدلي: من غير صورة برضه، المرحلة 1 = موجود عند مورد

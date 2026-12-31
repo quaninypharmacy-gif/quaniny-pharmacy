@@ -242,6 +242,7 @@ function chrome(active) {
           '<a href="/products">المنتجات</a>' +
           '<a href="/branches">فروعنا</a>' +
           '<a href="/ask">اسأل الصيدلي</a>' +
+          '<a href="/guides">مكتبة الصيدلي</a>' +
           '<a href="/about">عن كوانيني</a>' +
           '<a href="/privacy">سياسة الخصوصية</a>' +
         '</nav>' +

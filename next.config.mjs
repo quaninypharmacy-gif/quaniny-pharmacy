@@ -1,7 +1,7 @@
 // صفحات الموقع القديمة فاضلة HTML زي ما هي جوه public/ (نفس البايتات اللي كانت بتتنشر)،
 // والـ config ده بيدّيها نفس الروابط اللي كان Vercel بيدّيها بـ cleanUrls — من غير .html.
 // الروابط مفهرسة في جوجل وBing: أي رابط يتغير = ترتيب ضاع (quaniny-nextjs-migration، بند 1).
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const PUBLIC = join(process.cwd(), 'public');
@@ -15,6 +15,7 @@ function htmlFiles(dir) {
 }
 
 // '/index.html' → '/' · '/insurance/index.html' → '/insurance' · '/delivery.html' → '/delivery'
+const mergedIngredients = JSON.parse(readFileSync(join(process.cwd(), 'data', 'ingredient-redirects.json'), 'utf8'));
 const cleanOf = (file) => file.replace(/\/index\.html$/, '') .replace(/\.html$/, '') || '/';
 const pages = htmlFiles(PUBLIC).map((file) => ({ file, clean: cleanOf(file) }));
 
@@ -53,6 +54,8 @@ export default {
       { source: '/product', destination: '/products', permanent: true },
       // 30/12/2026 نفس العلبة كانت بصفحتين (قايمة الموزع وكتالوجنا) لحد ما الحجم اتصلح 5 مل
       { source: '/products/epicrom-plus-eye-susp-drop-5-ml', destination: '/products/epicrom-plus-4-pct-10ml-eye-drops', permanent: true },
+      // 31/12/2026 مواد مكررة بترتيب تاني ← صفحة واحدة
+      ...Object.entries(mergedIngredients).map(([from, to]) => ({ source: `/products/ingredient/${from}`, destination: `/products/ingredient/${to}`, permanent: true })),
       { source: '/medicine', destination: '/products', permanent: true },
       { source: '/medicine/:path*', destination: '/products/:path*', permanent: true },
       // 🆕 24/12/2026 الدليل بقى Medawix. :path* عشان صفحة قديمة مفتوحة تفضل تجيب ملفات البيانات.
