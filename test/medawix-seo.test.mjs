@@ -40,3 +40,6 @@ test('favorites is noindex, home is indexable and its logo exists', async () => 
   const home = await get('../app/medawix/route.js'); assert.match(home, /name="robots" content="index,follow"/);
   assert.ok(existsSync('public' + home.match(/"logo":"https:\/\/medawix\.com(.*?)"/)[1]));
 });
+test('pack images are named and no fact is shown empty', () => {
+  for (const p of altPages) { const h = altPage(p.slug); assert.doesNotMatch(h, /<dd[^>]*>\s*<\/dd>/, p.slug); assert.doesNotMatch(h, /<img[^>]+alt="(?:علبة )?"/, p.slug); }
+});
