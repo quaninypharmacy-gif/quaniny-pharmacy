@@ -6,7 +6,7 @@
     "dev": "next dev -p 8124",
     "build": "next build",
     "start": "next start -p 8124",
-    "test": "node --test test/order-price.test.mjs test/landing-price.test.mjs test/guides-library.test.mjs"
+    "test": "node --test test/order-price.test.mjs test/landing-price.test.mjs test/guides-library.test.mjs test/product-descriptions.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "3.0.1",
