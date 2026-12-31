@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/design.css">
+<style>.receipt .no{font-size:clamp(1rem,4.4vw,1.375rem);letter-spacing:0;overflow-wrap:anywhere;user-select:all}</style>
 <link rel="icon" href="/logo.webp" type="image/webp">
 <script src="/app.js"></script>
 <script src="/design.js" defer></script>
@@ -107,9 +108,8 @@ document.getElementById('send').addEventListener('click',async function(){
   try{retry=retry||!!localStorage.getItem('qAttempt')}catch(e){}
   var r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attempt:orderAttempt(),retry:retry,name:n,phone:t,address:a,note:nt,items:items,src:(typeof orderSource==='function'?orderSource():null)})});
   var d=await r.json().catch(function(){return{}});
-  if(d.error==='cart_limits'||d.error==='check_order'){
-   btn.disabled=false;btn.textContent='تأكيد الطلب';
-   showErr(d.error==='cart_limits'?limits:'اتصل بينا على '+PHONE+' واذكر رقم الطلب '+d.orderNo+' قبل ما تحاول تاني.');return;
+  if(d.error==='cart_limits'){
+   btn.disabled=false;btn.textContent='تأكيد الطلب';showErr(limits);return;
   }
   // 26/11: السيرفر لقى صنف خلص بعد ما الصفحة اتفتحت ← نعلّمه فى السلة بدل رسالة خطأ عامة
   if(r.status===409&&d&&d.error==='out_of_stock'&&Array.isArray(d.out)){
@@ -122,6 +122,17 @@ document.getElementById('send').addEventListener('click',async function(){
   if(r.status===409&&d&&d.error==='unknown_item'){
    btn.disabled=false;btn.textContent='تأكيد الطلب';
    showErr('الأصناف دي مبقتش موجودة على الموقع: '+(d.names||[]).join('، ')+'. شيلها وأكد الطلب تاني، أو اسألنا على واتساب.');return;
+  }
+  if(d.manualReview || d.error==='notify_failed' || d.error==='check_order'){
+   // Keep the same attempt for reconciliation. Do not count an unconfirmed sale.
+   document.getElementById('ph').style.display='none';
+   var box=document.querySelector('section .wrap');
+   box.innerHTML='<div class="receipt" tabindex="-1" role="alert"><h2>الطلب محتاج تأكيد</h2><p></p><div class="no" dir="ltr"></div><a class="btn btn-solid">اتصل بالصيدلية</a></div>';
+   box.querySelector('p').textContent=(d.manualReview?'وصل تنبيه للصيدلية، لكن تسجيل الطلب لسه مش مؤكد. ':'مقدرناش نتأكد من تسجيل الطلب. ')+'اتصل بينا برقم المحاولة ده قبل ما تعيد الطلب.';
+   box.querySelector('.no').textContent=d.orderNo;
+   box.querySelector('a').href='tel:'+PHONE;
+   box.querySelector('.receipt').focus();
+   return;
   }
   if(!r.ok||!d.ok)throw new Error((d&&d.error)||('http_'+r.status));
   try{

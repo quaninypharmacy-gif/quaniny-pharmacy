@@ -22,7 +22,7 @@ const it = catalog.items.find((x) => x.price > 10);
 test('سعر المتصفح بيتجاهل — الإجمالي من الكتالوج', async () => {
   sent = [];
   const r = await call({ ...base, items: [{ id: 'm' + it.id, name: 'أي اسم', qty: 2, price: 1 }] });
-  assert.equal(r.code, 200);
+  assert.equal(r.code, 202); assert.equal(r.out.manualReview, true); assert.equal(r.out.ok, false);
   assert.equal(r.out.total, it.price * 2);
   assert.match(sent[0], new RegExp(`= ${it.price * 2} ج`));
 });
@@ -32,10 +32,10 @@ test('صنف مش فى الكتالوج بيترفض باسمه', async () => {
   assert.equal(r.out.error, 'unknown_item');
   assert.deepEqual(r.out.names, ['صنف وهمي', 'من غير id']);
 });
-test('الحفظ فشل ← تليجرام فيه تحذير والزبون ياخد ok', async () => {
+test('الحفظ فشل ← تليجرام فيه تحذير والزبون ياخد رقم متابعة من غير تأكيد', async () => {
   sent = [];
   const r = await call({ ...base, items: [{ id: 'm' + it.id, qty: 1 }] });
-  assert.equal(r.code, 200);
+  assert.equal(r.code, 202); assert.equal(r.out.manualReview, true); assert.equal(r.out.ok, false);
   assert.match(sent[0], /مااتسجلش فى الداتابيز/);
 });
 
@@ -43,7 +43,7 @@ test('الحفظ فشل ← تليجرام فيه تحذير والزبون يا
 test('مصدر الإعلان بيظهر فى تليجرام ومتنضّف', async () => {
   sent = [];
   const r = await call({ ...base, items: [{ id: 'm' + it.id, qty: 1 }], src: { s: 'facebook<b>', m: 'paid', c: 'rily-grow-nov', k: 'fbclid', l: '/rily-grow' } });
-  assert.equal(r.code, 200);
+  assert.equal(r.code, 202); assert.equal(r.out.manualReview, true); assert.equal(r.out.ok, false);
   assert.match(sent[0], /المصدر:<\/b> facebookb \/ paid \/ rily-grow-nov \/ fbclid \/ \/rily-grow/);
   sent = [];
   await call({ ...base, items: [{ id: 'm' + it.id, qty: 1 }] });
