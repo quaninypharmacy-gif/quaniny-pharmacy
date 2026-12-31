@@ -2,13 +2,15 @@
 // 10/11/2026: اتنقلت من /medicine/<slug> واتفتحت لجوجل (index,follow) بقرار الصيدلي «اظهر كله لجوجل».
 import { items, getItem, ingredientOf, alternativesOf, identOf, meta } from '../../../lib/catalog/data.mjs';
 import { imgOf } from '../../../lib/catalog/images.mjs';
-import { page, htmlResponse, esc, card, thumb, orderButton, stockFlag, breadcrumb, price, priceDate, ORG, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
+import { page, htmlResponse, esc, card, thumb, orderButton, stockFlag, breadcrumb, price, priceDate, perUnit, linkList, BRANCHES_LINE, INSURANCE, SITE, DISCLAIMER } from '../../../lib/catalog/html.mjs';
 import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/content.mjs';
 import { extras, getExtra } from '../../../lib/catalog/extra.mjs';
 import { extraPage } from '../../../lib/catalog/extra-page.mjs';
 import { videoBlock, videoLd } from '../../../lib/catalog/video.mjs';
 import { priceTitle } from '../../../lib/catalog/titles.mjs';
 import { otherStrengths } from '../../../lib/catalog/same-ingredient.mjs';
+import { SELLER } from '../../../lib/catalog/branches.mjs';
+import { marketSameIngredient } from '../../../lib/catalog/market-links.mjs';
 import { relatedCare } from '../../../lib/catalog/related.mjs';
 
 export const dynamic = 'force-static';
@@ -31,6 +33,7 @@ export async function GET(_req, { params }) {
   const alts = alternativesOf(it);
   const related = relatedCare(it);
   const others = otherStrengths(it);
+  const market = alts.length + others.length < 3 ? marketSameIngredient(it) : []; // للصفحات قليلة الروابط بس
   const nameAr = it.name_ar || it.name_en;
   const isDrug = it.type === 'drug';
 
@@ -59,18 +62,18 @@ export async function GET(_req, { params }) {
 
   // 31/12/2026 السعر والعبوة والطلب بجُمل من بياناتنا بس. الجرعة مش هنا: محتاجة نص يراجعه الصيدلي.
   const id = identOf(it), altPrices = [it, ...alts].map((x) => x.price);
-  const UNIT_AR = { قرص: 'القرص', كبسولة: 'الكبسولة', أمبول: 'الأمبول', فيال: 'الفيال', كيس: 'الكيس', لبوسة: 'اللبوسة' };
-  const perUnit = id.unitPrice && id.pack && id.pack.n > 1 && UNIT_AR[id.pack.unit]
-    ? ` العبوة فيها ${id.pack.n} ${id.pack.unit}، يعني ${UNIT_AR[id.pack.unit]} بحوالي ${price(id.unitPrice)}.` : '';
   const range = alts.length && !id.sensitive && Math.min(...altPrices) < Math.max(...altPrices)
     ? ` أسعار الأصناف اللي عندنا بنفس المادة والتركيز والشكل من ${price(Math.min(...altPrices))} لـ ${price(Math.max(...altPrices))}.` : '';
   const facts = `<h2>سعر ${esc(nameAr)}</h2>
-<p>سعر العبوة ${price(it.price)}.${perUnit}${range}</p>
+<p>سعر العبوة ${price(it.price)}.${perUnit(id)}${range}</p>
 <h2>الطلب والتوصيل</h2>
-<p>${it.rx ? 'صوّر الروشتة وابعتها، والصيدلي يراجعها ويتصل بيك.' : 'اطلبه من الموقع أو على واتساب، والدفع عند الاستلام.'} التوصيل ببلاش في <a href="/delivery-areas">66 منطقة</a> في شبين القناطر وطوخ والخانكة وقليوب.</p>
-${others.length ? `<h2>نفس المادة بتركيز أو شكل تاني</h2>
+<p>${it.rx ? 'صوّر الروشتة وابعتها، والصيدلي يراجعها ويتصل بيك.' : 'اطلبه من الموقع أو على واتساب، والدفع عند الاستلام.'} التوصيل ببلاش في <a href="/delivery-areas">66 منطقة</a> في شبين القناطر وطوخ والخانكة وقليوب. ${BRANCHES_LINE}</p>
+${isDrug ? INSURANCE + '\n' : ''}${others.length ? `<h2>نفس المادة بتركيز أو شكل تاني</h2>
 <p>دي مش بدايل للصنف ده. تغيير التركيز أو الشكل بيرجع للدكتور.</p>
 <ul>${others.map((x) => `<li><a href="/products/${x.slug}">${esc(x.name_ar || x.name_en)}</a> — ${price(x.price)}</li>`).join('')}</ul>
+` : ''}${market.length ? `<h2>أصناف في السوق بنفس المادة الفعالة</h2>
+<p>مش في كتالوجنا، وأسعارها تقريبية. ممكن يكون تركيزها أو شكلها مختلف، فماتبدلش من غير الدكتور أو الصيدلي.</p>
+${linkList(market)}
 ` : ''}`;
 
   const rows = [
@@ -104,7 +107,7 @@ ${it.rx ? '<p class="med-note">الصنف ده بيتصرف بروشتة — ص�
 </div></section>
 ${alts.length ? `<section><div class="wrap"><h2 class="med-h2">بدائل بنفس المادة والتركيز والشكل</h2><p class="med-alt-note">${identOf(it).sensitive ? 'الدوا ده فرق بسيط فيه بيأثر على العلاج. ماتغيّرش النوع من غير الدكتور، حتى لو المادة واحدة.' : 'اسأل الصيدلي أو الدكتور قبل التبديل.'}</p><div class="prod-grid med-grid">${alts.map(card).join('')}</div></div></section>` : ''}${related.length ? `<section><div class="wrap"><h2 class="med-h2">منتجات تانية من نفس القسم</h2><div class="prod-grid med-grid">${related.map(card).join('')}</div></div></section>` : ''}`;
 
-  const offer = { '@type': 'Offer', price: String(it.price), priceCurrency: 'EGP', url: `${SITE}/products/${it.slug}`, seller: ORG, priceValidUntil: undefined };
+  const offer = { '@type': 'Offer', price: String(it.price), priceCurrency: 'EGP', url: `${SITE}/products/${it.slug}`, seller: SELLER, priceValidUntil: undefined };
   const product = {
     '@context': 'https://schema.org',
     '@type': isDrug ? ['Product', 'Drug'] : 'Product',
