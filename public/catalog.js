@@ -38,6 +38,16 @@
     btn.style.display = out ? 'none' : '';
     if (wa) wa.style.display = out ? '' : 'none';
   }
+  // 31/12/2026 نفس الحالة اللي قدام الزبون تتكتب فى بيانات Product لجوجل. مش مكتوبة فى الصفحة الثابتة عشان بتتغير كل ساعة.
+  // الحالة قديمة أو مش معروفة ← من غير availability.
+  function setLd(state) {
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      var d; try { d = JSON.parse(s.textContent); } catch (_) { return; }
+      if (!d.offers) return;
+      if (state) d.offers.availability = 'https://schema.org/' + state; else delete d.offers.availability;
+      s.textContent = JSON.stringify(d);
+    });
+  }
   function renderFlags() {
     if (!av) return; // لسه مفيش بيانات سليمة — العلامة تفضل فاضية
     var stale = avStale(av);
@@ -49,6 +59,7 @@
       el.textContent = stale ? 'اسأل عن التوفر'
         : no ? (big ? 'غير متوفر حاليًا — اسأل الصيدلي عن البديل أو ميعاد توفره' : 'غير متوفر حاليًا') : '✓ متوفر';
       setBuy(el, !!no);
+      if (big) setLd(stale || !av.checked ? '' : no ? 'OutOfStock' : 'InStock');
     });
   }
   function loadAv() {

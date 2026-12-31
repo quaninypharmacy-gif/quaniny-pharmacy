@@ -7,6 +7,8 @@ import { productVideos, guidesOf, comparisonsOf } from '../../../lib/catalog/con
 import { extras, getExtra } from '../../../lib/catalog/extra.mjs';
 import { extraPage } from '../../../lib/catalog/extra-page.mjs';
 import { videoBlock, videoLd } from '../../../lib/catalog/video.mjs';
+import { priceTitle } from '../../../lib/catalog/titles.mjs';
+import { otherStrengths } from '../../../lib/catalog/same-ingredient.mjs';
 import { relatedCare } from '../../../lib/catalog/related.mjs';
 
 export const dynamic = 'force-static';
@@ -20,21 +22,6 @@ const formAr = (f) => FORM_AR[String(f || '').toLowerCase().replace(/[^a-z]/g, '
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
 
-// 31/12/2026 العنوان الطويل كان بيتقص من الآخر، فاسم الصيدلية كان بيضيع من 1058 صفحة. دلوقتي المادة هي اللي بتتقص، والاسمين كاملين.
-const BRAND = ' | صيدلية كوانيني';
-const titleOf = (name, ingredient) => {
-  const room = 70 - BRAND.length - name.length - 3;
-  return name + (ingredient && (ingredient.length <= room || room >= 12) ? ` — ${cut(ingredient, room)}` : '') + BRAND;
-};
-
-// عناوين الأصناف بكلام البحث: الاسم التجاري عربي كامل + الإنجليزي المختصر + «السعر» (تجربة ١٠ أصناف بموافقة الصيدلي ٢٣/١١ قبل التعميم).
-// جوجل مالهاش حد بعدد الحروف — القص بيحصل في العرض على قد الجهاز، فبنخلي هوية الصنف (الاسم الكامل) في الأول واسم الصيدلية في الآخر.
-const EN_FORMS = /^(tab|tabs|cap|caps|sachet|sachets|amp|amps|vial|vials|syrup|susp|cream|gel|ointment|drops|drop|spray|lotion|solution|emulgel|foam|powder|eye|ear|nasal)$/i;
-const shortEnName = (s) => { let t = String(s || '').trim().split(/\s+/);
-  while (t.length > 1 && EN_FORMS.test(t[t.length - 1])) t.pop();
-  while (t.length > 1 && /^\d+$/.test(t[t.length - 1])) t.pop();
-  if (t.length > 2 && /^\d+ml$/i.test(t[t.length - 1]) && /\d\s*(mg|%|mcg|iu)/i.test(t.join(' '))) t.pop();
-  return t.join(' '); };
 export async function GET(_req, { params }) {
   const { slug } = await params;
   const it = getItem(slug);
@@ -43,6 +30,7 @@ export async function GET(_req, { params }) {
   const ing = ingredientOf(it);
   const alts = alternativesOf(it);
   const related = relatedCare(it);
+  const others = otherStrengths(it);
   const nameAr = it.name_ar || it.name_en;
   const isDrug = it.type === 'drug';
 
@@ -53,12 +41,12 @@ export async function GET(_req, { params }) {
       description: (x) => `ريلى جرو سيروم للشعر ١٢٠ مل بسعر ${price(x.price)} من صيدلية كوانيني — تغذية وتقوية للشعر، وتوصيل في شبين القناطر والقليوبية.`,
     },
   };
-  const TITLE_PILOT = new Set(['augmentin-1g-14-tab','shalgaten-400mg-30-cap','deslorastamine-0-5mg-ml-120ml-syrup','cypentola-1-pct-15ml-eye-drops','panadol-advance-500mg-48-tab','cataflam-50mg-20-tab','brufen-100mg-5ml-150ml-syrup','nexium-40mg-28-tab','antinal-200mg-24-cap','zithromax-250mg-6-cap']);
   const metaOverride = META_OVERRIDES[it.slug];
-  const title = metaOverride ? metaOverride.title : TITLE_PILOT.has(it.slug)
-    ? `${nameAr} (${shortEnName(it.name_en)}) — السعر | صيدلية كوانيني`
-    : titleOf(nameAr, isDrug && it.active_ingredient);
-  const description = metaOverride ? metaOverride.description(it) : cut(`${it.usage ? it.usage + ' ' : ''}${nameAr} (${it.name_en}) بسعر ${price(it.price)} من صيدلية كوانيني — توصيل في شبين القناطر والقليوبية.`, 158);
+  // صنفين بنفس الاسم العربي (بيتادين المهبلي والمطهر): الإنجليزي كامل لازم يبان عشان مايتلخبطوش
+  const twin = items.some((x) => x.id !== it.id && (x.name_ar || x.name_en) === nameAr);
+  const title = metaOverride ? metaOverride.title : priceTitle({ name: twin ? `${nameAr} (${it.name_en})` : nameAr, en: twin ? '' : it.name_en, amount: it.price });
+  // الوصف بيبدأ باللي الزبون بيدوّر عليه (الاسم والسعر)، وبعده الاستخدام. التوفر مش هنا: بيتغير كل ساعة والوصف ثابت.
+  const description = metaOverride ? metaOverride.description(it) : cut(`${nameAr} (${it.name_en}) بسعر ${price(it.price)} في صيدلية كوانيني. ${it.usage ? it.usage.replace(/[.،؛\s]+$/, '') + '. ' : ''}توصيل في شبين القناطر والقليوبية.`, 158);
 
   // 🆕 27/11/2026 فيديو الصنف فوق الوصف (على الموبايل بيبقى تحت السعر وزرار السلة — .med-buy order:-1)،
   // و«اعرف أكتر» للدليل والمقارنة اللي الصنف ده فيهم (data/guides.json و data/comparisons.json).
@@ -68,6 +56,22 @@ export async function GET(_req, { params }) {
     ...comparisonsOf(it).map((c) => `<a href="/compare/${c.slug}">${esc(c.link_text || c.name)}</a>`),
   ];
   const learn = links.length ? `<p class="learn-more">اعرف أكتر: ${links.join(' · ')}</p>` : '';
+
+  // 31/12/2026 السعر والعبوة والطلب بجُمل من بياناتنا بس. الجرعة مش هنا: محتاجة نص يراجعه الصيدلي.
+  const id = identOf(it), altPrices = [it, ...alts].map((x) => x.price);
+  const UNIT_AR = { قرص: 'القرص', كبسولة: 'الكبسولة', أمبول: 'الأمبول', فيال: 'الفيال', كيس: 'الكيس', لبوسة: 'اللبوسة' };
+  const perUnit = id.unitPrice && id.pack && id.pack.n > 1 && UNIT_AR[id.pack.unit]
+    ? ` العبوة فيها ${id.pack.n} ${id.pack.unit}، يعني ${UNIT_AR[id.pack.unit]} بحوالي ${price(id.unitPrice)}.` : '';
+  const range = alts.length && !id.sensitive && Math.min(...altPrices) < Math.max(...altPrices)
+    ? ` أسعار الأصناف اللي عندنا بنفس المادة والتركيز والشكل من ${price(Math.min(...altPrices))} لـ ${price(Math.max(...altPrices))}.` : '';
+  const facts = `<h2>سعر ${esc(nameAr)}</h2>
+<p>سعر العبوة ${price(it.price)}.${perUnit}${range}</p>
+<h2>الطلب والتوصيل</h2>
+<p>${it.rx ? 'صوّر الروشتة وابعتها، والصيدلي يراجعها ويتصل بيك.' : 'اطلبه من الموقع أو على واتساب، والدفع عند الاستلام.'} التوصيل ببلاش في <a href="/delivery-areas">66 منطقة</a> في شبين القناطر وطوخ والخانكة وقليوب.</p>
+${others.length ? `<h2>نفس المادة بتركيز أو شكل تاني</h2>
+<p>دي مش بدايل للصنف ده. تغيير التركيز أو الشكل بيرجع للدكتور.</p>
+<ul>${others.map((x) => `<li><a href="/products/${x.slug}">${esc(x.name_ar || x.name_en)}</a> — ${price(x.price)}</li>`).join('')}</ul>
+` : ''}`;
 
   const rows = [
     isDrug && it.active_ingredient && ['المادة الفعالة', ing ? `<a href="/products/ingredient/${ing.slug}">${esc(it.active_ingredient)}</a>` : esc(it.active_ingredient)],
@@ -85,6 +89,7 @@ ${vids.map((v) => videoBlock(v)).join('')}
 ${it.usage ? `<p class="med-usage">${esc(it.usage)}</p>` : ''}
 ${rows.length ? `<dl class="med-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 ${learn}
+${facts}
 <div class="disclaimer">${DISCLAIMER}</div>
 </div>
 <aside class="med-buy">
