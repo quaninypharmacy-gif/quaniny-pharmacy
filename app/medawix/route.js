@@ -50,7 +50,7 @@ ${tools}
     title: 'أسعار الأدوية وبدائلها في مصر وحساب الروشتة | Medawix ميداويكس', // 28/12 ده سطر جوجل، مش اسم التبويب. «الرئيسية» لوحدها خفّت الموقع
     description: `ابحث في ${N(all)} صنف بالاسم أو المادة الفعالة. اعرف سعر الدواء وتاريخه، وقارن البدائل بسعر الوحدة واحسب تكلفة الروشتة مجانًا من غير تسجيل.`,
     jsonld: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/' } },
+      { '@type': 'WebSite', name: 'Medawix', alternateName: 'ميداويكس', url: MW + '/', inLanguage: 'ar-EG', publisher: { '@type': 'Organization', name: 'Medawix ميداويكس', url: MW + '/', logo: MW + '/assets/medawix/app-512-any.png' } },
     ] },
     scripts: '<script type="application/json" id="mw-observations">'+JSON.stringify(history).replace(/</g,'\\u003c')+'</script><script src="/medawix-search.js" defer></script><script src="/medawix-notebook.js" defer></script><script src="/drug-guide.js" defer></script>' }));
 }

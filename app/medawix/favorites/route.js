@@ -4,7 +4,7 @@ export const dynamic = 'force-static';
 // 25/12/2026 المفضلة على جهاز الزائر بس (mwFav فى public/medawix.js). مش فى sitemap لأنها صفحة شخصية فاضية لجوجل.
 export function GET() {
   return htmlResponse(mwPage({
-    path: '/favorites', title: 'المفضلة ومراقبة الدواء | Medawix ميداويكس',
+    path: '/favorites', robots: 'noindex,follow', title: 'المفضلة ومراقبة الدواء | Medawix ميداويكس',
     description: 'الأصناف اللي حفظتها بالقلب وأسعارها فى دليل ميداويكس، من غير تسجيل.',
     body: `<div class="wrap mw-calc">
     <div class="mw-title"><h1>المفضلة</h1><p>الأصناف اللي علّمت عليها بالقلب، بآخر سعر في الدليل.</p></div>
